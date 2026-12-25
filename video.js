@@ -1,5 +1,7 @@
 "use strict";
 
+// Video dengan split:true menyimpan suara penjelasan di kanal kiri dan musik serta efek
+// di kanal kanan. Pemutar di bawah memisahkannya, jadi setiap kanal punya volume sendiri.
 const studyVideos = [
   {file:"1-logika-jika-maka", subject:"pu", time:"1.15", title:"Jangan kebalik! Trik “jika A, maka B”",
    text:"Semua finalis dapat kartu biru. Raka punya kartu biru. Berarti Raka finalis? Lihat alasannya lewat gambar lingkaran, lalu coba satu soal di akhir video."},
@@ -10,13 +12,158 @@ const studyVideos = [
   {file:"4-di-disambung-atau-dipisah", subject:"pbm", time:"0.56", title:"“di” disambung atau dipisah?",
    text:"Disimpan atau di simpan? Pakai dua tes gampang supaya kamu tidak ketukar lagi."}
 ];
-function videoPage() {
-  return '<div class="page"><h1 class="page-title">Video belajar</h1><p class="subtext">Satu trik dalam satu menit bersama Bibi, lengkap dengan soal dan pembahasannya.</p><div class="video-grid">'+studyVideos.map(v=>{
-    const s=byId(v.subject);
-    return '<article class="video-card"><video controls playsinline preload="none" width="1280" height="720" poster="./videos/'+v.file+'.jpg" src="./videos/'+v.file+'.mp4" aria-label="'+esc(v.title)+'"></video><div class="video-copy"><p class="kicker">'+esc(s.name)+' · '+v.time+'</p><h2>'+esc(v.title)+'</h2><p>'+esc(v.text)+'</p><div class="actions">'+btn("Latihan","pilih-latihan/"+s.id,false,"quiz")+btn("Bank soal","bank/"+s.id,false,"stack")+'</div></div></article>';
-  }).join("")+'</div></div>';
+const videoSpeeds = [0.75,1,1.25,1.5];
+const videoIcons = {
+  play:'<path d="M7 4.6v14.8a1 1 0 0 0 1.5.9l12-7.4a1 1 0 0 0 0-1.8l-12-7.4A1 1 0 0 0 7 4.6Z" fill="currentColor" stroke="none"/>',
+  pause:'<path d="M8.5 5v14M15.5 5v14" stroke-width="3.4"/>',
+  sound:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6m2.7-8.8a8.2 8.2 0 0 1 0 11.6"/>',
+  muted:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zm12 .3 4.5 4.5m0-4.5L16 14.3"/>',
+  tune:'<path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.4"/><circle cx="8.5" cy="17" r="2.4"/>',
+  full:'<path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>'
+};
+let videoAudio;
+const videoGraphs = new WeakMap();
+
+function videoIcon(name) {return '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24">'+videoIcons[name]+'</svg>';}
+function videoTime(seconds) {
+  const total=Math.floor(seconds||0);
+  return Math.floor(total/60)+":"+String(total%60).padStart(2,"0");
 }
-// Hanya satu video yang diputar pada satu waktu.
-document.addEventListener("play",event=>{
-  document.querySelectorAll("video").forEach(v=>{if(v!==event.target)v.pause();});
-},true);
+function videoSound() {return {voice:1,effects:1,speed:1,muted:false,...db.videoSound};}
+function videoSlider(key,label) {
+  return '<label class="player-level"><span>'+label+'</span><input type="range" min="0" max="100" step="5" data-video-level="'+key+'" aria-label="'+label+'"><output></output></label>';
+}
+function videoCard(v,i) {
+  const s=byId(v.subject);
+  return '<article class="video-card" data-video-subject="'+s.id+'"><div class="player" data-video="'+i+'">'+
+    '<div class="player-stage"><button type="button" class="player-start" data-video-start aria-label="Putar video: '+esc(v.title)+'"><img src="./videos/'+v.file+'.jpg" alt="" width="960" height="540" loading="lazy"><span>'+videoIcon("play")+'</span></button></div>'+
+    '<div class="player-bar" hidden><button type="button" data-video-toggle aria-label="Jeda">'+videoIcon("pause")+'</button><input type="range" class="player-seek" min="0" max="1000" value="0" data-video-seek aria-label="Posisi video"><span class="player-time">0:00</span>'+
+    '<button type="button" data-video-mute aria-label="Matikan suara">'+videoIcon("sound")+'</button><button type="button" data-video-full aria-label="Layar penuh">'+videoIcon("full")+'</button></div>'+
+    '<button type="button" class="player-tune" data-video-tune aria-expanded="false">'+videoIcon("tune")+'Atur suara</button>'+
+    '<div class="player-panel" hidden>'+videoSlider("voice",v.split?"Suara penjelasan":"Volume")+(v.split?videoSlider("effects","Musik dan efek"):"")+
+    '<div class="player-speed" role="group" aria-label="Kecepatan"><span>Kecepatan</span>'+videoSpeeds.map(n=>'<button type="button" data-video-speed="'+n+'">'+String(n).replace(".",",")+'×</button>').join("")+'</div></div></div>'+
+    '<div class="video-copy"><p class="kicker">'+esc(s.label+" · "+s.name)+' · '+v.time.replace(".",":")+'</p><h2>'+esc(v.title)+'</h2><p>'+esc(v.text)+'</p><div class="actions">'+btn("Latihan","pilih-latihan/"+s.id,false,"quiz")+btn("Bank soal","bank/"+s.id,false,"stack")+'</div></div></article>';
+}
+function videoPage() {
+  const groups=subjects.filter(s=>studyVideos.some(v=>v.subject===s.id));
+  return '<div class="page video-page"><h1 class="page-title">Video belajar</h1><p class="subtext">Satu trik dalam satu menit bersama Bibi, lengkap dengan soal dan pembahasannya.</p>'+
+    '<div class="bank-kinds video-filter" role="group" aria-label="Mata pelajaran">'+[{id:"",label:"Semua"},...groups].map(s=>'<button type="button" class="filter" data-video-filter="'+s.id+'" aria-pressed="'+!s.id+'">'+esc(s.label)+' <small>'+studyVideos.filter(v=>!s.id||v.subject===s.id).length+'</small></button>').join("")+'</div>'+
+    '<div class="video-grid">'+studyVideos.map(videoCard).join("")+'</div></div>';
+}
+
+// Volume lewat Web Audio, karena Safari di iPhone mengabaikan video.volume.
+function videoGraph(video,split) {
+  if(videoGraphs.has(video))return;
+  const Context=window.AudioContext||window.webkitAudioContext;
+  if(!Context)return;
+  videoAudio ||= new Context();
+  const source=videoAudio.createMediaElementSource(video);
+  const voice=videoAudio.createGain(), effects=videoAudio.createGain();
+  // Satu kanal masuk ke gain satu kanal, lalu keluar di kedua pengeras suara.
+  if(split) {
+    const splitter=videoAudio.createChannelSplitter(2);
+    source.connect(splitter);
+    splitter.connect(voice,0);splitter.connect(effects,1);
+    effects.connect(videoAudio.destination);
+  } else source.connect(voice);
+  voice.connect(videoAudio.destination);
+  videoGraphs.set(video,{voice,effects});
+}
+function applyVideoSound() {
+  const sound=videoSound();
+  document.querySelectorAll(".player").forEach(player=>{
+    const video=player.querySelector("video");
+    if(video) {
+      const graph=videoGraphs.get(video);
+      video.muted=sound.muted;
+      video.playbackRate=video.defaultPlaybackRate=sound.speed;
+      if(graph){graph.voice.gain.value=sound.voice;graph.effects.gain.value=sound.effects;}
+      else video.volume=sound.voice;
+    }
+    player.querySelectorAll("[data-video-level]").forEach(input=>{
+      const percent=Math.round(sound[input.dataset.videoLevel]*100);
+      input.value=percent;input.style.setProperty("--fill",percent+"%");
+      input.nextElementSibling.textContent=percent+"%";
+    });
+    player.querySelectorAll("[data-video-speed]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.videoSpeed)===sound.speed)));
+    const mute=player.querySelector("[data-video-mute]");
+    mute.innerHTML=videoIcon(sound.muted?"muted":"sound");
+    mute.setAttribute("aria-label",sound.muted?"Nyalakan suara":"Matikan suara");
+  });
+}
+function setVideoSound(change) {db.videoSound={...videoSound(),...change};save();applyVideoSound();}
+function playVideo(video) {
+  // Harus dipanggil langsung dari ketukan, supaya browser mengizinkan suara.
+  if(videoAudio&&videoAudio.state!=="running")videoAudio.resume();
+  document.querySelectorAll(".player video").forEach(v=>{if(v!==video)v.pause();});
+  video.play().catch(error=>{
+    // Dijeda sebelum sempat mulai bukan kegagalan.
+    if(error.name==="AbortError"||!video.isConnected)return;
+    const player=video.closest(".player");
+    if(!player.querySelector(".player-error"))player.querySelector(".player-stage").insertAdjacentHTML("beforeend",'<p class="player-error" role="alert">Video gagal diputar. Periksa koneksimu, lalu tekan putar lagi.</p>');
+  });
+}
+function startVideo(player) {
+  const v=studyVideos[Number(player.dataset.video)], video=document.createElement("video");
+  video.playsInline=true;video.preload="auto";
+  video.poster="./videos/"+v.file+".jpg";
+  video.src="./videos/"+v.file+".mp4";
+  video.setAttribute("aria-label",v.title);
+  player.querySelector(".player-start").replaceWith(video);
+  player.querySelector(".player-bar").hidden=false;
+  const toggle=player.querySelector("[data-video-toggle]"), seek=player.querySelector("[data-video-seek]"), time=player.querySelector(".player-time");
+  const state=()=>{toggle.innerHTML=videoIcon(video.paused?"play":"pause");toggle.setAttribute("aria-label",video.paused?"Putar":"Jeda");};
+  const progress=()=>{
+    const part=video.duration?video.currentTime/video.duration:0;
+    seek.value=Math.round(part*1000);seek.style.setProperty("--fill",part*100+"%");
+    seek.setAttribute("aria-valuetext",videoTime(video.currentTime)+" dari "+videoTime(video.duration));
+    time.textContent=videoTime(video.currentTime)+" / "+videoTime(video.duration);
+  };
+  for(const name of ["play","pause","ended"])video.addEventListener(name,state);
+  for(const name of ["timeupdate","loadedmetadata","seeked"])video.addEventListener(name,progress);
+  video.addEventListener("playing",()=>player.querySelector(".player-error")?.remove());
+  video.addEventListener("click",()=>video.paused?playVideo(video):video.pause());
+  videoGraph(video,v.split);
+  applyVideoSound();playVideo(video);toggle.focus({preventScroll:true});
+}
+function toggleFullscreen(player) {
+  const video=player.querySelector("video");
+  if(document.fullscreenElement)document.exitFullscreen();
+  else if(player.requestFullscreen)player.requestFullscreen().catch(()=>{});
+  else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();
+}
+document.addEventListener("click",event=>{
+  const b=event.target.closest(".video-page button");
+  if(!b)return;
+  if(b.hasAttribute("data-video-filter")) {
+    const subject=b.dataset.videoFilter;
+    document.querySelectorAll("[data-video-filter]").forEach(f=>f.setAttribute("aria-pressed",String(f===b)));
+    document.querySelectorAll(".video-card").forEach(card=>{
+      card.hidden=Boolean(subject)&&card.dataset.videoSubject!==subject;
+      if(card.hidden)card.querySelector("video")?.pause();
+    });
+    return;
+  }
+  const player=b.closest(".player");
+  if(!player)return;
+  const video=player.querySelector("video");
+  if(b.hasAttribute("data-video-start"))startVideo(player);
+  else if(b.hasAttribute("data-video-toggle"))video.paused?playVideo(video):video.pause();
+  else if(b.hasAttribute("data-video-mute"))setVideoSound({muted:!videoSound().muted});
+  else if(b.hasAttribute("data-video-full"))toggleFullscreen(player);
+  else if(b.hasAttribute("data-video-speed"))setVideoSound({speed:Number(b.dataset.videoSpeed)});
+  else if(b.hasAttribute("data-video-tune")) {
+    const panel=player.querySelector(".player-panel");
+    panel.hidden=!panel.hidden;b.setAttribute("aria-expanded",String(!panel.hidden));
+    applyVideoSound();
+  }
+});
+document.addEventListener("input",event=>{
+  const input=event.target;
+  if(input.matches("[data-video-seek]")) {
+    const video=input.closest(".player").querySelector("video");
+    if(video.duration)video.currentTime=input.value/1000*video.duration;
+  }
+  // Menggeser volume juga menyalakan lagi suara yang dimatikan.
+  if(input.matches("[data-video-level]"))setVideoSound({[input.dataset.videoLevel]:input.value/100,muted:false});
+});

@@ -31,6 +31,8 @@ It is a static site in plain HTML, CSS and JavaScript, with no build step.
 | `map.js`, `map.css` | Learning map |
 | `paket.js`, `paket/` | The 100 mini tryouts and their questions |
 | `tryout.js`, `tryout.css` | Random timed tryout, and styling for both kinds |
+| `video.js`, `videos/`, `media.css` | Video page and player |
+| `bank.js`, `bank/` | Question bank |
 | `profile.js` | Learner's nickname |
 | `style.css`, `school.css` | General styling |
 
@@ -47,6 +49,12 @@ Newest entry first. Format:
     - Files changed:
     - For the other assistant:
     - Questions for the owner:
+
+### 2026-12-25, Claude (video player)
+- Done: replaced the browser's video controls with our own player. Learners can set the volume and speed, and the choice is remembered. The page can be filtered by subject, ready for more videos.
+- Files changed: `video.js`, `media.css`, `index.html`, `HANDOFF.md`
+- For the other assistant: a video marked `split:true` in `video.js` must have narration only in its left channel and music with effects only in its right. The player then shows a separate slider for each. The four current videos are not split yet, so they show one volume slider.
+- Questions for the owner: none.
 
 ### 2026-12-25, Claude (mini tryouts)
 - Done: added 100 mini tryouts at `#tryout`, each with 9 questions from all seven subtests in 11 minutes, with scoring and worked solutions. No question appears twice. The earlier random tryout moved to `#tryout/acak`.

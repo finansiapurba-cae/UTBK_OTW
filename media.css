@@ -1,7 +1,35 @@
-.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
+.video-grid{display:grid;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
 .video-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 3px 0 #ded4d965}
-.video-card video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#183552}
-.video-card video:focus-visible{outline:3px solid #7651da;outline-offset:-3px}
+.video-filter{margin-top:20px}
+.player{background:#183552;color:#fff}
+.player-stage{position:relative;aspect-ratio:16/9}
+.player-stage video,.player-start,.player-start img{display:block;width:100%;height:100%;object-fit:cover}
+.player-start{position:relative;border:0;padding:0;background:#183552}
+.player-start span{position:absolute;inset:0;margin:auto;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:#bf385f;color:#fff;box-shadow:0 4px 0 #8e2945}
+.player-start:hover span{background:#a83254}
+.player-start .ico{width:34px;height:34px}
+.player-error{position:absolute;inset:auto 10px 10px;padding:10px 14px;border-radius:9px;background:#fff3ef;color:#7a2d17;font-size:.92rem;line-height:1.4}
+.player button:focus-visible,.player input:focus-visible{outline:3px solid #ffd15c;outline-offset:-3px}
+.player input:focus-visible{outline-offset:2px}
+.player-bar{display:flex;align-items:center;gap:4px;padding:4px 8px 0}
+.player-bar button{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:10px;background:none;color:#fff}
+.player-bar button:hover,.player-tune:hover{background:#ffffff1f}
+.player-bar .ico{width:23px;height:23px}
+.player-time{flex:none;font-size:.82rem;font-variant-numeric:tabular-nums}
+.player-tune{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:8px 18px;border:0;background:none;color:#fff;font-size:.94rem;font-weight:700}
+.player-panel{padding:4px 18px 16px;display:grid;gap:8px}
+.player-level{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3em;align-items:center;gap:12px;font-size:.92rem}
+.player-level output{text-align:right;font-variant-numeric:tabular-nums}
+.player input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:0;width:100%;height:32px;margin:0;border-radius:8px;background:linear-gradient(90deg,#ff8fae var(--fill,0%),#ffffff4d var(--fill,0%)) center/100% 6px no-repeat;cursor:pointer}
+.player input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:0}
+.player input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:0}
+.player-speed{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.92rem}
+.player-speed span{flex:1 0 5.5em}
+.player-speed button{min-width:52px;min-height:40px;border:1px solid #ffffff59;border-radius:10px;background:none;color:#fff;font-size:.92rem;padding:4px 6px}
+.player-speed button[aria-pressed=true]{background:#fff;color:#183552;font-weight:700}
+.player:fullscreen{display:flex;flex-direction:column}
+.player:fullscreen .player-stage{flex:1;min-height:0;aspect-ratio:auto}
+.player:fullscreen video{object-fit:contain}
 .video-copy{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
 .video-copy h2{font-size:1.25rem;line-height:1.3;letter-spacing:-.03em}
 .video-copy p:not(.kicker){color:var(--muted);line-height:1.5;margin-top:7px}
@@ -48,6 +76,7 @@
 .bank-about summary{cursor:pointer;font-weight:700}
 .bank-about ul{padding-left:22px}.bank-about li{margin-bottom:8px}
 .bank-about a{color:#9c3154;text-decoration:underline}
+@media(max-width:540px){.player-level{grid-template-columns:minmax(0,1fr) 3em;gap:0 10px}.player-level span{grid-column:1/-1}.player-speed span{flex-basis:100%}}
 @media(max-width:760px){.video-grid{grid-template-columns:1fr}.bank-tabs{flex-wrap:nowrap;overflow-x:auto;padding:4px 4px 8px;margin-inline:-4px}.bank-tabs a{flex:none}}
 @media(max-width:540px){.header-inner nav{gap:0}.header-inner nav a{font-size:.88rem;padding:8px 4px}}
 .bank-baru{background:#f9e6ec;border-color:#eed0dc;color:#8a3f61}
