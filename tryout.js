@@ -44,7 +44,7 @@ function tryoutButton(text, action, primary = false) {
 }
 
 function tryoutTick() {
-  if (!db.tryout || route()[0] !== "tryout" || route()[1] === "hasil") {
+  if (!db.tryout || route()[0] !== "tryout" || route()[1] !== "acak") {
     clearInterval(tryoutTimer);
     return;
   }
@@ -72,29 +72,31 @@ function tryoutReview(result) {
       '<p>Jawabanmu: ' + (item.choice === null ? 'Kosong' : '<span' + lang + '>' + esc(q.options[item.choice]) + '</span>') +
       '</p><p>Jawaban benar: <span' + lang + '>' + esc(q.options[q.answer]) + '</span></p><p>' + esc(q.explanation) + '</p></details>';
   });
-  return '<div class="page-narrow">' + back("Semua tryout", "tryout") +
+  return '<div class="page-narrow">' + back("Semua tryout", "tryout/acak") +
     '<section class="sheet"><p class="kicker">' + (result.expired ? "Waktu habis" : "Sesi selesai") +
-    '</p><h1 class="page-title">Hasil mini tryout</h1><div class="score">' + correct + ' / ' + result.items.length +
+    '</p><h1 class="page-title">Hasil tryout acak</h1><div class="score">' + correct + ' / ' + result.items.length +
     '</div><p class="subtext">jawaban benar · ' + (result.items.length - correct - blank) + ' salah · ' + blank +
     ' kosong</p><p class="subtext">Waktu pengerjaan ' + tryoutTime((result.ended - result.start) / 1000) +
-    '</p><div class="actions">' + btn("Kembali ke tryout", "tryout", true) +
+    '</p><div class="actions">' + btn("Kembali ke tryout acak", "tryout/acak", true) +
     '</div></section><section class="section-space review"><h2 class="section-heading">Pembahasan</h2>' + rows.join("") + '</section></div>';
 }
 
 function tryoutIntro() {
   const history = (db.tryoutHistory || []).map(r =>
-    '<a class="history-entry" href="#tryout/hasil/' + r.id + '"><span><strong>Mini tryout</strong><small>' +
+    '<a class="history-entry" href="#tryout/hasil/' + r.id + '"><span><strong>Tryout acak</strong><small>' +
     new Date(r.start).toLocaleString("id-ID", {day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}) +
     '</small></span><span class="meta">' + tryoutCorrect(r.items) + ' / ' + r.items.length + ' benar ' + icon("chevron") + '</span></a>'
   ).join("");
-  return '<div class="page-narrow"><section class="sheet"><p class="kicker">7 subtes · 10 menit</p>' +
-    '<h1 class="page-title">Mini tryout UTBK</h1><p class="reader">Kerjakan satu soal dari setiap subtes. Kamu bisa melewati soal dan mengubah jawaban hingga waktu habis. Pembahasan terbuka setelah sesi selesai.</p>' +
-    '<div class="actions">' + tryoutButton("Mulai mini tryout","start",true) + '</div></section>' +
+  return '<div class="page-narrow">' + back("Semua paket", "tryout") + '<section class="sheet"><p class="kicker">7 subtes · 10 menit</p>' +
+    '<h1 class="page-title">Tryout acak</h1><p class="reader">Kerjakan satu soal dari setiap subtes. Kamu bisa melewati soal dan mengubah jawaban hingga waktu habis. Pembahasan terbuka setelah sesi selesai.</p>' +
+    '<div class="actions">' + tryoutButton("Mulai tryout acak","start",true) + '</div></section>' +
     (history ? '<section class="section-space"><h2 class="section-heading">Riwayat tryout</h2><div class="history">' + history + '</div></section>' : '') + '</div>';
 }
 
 function tryoutPage() {
   clearInterval(tryoutTimer);
+  if (route()[1] === "paket") return paketPage();
+  if (!route()[1]) return paketList();
   const expired = db.tryout && Date.now() >= db.tryout.until ? tryoutFinish(true) : null;
   if (route()[1] === "hasil") {
     const result = (db.tryoutHistory || []).find(r => String(r.id) === route()[2]);
@@ -127,7 +129,7 @@ function tryoutPage() {
     '<div class="example" role="group" aria-label="Konfirmasi selesai"><strong>Kumpulkan jawaban sekarang?</strong>' +
       count + ' dari ' + active.items.length + ' soal terjawab. Setelah dikumpulkan, pembahasan akan terbuka.<div class="actions">' +
       tryoutButton("Kumpulkan jawaban", "submit", true) + tryoutButton("Kembali mengerjakan", "cancel") + '</div></div>' : '';
-  return '<div class="page-narrow"><section class="sheet"><div class="quiz-head"><p class="kicker">Mini tryout · ' + esc(subject.name) +
+  return '<div class="page-narrow"><section class="sheet"><div class="quiz-head"><p class="kicker">Tryout acak · ' + esc(subject.name) +
     '</p><strong class="tryout-clock">Sisa waktu <span data-tryout-clock role="timer">' + tryoutTime((active.until - Date.now()) / 1000) +
     '</span></strong></div><div class="actions tryout-nav" role="group" aria-label="Navigasi soal">' + numbers + '</div><p class="subtext">' +
     count + ' / ' + active.items.length + ' dijawab</p>' + (q.passage ? '<div class="passage"' + lang + '>' + esc(q.passage) + '</div>' : '') +
