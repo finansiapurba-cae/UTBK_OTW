@@ -50,3 +50,8 @@
 .bank-about a{color:#9c3154;text-decoration:underline}
 @media(max-width:760px){.video-grid{grid-template-columns:1fr}.bank-tabs{flex-wrap:nowrap;overflow-x:auto;padding:4px 4px 8px;margin-inline:-4px}.bank-tabs a{flex:none}}
 @media(max-width:540px){.header-inner nav{gap:0}.header-inner nav a{font-size:.88rem;padding:8px 4px}}
+.bank-baru{background:#f9e6ec;border-color:#eed0dc;color:#8a3f61}
+.bank-tabs{display:grid;align-items:stretch;grid-template-columns:repeat(4,minmax(0,1fr))}
+.bank-tabs a{display:grid;gap:3px;align-content:start}
+.card-official{display:block;margin-top:3px;font-size:.86rem;font-weight:650;color:var(--tone,var(--muted))}
+@media(max-width:760px){.bank-tabs{grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;padding:0;margin-inline:0;gap:7px}}

@@ -9,6 +9,11 @@ const subjectInfo = {
   lbi: ["Literasi Bahasa Inggris", "chat", "#dbf0ef", "#397a7a", "#c3e2e0"],
   pm: ["Penalaran Matematika", "geometry", "#fff2cc", "#8c6e20", "#ebdeae"]
 };
+// Nama sehari-hari yang tampil bersama nama resmi subtes.
+const subjectLabels = {
+  pu:"Logika", ppu:"Pengetahuan umum", pbm:"Bahasa Indonesia", pk:"Matematika dasar",
+  lip:"Sains", lbi:"Bahasa Inggris", pm:"Matematika"
+};
 const icons = {
   book:'<path d="M3 5.2c3.2-.4 6 .3 9 2.1 3-1.8 5.8-2.5 9-2.1v13c-3.2-.4-6.2.4-9 2-2.8-1.6-5.8-2.4-9-2z"/><path d="M12 7.3v12.8"/>',
   stack:'<path d="m3 8 9-5 9 5-9 5zM3.5 12l8.5 4.9 8.5-4.9M3.5 16l8.5 4.9 8.5-4.9"/>',
@@ -35,7 +40,7 @@ const firstPathTitles = {
 };
 const subjects = window.UTBK_CONTENT.map(s => {
   const [name,symbol,tile,tone,edge] = subjectInfo[s.id];
-  return {...s,baseId:s.id,pathNumber:1,pathTitle:firstPathTitles[s.id],name,symbol,tile,tone,edge,group:["pu","ppu","pbm","pk"].includes(s.id) ? "TPS" : "Literasi"};
+  return {...s,baseId:s.id,pathNumber:1,pathTitle:firstPathTitles[s.id],name,label:subjectLabels[s.id],symbol,tile,tone,edge,group:["pu","ppu","pbm","pk"].includes(s.id) ? "TPS" : "Literasi"};
 });
 const pathGroups = new Map(subjects.map(subject => {
   const more = (window.UTBK_PATHS?.[subject.id] || []).map((path, i) => ({
@@ -97,7 +102,7 @@ function bar(part,total) {
 function card(s,practice=false) {
   const dest = (practice?"pilih-latihan/":"subtes/")+s.id;
   const paths = pathsFor(s);
-  return '<a class="card" style="'+theme(s)+'" href="'+href(dest)+'"><div class="card-top">'+subjectIcon(s)+'<span class="chip">'+s.group+'</span></div><h3>'+esc(s.name)+'</h3><p>'+esc(s.description)+'</p><div class="card-meta">'+(practice?'':'<span class="meta">'+icon("book")+' '+aggregate(paths,p=>p.lessons.length)+' materi</span>')+'<span class="meta">'+icon("quiz")+' '+aggregate(paths,p=>p.questions.length)+' soal</span><span class="card-open">'+icon("chevron")+'</span></div></a>';
+  return '<a class="card" style="'+theme(s)+'" href="'+href(dest)+'"><div class="card-top">'+subjectIcon(s)+'<span class="chip">'+s.group+'</span></div><h3>'+esc(s.label)+'</h3><span class="card-official">'+esc(s.name)+'</span><p>'+esc(s.description)+'</p><div class="card-meta">'+(practice?'':'<span class="meta">'+icon("book")+' '+aggregate(paths,p=>p.lessons.length)+' materi</span>')+'<span class="meta">'+icon("quiz")+' '+aggregate(paths,p=>p.questions.length)+' soal</span><span class="card-open">'+icon("chevron")+'</span></div></a>';
 }
 function filters() {
   return '<div class="filters" role="group" aria-label="Filter kelompok subtes">'+["Semua","TPS","Literasi"].map(g=>'<button type="button" class="filter" aria-pressed="'+(g===filter)+'" data-filter="'+g+'">'+g+' <small>'+subjects.filter(s=>g==="Semua"||g===s.group).length+'</small></button>').join("")+'</div>';
@@ -105,7 +110,7 @@ function filters() {
 function updateGrid() {
   const grid = document.querySelector("#subjects");
   if(!grid)return;
-  const result = subjects.filter(s=>(filter==="Semua"||filter===s.group)&&[s.name,s.group,s.id,...pathsFor(s).flatMap(p=>[p.pathTitle,...p.lessons.map(l=>l.title)])].join(" ").toLocaleLowerCase("id").includes(term.trim().toLocaleLowerCase("id")));
+  const result = subjects.filter(s=>(filter==="Semua"||filter===s.group)&&[s.label,s.name,s.group,s.id,...pathsFor(s).flatMap(p=>[p.pathTitle,...p.lessons.map(l=>l.title)])].join(" ").toLocaleLowerCase("id").includes(term.trim().toLocaleLowerCase("id")));
   grid.innerHTML = result.map(s=>card(s)).join("");
   const message=document.querySelector("#no-results");
   message.hidden = result.length!==0;
@@ -122,11 +127,11 @@ function pathMenu(s,practice) {
   }).join("")+'</div>';
 }
 function practicePaths(s) {
-  return '<div class="page">'+back("Semua latihan","latihan")+'<h1 class="page-title">'+esc(s.name)+'</h1><p class="subtext">Pilih jalur yang ingin kamu latih.</p>'+pathMenu(s,true)+'</div>';
+  return '<div class="page">'+back("Semua latihan","latihan")+'<p class="kicker">'+esc(s.label)+'</p><h1 class="page-title">'+esc(s.name)+'</h1><p class="subtext">Pilih jalur yang ingin kamu latih.</p>'+pathMenu(s,true)+'<div class="actions">'+btn("Buka bank soal "+s.label+" ("+bankSizes[s.baseId]+" soal)","bank/"+s.baseId,false,"stack")+'</div></div>';
 }
 function subjectPage(s) {
   const ls = s.lessons.map((l,i)=>'<a class="lesson-link" href="#baca/'+s.id+'/'+i+'"><span class="num">'+(db.done[idFor(s,i)]?icon('check'):i+1)+'</span><strong>'+esc(l.title)+'</strong><span class="trail">'+(db.done[idFor(s,i)]?'<small>Selesai</small>':'')+icon("chevron")+'</span></a>').join("");
-  return '<div class="page">'+back("Semua subtes","materi")+'<section class="subject-banner" style="'+theme(s)+'"><div class="card-top">'+subjectIcon(s)+'<span class="chip">'+(s.group==="TPS"?"Tes Potensi Skolastik":"Tes Literasi")+'</span></div><h1 class="page-title">'+esc(s.name)+'</h1><p class="subtext">'+esc(s.description)+'</p><div class="actions">'+btn("Baca materi","baca/"+s.id+"/"+Math.max(0,s.lessons.findIndex((_,i)=>!db.done[idFor(s,i)])),true,"book")+btn("Latihan jalur","mulai/"+s.id,false,"play")+btn("Bank soal","bank/"+s.baseId,false,"stack")+'</div></section>'+pathMenu(s,false)+'<section class="section-space"><div class="line-head"><h2 class="section-heading">'+esc(s.pathTitle)+'</h2><span class="meta">'+countDone(s)+' dari '+s.lessons.length+' selesai</span></div><div class="lesson-list">'+ls+'</div></section></div>';
+  return '<div class="page">'+back("Semua subtes","materi")+'<section class="subject-banner" style="'+theme(s)+'"><div class="card-top">'+subjectIcon(s)+'<span class="chip">'+(s.group==="TPS"?"Tes Potensi Skolastik":"Tes Literasi")+'</span></div><p class="kicker">'+esc(s.label)+'</p><h1 class="page-title">'+esc(s.name)+'</h1><p class="subtext">'+esc(s.description)+'</p><div class="actions">'+btn("Baca materi","baca/"+s.id+"/"+Math.max(0,s.lessons.findIndex((_,i)=>!db.done[idFor(s,i)])),true,"book")+btn("Latihan jalur","mulai/"+s.id,false,"play")+btn("Bank soal","bank/"+s.baseId,false,"stack")+'</div></section>'+pathMenu(s,false)+'<section class="section-space"><div class="line-head"><h2 class="section-heading">'+esc(s.pathTitle)+'</h2><span class="meta">'+countDone(s)+' dari '+s.lessons.length+' selesai</span></div><div class="lesson-list">'+ls+'</div></section></div>';
 }
 function readPage(s,i) {
   const l=s.lessons[i], complete=!!db.done[idFor(s,i)];

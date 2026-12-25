@@ -5,6 +5,7 @@ Satu berkas JSON untuk setiap subtes. Nama berkas mengikuti id subtes di `app.js
 Nilai `kind` menentukan asal soal:
 
 - `past`: soal SBMPTN 2013 sampai 2017, ditulis ulang secara ringkas dengan tautan ke naskahnya. Solusinya bukan kunci resmi. Jangan menaruh pindaian naskah di repositori ini, karena naskah melarang penggandaan tanpa izin Kementerian.
+- `baru`: soal latihan sains yang ditulis Claude (AI) untuk UTBK OTW (2026). Bukan soal ujian asli, dan data percobaannya dibuat untuk latihan. Soal jenis ini tidak punya `url`.
 - `pisa`: soal sains PISA rilisan OECD (2006), ditulis ulang dalam bahasa Indonesia. Hak cipta naskah aslinya milik OECD.
 - `curated` dan `drill`: dari [Ruang Belajar UTBK](https://github.com/wwerrss/ruang-belajar-utbk) (Ruang Belajar Contributors, 2026), berlisensi [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.id). Soal dipilih dan formatnya diubah. Bagian ini tetap memakai lisensi yang sama.
 

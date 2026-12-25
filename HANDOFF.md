@@ -47,6 +47,12 @@ Newest entry first. Format:
     - For the other assistant:
     - Questions for the owner:
 
+### 2026-12-25, Claude (subjects and science)
+- Done: the learning map, lists and question bank show all seven subtests together, each with an everyday name ("Sains", "Matematika") beside its official one. The names are in `subjectLabels` in `app.js`. Added 60 science practice questions written by Claude, marked `baru` in `bank/lip.json`.
+- Files changed: `app.js`, `map.js`, `map.css`, `bank.js`, `media.css`, `index.html`, `bank/lip.json`, `bank/README.md`, `HANDOFF.md`
+- For the other assistant: when you add bank questions, update the count in `bankSizes` in `bank.js`. If you review the science questions, a second check of the answer keys is welcome.
+- Questions for the owner: none.
+
 ### 2026-12-25, ChatGPT
 - Done: verified that `main` and `gh-pages` both contain the expanded Peta Belajar (21 topic paths across seven subtests, commit `3d263fc`). Traced the learner profile from the [nickname form](index.html) through [the submit handler](profile.js) to [browser storage](app.js). Learners can open any study page without signing in. Saving a nickname updates the same local progress record. The app collects no password and issues no authentication token. `db.session` holds an in-progress practice quiz.
 - Files changed: `HANDOFF.md` only.
