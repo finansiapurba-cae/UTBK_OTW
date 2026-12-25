@@ -2,33 +2,36 @@
 
 const BANK_PAGE = 20;
 const bankKinds = {
+  baru:["Latihan baru","Soal latihan yang ditulis Claude (AI) untuk UTBK OTW. Bukan soal ujian asli."],
   past:["Soal ujian asli","Dari naskah SBMPTN 2013 sampai 2017, ujian pendahulu UTBK. Ditulis ulang secara ringkas."],
   pisa:["Soal PISA","Soal literasi sains rilisan OECD untuk siswa 15 tahun. Bukan soal UTBK."],
   curated:["Latihan orisinal","Soal latihan buatan komunitas Ruang Belajar UTBK. Bukan soal UTBK."],
   drill:["Drill hitungan","Soal berpola dengan angka yang berganti. Bukan soal UTBK."]
 };
 // Jumlah soal per berkas di folder bank, supaya daftar subtes tidak perlu memuat semuanya.
-const bankSizes = {pu:326,ppu:58,pbm:76,pk:363,lip:47,lbi:91,pm:326,indo:39};
+const bankSizes = {pu:326,ppu:58,pbm:76,pk:363,lip:107,lbi:91,pm:326,indo:39};
 const bankTotal = Object.values(bankSizes).reduce((a,b)=>a+b,0);
 const bankCache = {};
 let bank = {subject:"",kind:"",year:"",find:"",rows:[],shown:0};
 let bankTimer;
 
 function bankName(id) {return id==="indo" ? "Literasi Bahasa Indonesia" : byId(id).name;}
+function bankLabel(id) {return id==="indo" ? "Bacaan" : byId(id).label;}
 function bankPromo() {
   return '<section class="mixed bank-promo"><div><p class="kicker">'+bankTotal.toLocaleString("id-ID")+' soal dengan solusi</p><h2>Bank soal</h2><p>Soal SBMPTN, PISA, dan latihan, lengkap dengan tahun dan rujukannya.</p></div>'+btn("Buka bank soal","bank/pu",true,"stack")+'</section>';
 }
 function bankPage(id) {
-  const tabs=Object.keys(bankSizes).map(s=>'<a href="#bank/'+s+'"'+(s===id?' aria-current="page"':'')+'>'+esc(bankName(s))+' <small>'+bankSizes[s]+'</small></a>').join("");
+  const tabs=Object.keys(bankSizes).map(s=>'<a href="#bank/'+s+'"'+(s===id?' aria-current="page"':'')+'><b>'+esc(bankLabel(s))+'</b> <small>'+esc(bankName(s))+' · '+bankSizes[s]+' soal</small></a>').join("");
   return '<div class="page bank">'+back("Semua latihan","latihan")+'<h1 class="page-title">Bank soal</h1><p class="subtext">Kerjakan soalnya, pilih jawabanmu, lalu buka solusinya. Setiap soal punya judul, tahun, dan rujukan.</p>'+
     '<nav class="bank-tabs" aria-label="Subtes bank soal">'+tabs+'</nav>'+
-    '<h2 class="section-heading">'+esc(bankName(id))+'</h2>'+(id==="indo"?'<p class="subtext">Mulai UTBK 2027, subtes ini diganti Literasi Ilmu Pengetahuan. Soalnya tetap berguna untuk melatih pemahaman bacaan.</p>':'')+
+    '<h2 class="section-heading">'+esc(bankLabel(id)+" · "+bankName(id))+'</h2>'+(id==="indo"?'<p class="subtext">Mulai UTBK 2027, subtes ini diganti Literasi Ilmu Pengetahuan. Soalnya tetap berguna untuk melatih pemahaman bacaan.</p>':'')+
     '<div class="bank-tools"><div class="bank-kinds" id="bank-kinds" role="group" aria-label="Jenis soal"></div><label class="search">'+icon("search")+'<input type="search" id="bank-find" aria-label="Cari soal" placeholder="Cari topik atau kata…"></label><select id="bank-year" aria-label="Tahun soal"></select></div>'+
     '<p class="subtext" id="bank-count" role="status">Memuat soal…</p><div id="bank-list"></div><button type="button" class="btn bank-more" data-bank-more hidden>Tampilkan lebih banyak</button>'+
     '<details class="bank-about"><summary>Sumber dan izin pakai</summary><ul>'+
     '<li><b>Soal ujian asli</b> ditulis ulang dari pindaian naskah SBMPTN. Untuk soal bacaan, buka naskahnya agar teks lengkapnya terbaca. Naskah melarang penggandaan dan penjualan tanpa izin Kementerian, jadi jangan mengunggah ulang pindaiannya.</li>'+
     '<li>Kunci resmi SBMPTN tidak ditemukan. Solusinya memakai penalaran sendiri, dan sebagian soal 2014 dan 2016 juga dibandingkan dengan kunci tidak resmi.</li>'+
     '<li><b>Latihan orisinal</b> dan <b>drill hitungan</b> berasal dari <a href="https://github.com/wwerrss/ruang-belajar-utbk" target="_blank" rel="noopener noreferrer">Ruang Belajar UTBK</a> (2026), berlisensi <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.id" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Soal dipilih dan tampilannya disesuaikan. Jika kamu memakainya, cantumkan sumber dan gunakan lisensi yang sama.</li>'+
+    '<li><b>Latihan baru</b> ditulis Claude (AI) untuk UTBK OTW pada 2026. Data percobaan dalam bacaannya dibuat untuk latihan.</li>'+
     '<li><b>Soal PISA</b> ditulis ulang dalam bahasa Indonesia dari soal rilisan OECD 2006. Hak cipta naskah aslinya milik OECD.</li></ul></details></div>';
 }
 function bankPlain(html) {return html.replace(/<[^>]+>/g," ").replace(/&\w+;/g," ");}
@@ -76,7 +79,7 @@ function bankCard(x) {
   const options=x.opts?.length?'<div class="options">'+x.opts.map(([k,text])=>'<button type="button" class="option" data-bank-pick="'+k+'" aria-pressed="false"><span class="letter">'+k+'</span><span>'+text+'</span></button>').join("")+'</div>':'';
   const statements=x.st?.length?'<ol class="bank-statements">'+x.st.map(s=>'<li>'+s[1]+'</li>').join("")+'</ol>':'';
   return '<article class="sheet bank-card" data-bank-id="'+x.id+'"'+(bank.subject==="lbi"&&x.kind==="curated"?' lang="en"':'')+'><div class="bank-label" lang="id"><span class="chip bank-'+x.kind+'">'+bankKinds[x.kind][0]+'</span><span>'+x.year+' · '+x.topic+'</span></div><h3 lang="id" tabindex="-1">'+x.title+'</h3>'+(x.stim?'<div class="passage">'+x.stim+'</div>':'')+'<div class="bank-question">'+x.q+'</div>'+statements+options+
-    '<div class="actions" lang="id"><button type="button" class="btn primary" data-bank-solve aria-expanded="false">Lihat solusi</button><a class="btn" href="'+x.url+'" target="_blank" rel="noopener noreferrer">'+icon("external")+(x.kind==="past"?"Buka naskah":"Buka sumber")+'</a></div><div class="bank-solution" hidden></div></article>';
+    '<div class="actions" lang="id"><button type="button" class="btn primary" data-bank-solve aria-expanded="false">Lihat solusi</button>'+(x.url?'<a class="btn" href="'+x.url+'" target="_blank" rel="noopener noreferrer">'+icon("external")+(x.kind==="past"?"Buka naskah":"Buka sumber")+'</a>':'')+'</div><div class="bank-solution" hidden></div></article>';
 }
 function bankAnswer(x) {
   if(x.ans)return x.ans;
