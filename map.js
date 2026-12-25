@@ -9,13 +9,13 @@ const mapScenes = [
    trail:"M160 320 C42 518 170 760 280 700 S407 392 490 440 S576 754 670 700 Q785 626 780 420"}
 ];
 const mapHints = {
-  pu: "Cari dulu apakah soal meminta pola, simpulan yang pasti, atau hubungan antarbilangan. Jenis bukti yang kamu butuhkan berbeda untuk masing-masing pertanyaan.",
-  ppu: "Uji jawaban dengan memasukkannya kembali ke kalimat asal. Cocokkan makna kata dan hubungan antarkalimat dengan isi paragraf.",
-  pbm: "Baca kalimat tanpa keterangannya. Jika subjek dan predikat sudah jelas, periksa kembali ejaan, kesejajaran, dan hubungan dengan kalimat berikutnya.",
-  pk: "Catat apa yang diketahui beserta satuannya. Setelah menghitung, masukkan jawaban kembali ke hubungan awal untuk memeriksanya.",
-  lip: "Garisbawahi klaim utama, lalu cari data yang langsung mendukungnya. Perhatikan siapa yang diamati dan kapan pengamatan dilakukan.",
-  lbi: "Look for the claim, then find the sentence that supports it. Saat memilih jawaban, periksa apakah maknanya melampaui isi teks.",
-  pm: "Tuliskan besaran dan satuan dari cerita. Ubah hubungan antarkeduanya menjadi model, lalu cek apakah hasilnya masuk akal dalam situasi awal."
+  "pu": "Baca dulu pertanyaannya. Kalau ditanya apa yang pasti benar, coba cari satu contoh yang membuat jawabanmu salah. Contoh itu harus tetap mengikuti aturan soal.",
+  "ppu": "Coba ganti kata yang ditanya dengan jawaban pilihanmu. Baca lagi kalimatnya. Apakah maksudnya masih sama?",
+  "pbm": "Cari dulu siapa yang melakukan sesuatu dan apa yang dilakukan. Setelah itu, baca lagi kalimatnya. Ada kata yang bisa dibuang supaya maksudnya lebih jelas?",
+  "pk": "Tulis angka yang kamu tahu beserta satuannya, misalnya 3 meter. Setelah selesai menghitung, cek hasilnya dengan angka awal.",
+  "lip": "Apa yang ingin dibuktikan penulis? Cari angka atau contoh yang dipakai. Cek siapa yang diamati sebelum menyimpulkan bahwa hasilnya berlaku untuk semua orang.",
+  "lbi": "Apa yang ingin disampaikan penulis? Pilih jawaban yang paling cocok, lalu tunjuk satu kalimat bahasa Inggris yang mendukung pilihanmu.",
+  "pm": "Apa yang perlu kamu cari: harga, jarak, atau waktu? Catat angka yang kamu butuhkan, lalu hitung. Cek satuan jawabanmu."
 };
 const mapGlyphs = {
   map:'<path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2z" fill="#82b5db"/><path d="M8 3v15l8 3V6z" fill="#cce7e0"/><path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2zM8 3v15m8-12v15" stroke="#355d84" stroke-width="1.4" fill="none"/>',
