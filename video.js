@@ -3,14 +3,32 @@
 // Video dengan split:true memakai berkas berakhiran -2kanal.mp4, yang menyimpan suara penjelasan di kanal kiri dan musik serta efek
 // di kanal kanan. Pemutar di bawah memisahkannya, jadi setiap kanal punya volume sendiri.
 const studyVideos = [
-  {split:true, file:"1-logika-jika-maka", subject:"pu", time:"1.15", title:"Jangan kebalik! Trik “jika A, maka B”",
-   text:"Semua finalis dapat kartu biru. Raka punya kartu biru. Berarti Raka finalis? Lihat alasannya lewat gambar lingkaran, lalu coba satu soal di akhir video."},
-  {split:true, file:"2-persen-bertingkat", subject:"pk", time:"1.14", title:"Naik 20% lalu diskon 20%, kok tidak balik ke harga awal?",
-   text:"Pahami persen bertingkat lewat gambar, lalu cari harga awal dengan cara cepat memakai pengali."},
-  {split:true, file:"3-rata-rata-gabungan", subject:"pm", time:"1.05", title:"Rata-rata gabungan pakai jungkat-jungkit",
-   text:"Ada berapa siswa putra kalau rata-rata gabungannya 74? Jawab dengan jungkat-jungkit, lalu cek dengan cara biasa."},
-  {split:true, file:"4-di-disambung-atau-dipisah", subject:"pbm", time:"0.56", title:"“di” disambung atau dipisah?",
-   text:"Disimpan atau di simpan? Pakai dua tes gampang supaya kamu tidak ketukar lagi."}
+  {split:true, file:"1-detektif-kartu-biru", subject:"pu", time:"1:10", title:"Detektif Bibi: Siapa Finalis Sebenarnya?",
+   text:"Semua finalis punya kartu biru, tapi apakah yang punya kartu biru pasti finalis? Pelajari logika “jika A, maka B” lewat kasus Detektif Bibi."},
+  {split:true, file:"2-si-harga-diskon", subject:"pk", time:"1:08", title:"Si Harga: Naik 20%, Diskon 20%, Kok Beda?",
+   text:"Harga naik 20% lalu didiskon 20% tidak kembali ke harga awal. Lihat alasannya, lalu cari harga awal dengan mesin pengali."},
+  {split:true, file:"3-misteri-jungkat-jungkit", subject:"pm", time:"1:00", title:"Misteri Jungkat-Jungkit: Rata-Rata Gabungan",
+   text:"Cari jumlah siswa dari rata-rata gabungan dengan membayangkan jungkat-jungkit, lalu cek lagi dengan cara biasa."},
+  {split:true, file:"4-kereta-kata-di", subject:"pbm", time:"1:03", title:"Kereta Kata: “di” Disambung atau Dipisah?",
+   text:"Dua tes gampang supaya kamu tidak ketukar lagi antara “di” yang disambung dan yang dipisah."},
+  {split:true, file:"5-teratai-ajaib", subject:"pk", time:"0:51", title:"Teratai Ajaib: Kapan Kolamnya Setengah Penuh?",
+   text:"Kenalan dengan barisan geometri lewat kolam teratai yang tumbuh dua kali lipat tiap hari. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"6-bianglala-angka-terakhir", subject:"pk", time:"0:49", title:"Angka Terakhir 7 Pangkat 2.027? Naik Bianglala Aja!",
+   text:"Cari angka satuan bilangan berpangkat besar dengan pola yang berputar tiap empat. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"7-selisih-kuadrat-5-detik", subject:"pk", time:"0:51", title:"2.027² − 2.026² dalam 5 Detik!",
+   text:"Lihat kenapa a² − b² = (a + b)(a − b) lewat potongan kertas, lalu pakai untuk hitung cepat. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"8-dua-dadu", subject:"pk", time:"0:43", title:"Dua Dadu: Jumlah Berapa yang Paling Sering Muncul?",
+   text:"Belajar peluang dengan membuka semua 36 kemungkinan dua dadu. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"9-semut-dan-kotak", subject:"pk", time:"0:52", title:"Semut Cari Jalan Pintas di Kotak",
+   text:"Buka kotaknya jadi datar, tarik garis lurus, lalu pakai Pythagoras. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"10-pabrik-fungsi", subject:"pk", time:"0:50", title:"Pabrik Fungsi: f bundaran g, Mana yang Duluan?",
+   text:"Fungsi komposisi jadi gampang kalau dibayangkan sebagai mesin pabrik. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"11-satu-pizza-atau-dua", subject:"pm", time:"0:43", title:"1 Pizza Besar atau 2 Pizza Kecil?",
+   text:"Kenapa luas tidak bertambah seperti diameter, dan kenapa itu sering jadi jebakan soal. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"12-ojek-hijau-kuning", subject:"pm", time:"0:51", title:"Ojek Hijau atau Kuning, Mana Lebih Hemat?",
+   text:"Ubah soal cerita tarif jadi model matematika dan grafik, lalu cari titik ketemunya. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"13-jebakan-rata-rata-kecepatan", subject:"pm", time:"0:48", title:"60 dan 40, Rata-Ratanya Bukan 50!",
+   text:"Bongkar jebakan kecepatan rata-rata dengan total jarak dan total waktu. Ada satu soal latihan yang dibahas bareng Bibi."}
 ];
 const videoSpeeds = [0.75,1,1.25,1.5];
 const videoIcons = {
@@ -42,7 +60,7 @@ function videoCard(v,i) {
     '<button type="button" class="player-tune" data-video-tune aria-expanded="false">'+videoIcon("tune")+'Atur suara</button>'+
     '<div class="player-panel" hidden>'+videoSlider("voice",v.split?"Suara penjelasan":"Volume")+(v.split?videoSlider("effects","Musik dan efek"):"")+
     '<div class="player-speed" role="group" aria-label="Kecepatan"><span>Kecepatan</span>'+videoSpeeds.map(n=>'<button type="button" data-video-speed="'+n+'">'+String(n).replace(".",",")+'×</button>').join("")+'</div></div></div>'+
-    '<div class="video-copy"><p class="kicker">'+esc(s.label+" · "+s.name)+' · '+v.time.replace(".",":")+'</p><h2>'+esc(v.title)+'</h2><p>'+esc(v.text)+'</p><div class="actions">'+btn("Latihan","pilih-latihan/"+s.id,false,"quiz")+btn("Bank soal","bank/"+s.id,false,"stack")+'</div></div></article>';
+    '<div class="video-copy"><p class="kicker">'+esc(s.label+" · "+s.name)+' · '+v.time+'</p><h2>'+esc(v.title)+'</h2><p>'+esc(v.text)+'</p><div class="actions">'+btn("Latihan","pilih-latihan/"+s.id,false,"quiz")+btn("Bank soal","bank/"+s.id,false,"stack")+'</div></div></article>';
 }
 function videoPage() {
   const groups=subjects.filter(s=>studyVideos.some(v=>v.subject===s.id));

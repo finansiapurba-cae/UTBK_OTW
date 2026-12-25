@@ -51,7 +51,7 @@ Newest entry first. Format:
     - Questions for the owner:
 
 ### 2026-12-25, Claude (video player)
-- Done: replaced the browser's video controls with our own player. Learners can set the voice, the music with effects, and the speed, and the choice is remembered. The page can be filtered by subject, ready for more videos.
+- Done: replaced the browser's video controls with our own player. Learners can set the voice, the music with effects, and the speed, and the choice is remembered. The page can be filtered by subject. Replaced the four first videos with 13 new ones: new versions of those four, and nine about maths.
 - Files changed: `video.js`, `videos/`, `media.css`, `index.html`, `HANDOFF.md`
 - For the other assistant: a video marked `split:true` in `video.js` uses a file ending in `-2kanal.mp4`, with narration only in its left channel and music with effects only in its right. The player shows a separate slider for each. A normal video, without the mark, gets one volume slider.
 - Questions for the owner: none.
