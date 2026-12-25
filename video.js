@@ -1,15 +1,15 @@
 "use strict";
 
-// Video dengan split:true menyimpan suara penjelasan di kanal kiri dan musik serta efek
+// Video dengan split:true memakai berkas berakhiran -2kanal.mp4, yang menyimpan suara penjelasan di kanal kiri dan musik serta efek
 // di kanal kanan. Pemutar di bawah memisahkannya, jadi setiap kanal punya volume sendiri.
 const studyVideos = [
-  {file:"1-logika-jika-maka", subject:"pu", time:"1.15", title:"Jangan kebalik! Trik “jika A, maka B”",
+  {split:true, file:"1-logika-jika-maka", subject:"pu", time:"1.15", title:"Jangan kebalik! Trik “jika A, maka B”",
    text:"Semua finalis dapat kartu biru. Raka punya kartu biru. Berarti Raka finalis? Lihat alasannya lewat gambar lingkaran, lalu coba satu soal di akhir video."},
-  {file:"2-persen-bertingkat", subject:"pk", time:"1.14", title:"Naik 20% lalu diskon 20%, kok tidak balik ke harga awal?",
+  {split:true, file:"2-persen-bertingkat", subject:"pk", time:"1.14", title:"Naik 20% lalu diskon 20%, kok tidak balik ke harga awal?",
    text:"Pahami persen bertingkat lewat gambar, lalu cari harga awal dengan cara cepat memakai pengali."},
-  {file:"3-rata-rata-gabungan", subject:"pm", time:"1.05", title:"Rata-rata gabungan pakai jungkat-jungkit",
+  {split:true, file:"3-rata-rata-gabungan", subject:"pm", time:"1.05", title:"Rata-rata gabungan pakai jungkat-jungkit",
    text:"Ada berapa siswa putra kalau rata-rata gabungannya 74? Jawab dengan jungkat-jungkit, lalu cek dengan cara biasa."},
-  {file:"4-di-disambung-atau-dipisah", subject:"pbm", time:"0.56", title:"“di” disambung atau dipisah?",
+  {split:true, file:"4-di-disambung-atau-dipisah", subject:"pbm", time:"0.56", title:"“di” disambung atau dipisah?",
    text:"Disimpan atau di simpan? Pakai dua tes gampang supaya kamu tidak ketukar lagi."}
 ];
 const videoSpeeds = [0.75,1,1.25,1.5];
@@ -107,7 +107,7 @@ function startVideo(player) {
   const v=studyVideos[Number(player.dataset.video)], video=document.createElement("video");
   video.playsInline=true;video.preload="auto";
   video.poster="./videos/"+v.file+".jpg";
-  video.src="./videos/"+v.file+".mp4";
+  video.src="./videos/"+v.file+(v.split?"-2kanal":"")+".mp4";
   video.setAttribute("aria-label",v.title);
   player.querySelector(".player-start").replaceWith(video);
   player.querySelector(".player-bar").hidden=false;
