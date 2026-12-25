@@ -1,0 +1,4 @@
+.tryout-number.btn {min-width:38px;min-height:38px;padding:6px 10px}
+.tryout-nav.actions {gap:6px;margin:8px 0 0}
+.tryout-clock {white-space:nowrap;color:var(--purple-deep);font-variant-numeric:tabular-nums}
+.tryout-nav + .subtext {margin-bottom:18px}
