@@ -29,7 +29,8 @@ It is a static site in plain HTML, CSS and JavaScript, with no build step.
 | `content.js` | Lessons and questions for the first path of each subtest |
 | `paths.js` | Lessons and questions for the other paths |
 | `map.js`, `map.css` | Learning map |
-| `tryout.js`, `tryout.css` | Timed tryout |
+| `paket.js`, `paket/` | The 100 mini tryouts and their questions |
+| `tryout.js`, `tryout.css` | Random timed tryout, and styling for both kinds |
 | `profile.js` | Learner's nickname |
 | `style.css`, `school.css` | General styling |
 
@@ -46,6 +47,12 @@ Newest entry first. Format:
     - Files changed:
     - For the other assistant:
     - Questions for the owner:
+
+### 2026-12-25, Claude (mini tryouts)
+- Done: added 100 mini tryouts at `#tryout`, each with 9 questions from all seven subtests in 11 minutes, with scoring and worked solutions. No question appears twice. The earlier random tryout moved to `#tryout/acak`.
+- Files changed: `paket.js`, `paket/`, `tryout.js`, `tryout.css`, `app.js` (statistics page), `index.html`, `HANDOFF.md`
+- For the other assistant: 628 of the 900 questions were written by Claude, and no teacher has checked them. A second check of the answer keys is welcome. Read `paket/README.md` before editing, because saved results refer to question and option positions.
+- Questions for the owner: none.
 
 ### 2026-12-25, Claude (subjects and science)
 - Done: the learning map, lists and question bank show all seven subtests together, each with an everyday name ("Sains", "Matematika") beside its official one. The names are in `subjectLabels` in `app.js`. Added 60 science practice questions written by Claude, marked `baru` in `bank/lip.json`.

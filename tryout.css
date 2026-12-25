@@ -2,3 +2,29 @@
 .tryout-nav.actions {gap:6px;margin:8px 0 0}
 .tryout-clock {white-space:nowrap;color:var(--purple-deep);font-variant-numeric:tabular-nums}
 .tryout-nav + .subtext {margin-bottom:18px}
+.paket-intro {margin-top:22px}
+.paket-intro .bar {margin:12px 0 4px}
+.paket-subjects {list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px 22px}
+.paket-subjects li {display:flex;align-items:center;gap:11px;min-width:0}
+.paket-subjects .subject-icon {width:38px;height:38px;flex:none}
+.paket-subjects .subject-icon .ico {width:21px;height:21px}
+.paket-subjects span:not(.subject-icon) {flex:1;min-width:0}
+.paket-subjects small,.paket .kicker small {display:block;color:var(--muted);font-weight:500;line-height:1.35}
+.paket-subjects em {font-style:normal;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}
+.paket-running {margin-top:20px}
+.paket-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:9px;margin-top:14px}
+.paket-grid a {display:grid;justify-items:center;gap:2px;padding:11px 4px 9px;background:#fff;border:1px solid #e3dce8;border-radius:12px;color:inherit;text-decoration:none}
+.paket-grid a:hover {border-color:#a88acf}
+.paket-grid a:focus-visible,.paket-source a:focus-visible {outline:3px solid #7651da;outline-offset:3px}
+.paket-grid b {font-size:1.12rem;font-variant-numeric:tabular-nums}
+.paket-grid small {color:var(--muted);font-size:.78rem}
+.paket-grid .done {background:#eff9f3;border-color:#a9cfb9}
+.paket-grid .done small {color:#1f6b45;font-weight:700}
+.paket-source {font-size:.86rem;color:var(--muted);line-height:1.55;margin-top:18px}
+.paket-source a {color:#9c3154;text-decoration:underline}
+.paket .passage {white-space:normal}
+.paket .question,.paket .passage,.paket .option span:last-child,.paket details {overflow-x:auto;overflow-y:hidden;min-width:0}
+.paket svg:not(.ico) {display:block;max-width:100%;margin:12px 0}
+.paket table {border-collapse:collapse;margin:12px 0;font-size:.94rem}
+.paket th,.paket td {border:1px solid #dcd3da;padding:6px 10px;text-align:left}
+.paket-options {margin:10px 0;padding-left:26px;line-height:1.6}
