@@ -61,7 +61,7 @@ function paketList() {
     '<h2 class="section-heading section-space">Pilih paket</h2><div class="paket-grid">' + tiles + '</div>' +
     '<section class="mixed"><div><p class="kicker">7 soal · 10 menit</p><h2>Tryout acak</h2><p>Satu soal acak dari jalur belajar setiap subtes.</p></div>' + (db.tryout ? btn("Lanjutkan tryout acak","tryout/acak",true,"play") : btn("Buka tryout acak","tryout/acak",false,"play")) + '</section>' +
     (history ? '<section class="section-space"><h2 class="section-heading">Paket terakhir</h2><div class="history">' + history + '</div></section>' : '') +
-    '<p class="paket-source">Soal paket adalah soal latihan, bukan soal UTBK asli. Sebagian besar ditulis oleh AI untuk UTBK OTW. Sebagian lain disesuaikan dari <a href="https://github.com/wwerrss/ruang-belajar-utbk" target="_blank" rel="noopener noreferrer">Ruang Belajar UTBK</a>, berlisensi <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.id" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, dan ditandai di pembahasannya.</p></div>';
+    '<p class="paket-source">Soal paket adalah soal latihan, bukan soal UTBK asli. Sebagian besar ditulis oleh AI dan belum diperiksa guru, jadi soal atau kuncinya mungkin masih ada yang keliru. Sebagian lain disesuaikan dari <a href="https://github.com/wwerrss/ruang-belajar-utbk" target="_blank" rel="noopener noreferrer">Ruang Belajar UTBK</a>, berlisensi <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.id" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, dan ditandai di pembahasannya.</p></div>';
 }
 function paketWaiting(n) {
   const failed = paketError === n;
@@ -101,7 +101,7 @@ function paketReview(r) {
     const c = r.choices[i], lang = paketLang(q), state = c===null?"Kosong":c===q.a?"Benar":"Belum tepat";
     const answer = k => '<span' + lang + '>' + "ABCDE"[k] + '. ' + q.o[k] + '</span>';
     return '<details><summary>' + (i+1) + '. ' + esc(byId(q.s).label) + ' · ' + state + '</summary>' + paketPassage(q) + '<p><strong' + lang + '>' + q.q + '</strong></p><ol class="paket-options" type="A"' + lang + '>' + q.o.map(o => '<li>' + o + '</li>').join("") + '</ol><p>Jawabanmu: ' + (c===null?'Kosong':answer(c)) + '</p><p>Jawaban benar: ' + answer(q.a) + '</p><p>' + q.e + '</p>' +
-      (q.src ? '<p class="paket-source">Disesuaikan dari <a href="' + esc(q.src.u) + '" target="_blank" rel="noopener noreferrer">' + esc(q.src.t) + '</a>, CC BY-SA 4.0.</p>' : '') + '</details>';
+      (q.src ? '<p class="paket-source">Disesuaikan dari <a href="' + esc(q.src.u) + '" target="_blank" rel="noopener noreferrer">' + esc(q.src.t) + '</a>, CC BY-SA 4.0.</p>' : '<p class="paket-source">Soal dan pembahasan ditulis oleh AI dan belum diperiksa guru.</p>') + '</details>';
   }).join("");
   const parts = subjects.map(s => {
     const own = items.flatMap((q,i) => q.s===s.id ? [r.choices[i]===q.a] : []);
