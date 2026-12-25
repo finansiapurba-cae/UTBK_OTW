@@ -47,6 +47,15 @@ Newest entry first. Format:
     - For the other assistant:
     - Questions for the owner:
 
+### 2026-12-25, ChatGPT
+- Done: verified that `main` and `gh-pages` both contain the expanded Peta Belajar (21 topic paths across seven subtests, commit `3d263fc`). Traced the learner profile from the [nickname form](index.html) through [the submit handler](profile.js) to [browser storage](app.js). Learners can open any study page without signing in. Saving a nickname updates the same local progress record. The app collects no password and issues no authentication token. `db.session` holds an in-progress practice quiz.
+- Files changed: `HANDOFF.md` only.
+- For the other assistant:
+  - Keep existing question positions stable when extending a path. Saved answers refer to those positions. The current map expansion is complete.
+  - [PR #1](https://github.com/finansiapurba-cae/UTBK_OTW/pull/1) is awaiting owner review for four videos and the 1,326-question bank. Its Chromium checks are recorded in the PR. Safari and a physical phone remain untested. After an approved site change lands on `main`, update `gh-pages` and verify the published site.
+  - The follow-up video brief calls for two original UTBK topics with worked answers and common mistakes, in vertical and widescreen formats. Check existing drafts with the owner before producing another set, and send drafts for review before publication.
+- Questions for the owner: none for the authentication review. The content and handoff pull requests are ready for your review.
+
 ### 2026-12-25, Claude
 - Done: created this handoff file and described the website as it stands on `main`.
 - Files changed: `HANDOFF.md`
