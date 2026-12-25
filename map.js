@@ -1,6 +1,13 @@
 "use strict";
 
-const mapSpots = [[15,41],[43,24],[69,43],[60,76],[27,78]];
+const mapScenes = [
+  {level:"Dasar", spots:[[15,41],[43,24],[69,43],[60,76],[27,78]],
+   trail:"M150 410 Q290 319 430 240 Q573 210 690 430 Q803 615 600 760 Q450 839 270 780"},
+  {level:"Terapan", spots:[[14,71],[33,33],[57,51],[72,75],[41,80]],
+   trail:"M140 710 C150 530 220 300 330 330 S484 548 570 510 S805 549 720 750 Q610 904 410 800"},
+  {level:"Tantangan", spots:[[16,32],[28,70],[49,44],[67,70],[78,42]],
+   trail:"M160 320 C42 518 170 760 280 700 S407 392 490 440 S576 754 670 700 Q785 626 780 420"}
+];
 const mapHints = {
   pu: "Cari dulu apakah soal meminta pola, simpulan yang pasti, atau hubungan antarbilangan. Jenis bukti yang kamu butuhkan berbeda untuk masing-masing pertanyaan.",
   ppu: "Uji jawaban dengan memasukkannya kembali ke kalimat asal. Cocokkan makna kata dan hubungan antarkalimat dengan isi paragraf.",
@@ -23,7 +30,28 @@ const mapGlyphs = {
 function mapGlyph(name) {
   return '<svg class="map-glyph" aria-hidden="true" viewBox="0 0 24 24">'+mapGlyphs[name]+'</svg>';
 }
-function selectedMapSubject() {return byId(db.mapSubject) || subjects[0];}
+function selectedMapPath() {
+  const [,requestedSubject,requestedNumber]=route();
+  const subject=subjects.find(s=>s.id===requestedSubject) || subjects.find(s=>s.id===db.mapSubject) || subjects[0];
+  const paths=pathsFor(subject);
+  const selected=paths.find(p=>p.pathNumber===Number(requestedNumber)) ||
+    paths.find(p=>p.pathNumber===db.mapPaths?.[subject.id]) || paths[0];
+  if(db.mapSubject!==subject.id || db.mapPaths?.[subject.id]!==selected.pathNumber){
+    db.mapSubject=subject.id;
+    db.mapPaths={...db.mapPaths,[subject.id]:selected.pathNumber};
+    save();
+  }
+  return selected;
+}
+function pathPicker(s) {
+  const paths=pathsFor(s);
+  return '<section class="journey-picker" aria-labelledby="journey-heading"><div class="journey-heading"><h2 id="journey-heading">Pilih jalur belajar</h2><span>'+paths.length+' jalur · '+esc(s.name)+'</span></div><div class="journey-options">'+paths.map(p=>{
+    const complete=mapCompleted(p,p.lessons.length+1);
+    const done=countDone(p);
+    const label=complete?"Trofi diraih":done+"/"+p.lessons.length+" materi";
+    return '<a class="journey-choice journey-'+p.pathNumber+'" href="#'+pathMapLink(p)+'"'+(s.id===p.id?' aria-current="page"':'')+'><span class="journey-badge" aria-hidden="true">'+p.pathNumber+'</span><span class="journey-copy"><small>Jalur '+p.pathNumber+' · '+mapScenes[p.pathNumber-1].level+'</small><strong>'+esc(p.pathTitle)+'</strong><span class="journey-count">'+(complete?mapGlyph("trophy"):icon("book"))+label+'</span></span></a>';
+  }).join("")+'</div></section>';
+}
 function mapCompleted(s,index) {
   if(index<s.lessons.length) return Boolean(db.done[idFor(s,index)]);
   if(index===s.lessons.length) return db.history.some(r=>r.mode===s.id);
@@ -36,7 +64,7 @@ function mapUnlocked(s,index) {
   return mapCompleted(s,index);
 }
 function mapStepTitle(s,i) {
-  return i<s.lessons.length ? s.lessons[i].title : i===s.lessons.length ? "Peti latihan" : "Trofi subtes";
+  return i<s.lessons.length ? s.lessons[i].title : i===s.lessons.length ? "Peti latihan" : "Trofi jalur";
 }
 function mapRoute(s,i) {
   if(i<s.lessons.length)return "baca/"+s.id+"/"+i;
@@ -46,49 +74,51 @@ function mapRoute(s,i) {
 }
 function mapTapLabel(s,i) {return i<s.lessons.length ? (mapCompleted(s,i)?"Baca ulang":"Buka pelajaran") : i===s.lessons.length?"Buka latihan":"Lihat hasil";}
 function mapNode(s,i) {
-  const done=mapCompleted(s,i),open=mapUnlocked(s,i),pos=mapSpots[i];
+  const done=mapCompleted(s,i),open=mapUnlocked(s,i),pos=mapScenes[s.pathNumber-1].spots[i];
   const status=done?"done":open?"current":"locked";
   const label=mapStepTitle(s,i)+(done?", selesai":open?", tersedia":", terkunci");
   return '<button type="button" class="map-node is-'+status+'" data-map-step="'+i+'" style="--x:'+pos[0]+'%;--y:'+pos[1]+'%" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+(i<s.lessons.length?i+1:mapGlyph(i===s.lessons.length?"chest":"trophy"))+'<span class="map-node-status">'+(done?icon("check"):open?mapGlyph("play"):mapGlyph("lock"))+'</span></button>';
 }
 function mapPage() {
-  const s=selectedMapSubject(), index=subjects.indexOf(s);
+  const s=selectedMapPath(), index=subjects.findIndex(row=>row.id===s.baseId);
+  const scene=mapScenes[s.pathNumber-1];
   const steps=s.lessons.length+2;
   let next=Array.from({length:steps},(_,i)=>i).find(i=>!mapCompleted(s,i)&&mapUnlocked(s,i));
   if(next===undefined)next=steps-1;
-  const totalLessons=subjects.reduce((n,row)=>n+countDone(row),0);
-  const trophies=subjects.filter(row=>mapCompleted(row,row.lessons.length+1)).length;
-  const level=next<s.lessons.length?"Pelajaran "+(next+1)+" dari "+s.lessons.length:next===s.lessons.length?"Latihan subtes":"Subtes selesai";
+  const totalLessons=aggregate(allPaths,countDone);
+  const trophies=allPaths.filter(row=>mapCompleted(row,row.lessons.length+1)).length;
+  const level=next<s.lessons.length?"Pelajaran "+(next+1)+" dari "+s.lessons.length:next===s.lessons.length?"Latihan jalur":"Jalur selesai";
   const groups=["TPS","Literasi"];
-  const options=groups.map(g=>'<optgroup label="'+(g==="TPS"?"Tes Potensi Skolastik":"Tes Literasi")+'">'+subjects.filter(row=>row.group===g).map(row=>'<option value="'+row.id+'" '+(row===s?"selected":"")+'>'+esc(row.name)+'</option>').join("")+'</optgroup>').join("");
+  const options=groups.map(g=>'<optgroup label="'+(g==="TPS"?"Tes Potensi Skolastik":"Tes Literasi")+'">'+subjects.filter(row=>row.group===g).map(row=>'<option value="'+row.id+'" '+(row.id===s.baseId?"selected":"")+'>'+esc(row.name)+'</option>').join("")+'</optgroup>').join("");
   return '<section class="learning-map" aria-label="Peta belajar UTBK">'+
     '<div class="map-toolbar"><div class="map-group" role="group" aria-label="Kelompok subtes">'+groups.map(g=>'<button type="button" data-map-group="'+g+'" aria-pressed="'+(s.group===g)+'">'+mapGlyph(g==="TPS"?"compass":"scroll")+' '+g+'</button>').join("")+'</div>'+
     '<div class="map-picker"><select aria-label="Pilih salah satu dari tujuh subtes" data-map-select>'+options+'</select>'+icon("chevron")+'</div>'+
-    '<a class="map-totals" href="#progres" aria-label="'+totalLessons+' pelajaran selesai dan '+trophies+' trofi subtes. Buka statistik."><span title="Pelajaran selesai">'+mapGlyph("scroll")+'<b>'+totalLessons+'</b></span><span title="Trofi subtes">'+mapGlyph("trophy")+'<b>'+trophies+'</b></span></a></div>'+
-    '<div class="map-tabs" aria-label="Pilihan belajar"><span aria-current="page">'+mapGlyph("map")+' Peta belajar</span><a href="#materi">'+icon("book")+' Daftar materi</a><a href="#mulai/'+s.id+'">'+icon("quiz")+' Latihan subtes</a></div>'+
-    '<article class="map-panel"><header class="map-heading"><button type="button" class="map-switch" data-map-subject="'+(index-1)+'" aria-label="Subtes sebelumnya" '+(index===0?"disabled":"")+'>'+icon("back")+'</button>'+
-    '<div><p>'+s.group+' <span>·</span> SUBTES '+(index+1)+' DARI '+subjects.length+'</p><h1>'+esc(s.name)+'</h1></div>'+
+    '<a class="map-totals" href="#progres" aria-label="'+totalLessons+' pelajaran selesai dan '+trophies+' trofi jalur. Buka statistik."><span title="Pelajaran selesai">'+mapGlyph("scroll")+'<b>'+totalLessons+'</b></span><span title="Trofi jalur">'+mapGlyph("trophy")+'<b>'+trophies+'</b></span></a></div>'+
+    '<div class="map-tabs" aria-label="Pilihan belajar"><span aria-current="page">'+mapGlyph("map")+' Peta belajar</span><a href="#materi">'+icon("book")+' Daftar materi</a><a href="#mulai/'+s.id+'">'+icon("quiz")+' Latihan jalur</a></div>'+
+    pathPicker(s)+'<article class="map-panel map-world-'+s.pathNumber+'"><header class="map-heading"><button type="button" class="map-switch" data-map-subject="'+(index-1)+'" aria-label="Subtes sebelumnya" '+(index===0?"disabled":"")+'>'+icon("back")+'</button>'+
+    '<div><p>'+esc(s.name)+' <span>·</span> JALUR '+s.pathNumber+' DARI '+pathsFor(s).length+'</p><h1>'+esc(s.pathTitle)+'</h1></div>'+
     '<button type="button" class="map-switch" data-map-subject="'+(index+1)+'" aria-label="Subtes berikutnya" '+(index===subjects.length-1?"disabled":"")+'>'+icon("chevron")+'</button></header>'+
     '<div class="map-scene"><div class="map-generated" aria-hidden="true"></div>'+
-    '<svg class="map-trail" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M150 410 Q290 319 430 240 Q573 210 690 430 Q803 615 600 760 Q450 839 270 780"/></svg>'+
+    '<svg class="map-trail" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path d="'+scene.trail+'"/></svg>'+
     '<button type="button" class="map-guide" data-map-help aria-label="Buka bantuan Bibi"><img src="./bibi.webp" alt="" width="120" height="120"></button>'+
     Array.from({length:steps},(_,i)=>mapNode(s,i)).join("")+'<div class="map-notice" id="map-notice" role="status" hidden></div></div>'+
-    '<div class="map-tools"><button type="button" data-map-help aria-expanded="false" aria-controls="map-coach">'+icon("chat")+' Tanya Bibi</button><a href="#mulai/'+s.id+'">'+mapGlyph("chest")+' Tantangan subtes</a></div>'+
-    '<section class="map-coach" id="map-coach" hidden><h2>Bibi bantu belajar</h2><p>'+esc(mapHints[s.id])+'</p>'+
+    '<div class="map-tools"><button type="button" data-map-help aria-expanded="false" aria-controls="map-coach">'+icon("chat")+' Tanya Bibi</button><a href="#mulai/'+s.id+'">'+mapGlyph("chest")+' Tantangan jalur</a></div>'+
+    '<section class="map-coach" id="map-coach" hidden><h2>Bibi bantu belajar</h2><p>'+esc(s.pathNumber===1?mapHints[s.baseId]:s.lessons[Math.min(next,s.lessons.length-1)].body)+'</p>'+
     '<details><summary>Lihat contoh materi</summary><p>'+esc(s.lessons[Math.min(next,s.lessons.length-1)].example)+'</p></details></section>'+
-    '<div class="map-lesson"><div><p>'+level+'</p><h2>'+esc(mapStepTitle(s,next))+'</h2><span>'+icon("book")+' '+countDone(s)+'/'+s.lessons.length+' materi selesai</span></div><a class="map-cta" href="#'+mapRoute(s,next)+'">'+mapGlyph("play")+' '+mapTapLabel(s,next)+'</a></div></article></section>';
+    '<div class="map-lesson"><div><p>'+level+'</p><h2>'+esc(mapStepTitle(s,next))+'</h2><span>'+icon("book")+' '+countDone(s)+'/'+s.lessons.length+' materi selesai</span></div><a class="map-cta" href="#'+mapRoute(s,next)+'">'+mapGlyph("play")+' '+mapTapLabel(s,next)+'</a></div>'+((next===steps-1 && s.pathNumber<pathsFor(s).length)?'<div class="journey-next"><a class="btn primary" href="#'+pathMapLink(pathsFor(s)[s.pathNumber])+'">Buka jalur berikutnya</a></div>':'')+'</article></section>';
 }
 function switchMapSubject(s,focusSelector) {
   if(!s)return;
-  db.mapSubject=s.id;save();render();
+  const dest=pathsFor(s).find(p=>p.pathNumber===db.mapPaths?.[s.baseId]) || pathsFor(s)[0];
+  nav(pathMapLink(dest));
   if(focusSelector)document.querySelector(focusSelector)?.focus({preventScroll:true});
 }
 function mapClick(event) {
   const button=event.target.closest(".learning-map button");
   if(!button||button.disabled)return false;
-  const s=selectedMapSubject();
+  const s=selectedMapPath();
   if(button.hasAttribute("data-map-subject")){
-    const offset=Number(button.dataset.mapSubject)-subjects.indexOf(s);
+    const offset=Number(button.dataset.mapSubject)-subjects.findIndex(row=>row.id===s.baseId);
     const dest=subjects[Number(button.dataset.mapSubject)];
     switchMapSubject(dest,offset>0?".map-switch:last-child:not(:disabled)":".map-switch:first-child:not(:disabled)");return true;
   }
@@ -108,7 +138,7 @@ function mapClick(event) {
     const i=Number(button.dataset.mapStep);
     if(mapUnlocked(s,i)){nav(mapRoute(s,i));return true;}
     const notice=document.getElementById("map-notice");
-    const need=i<s.lessons.length?"Selesaikan pelajaran sebelumnya untuk membuka "+s.lessons[i].title+".":i===s.lessons.length?"Selesaikan ketiga pelajaran untuk membuka peti latihan.":"Selesaikan seluruh pelajaran dan latihan subtes untuk meraih trofi.";
+    const need=i<s.lessons.length?"Selesaikan pelajaran sebelumnya untuk membuka "+s.lessons[i].title+".":i===s.lessons.length?"Selesaikan ketiga pelajaran untuk membuka peti latihan.":"Selesaikan ketiga materi dan peti latihan pada jalur ini untuk meraih trofi.";
     notice.textContent=need;
     notice.hidden=false;
     return true;

@@ -29,11 +29,32 @@ const icons = {
 };
 const esc = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const icon = name => '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24">'+(icons[name] || "")+'</svg>';
+const firstPathTitles = {
+  pu:"Pola dan simpulan", ppu:"Makna dan gagasan", pbm:"Kalimat dan paragraf",
+  pk:"Bilangan, ukuran, dan data", lip:"Klaim dan bukti", lbi:"Understanding a passage", pm:"Matematika sehari-hari"
+};
 const subjects = window.UTBK_CONTENT.map(s => {
   const [name,symbol,tile,tone,edge] = subjectInfo[s.id];
-  return {...s,name,symbol,tile,tone,edge,group:["pu","ppu","pbm","pk"].includes(s.id) ? "TPS" : "Literasi"};
+  return {...s,baseId:s.id,pathNumber:1,pathTitle:firstPathTitles[s.id],name,symbol,tile,tone,edge,group:["pu","ppu","pbm","pk"].includes(s.id) ? "TPS" : "Literasi"};
 });
-const byId = id => subjects.find(s => s.id === id);
+const pathGroups = new Map(subjects.map(subject => {
+  const more = (window.UTBK_PATHS?.[subject.id] || []).map((path, i) => ({
+    ...subject, id:subject.id+"-"+(i+2), pathNumber:i+2, pathTitle:path.title,
+    lessons:path.lessons, questions:path.questions
+  }));
+  return [subject.id, [subject, ...more]];
+}));
+function pathsFor(subject) {return pathGroups.get(subject.baseId);}
+const allPaths = subjects.flatMap(pathsFor);
+const lookup = new Map(allPaths.map(p => [p.id,p]));
+const byId = id => lookup.get(id);
+function pathMapLink(path) {return "beranda/"+path.baseId+"/"+path.pathNumber;}
+function aggregate(paths, amount) {return paths.reduce((sum,p)=>sum+amount(p),0);}
+function sampleSubjectQuestion(subject) {
+  const paths=pathsFor(subject);
+  const path=paths[Math.floor(Math.random()*paths.length)];
+  return {id:path.id,i:Math.floor(Math.random()*path.questions.length)};
+}
 const theme = s => '--tile:'+s.tile+';--tone:'+s.tone+';--edge:'+s.edge;
 const subjectIcon = s => '<span class="subject-icon" style="'+theme(s)+'">'+icon(s.symbol)+'</span>';
 const letters = "ABCD";
@@ -74,8 +95,9 @@ function bar(part,total) {
   return '<div class="bar" aria-hidden="true"><span style="width:'+Math.round(part*100/total)+'%"></span></div>';
 }
 function card(s,practice=false) {
-  const dest = (practice?"mulai/":"subtes/")+s.id;
-  return '<a class="card" style="'+theme(s)+'" href="'+href(dest)+'"><div class="card-top">'+subjectIcon(s)+'<span class="chip">'+s.group+'</span></div><h3>'+esc(s.name)+'</h3><p>'+esc(s.description)+'</p><div class="card-meta">'+(practice?'':'<span class="meta">'+icon("book")+' '+s.lessons.length+' materi</span>')+'<span class="meta">'+icon("quiz")+' '+s.questions.length+' soal</span><span class="card-open">'+icon("chevron")+'</span></div></a>';
+  const dest = (practice?"pilih-latihan/":"subtes/")+s.id;
+  const paths = pathsFor(s);
+  return '<a class="card" style="'+theme(s)+'" href="'+href(dest)+'"><div class="card-top">'+subjectIcon(s)+'<span class="chip">'+s.group+'</span></div><h3>'+esc(s.name)+'</h3><p>'+esc(s.description)+'</p><div class="card-meta">'+(practice?'':'<span class="meta">'+icon("book")+' '+aggregate(paths,p=>p.lessons.length)+' materi</span>')+'<span class="meta">'+icon("quiz")+' '+aggregate(paths,p=>p.questions.length)+' soal</span><span class="card-open">'+icon("chevron")+'</span></div></a>';
 }
 function filters() {
   return '<div class="filters" role="group" aria-label="Filter kelompok subtes">'+["Semua","TPS","Literasi"].map(g=>'<button type="button" class="filter" aria-pressed="'+(g===filter)+'" data-filter="'+g+'">'+g+' <small>'+subjects.filter(s=>g==="Semua"||g===s.group).length+'</small></button>').join("")+'</div>';
@@ -83,7 +105,7 @@ function filters() {
 function updateGrid() {
   const grid = document.querySelector("#subjects");
   if(!grid)return;
-  const result = subjects.filter(s=>(filter==="Semua"||filter===s.group)&&[s.name,s.group,s.id,...s.lessons.map(l=>l.title)].join(" ").toLocaleLowerCase("id").includes(term.trim().toLocaleLowerCase("id")));
+  const result = subjects.filter(s=>(filter==="Semua"||filter===s.group)&&[s.name,s.group,s.id,...pathsFor(s).flatMap(p=>[p.pathTitle,...p.lessons.map(l=>l.title)])].join(" ").toLocaleLowerCase("id").includes(term.trim().toLocaleLowerCase("id")));
   grid.innerHTML = result.map(s=>card(s)).join("");
   const message=document.querySelector("#no-results");
   message.hidden = result.length!==0;
@@ -92,24 +114,34 @@ function updateGrid() {
 function catalog(home) {
   return '<section class="catalog"><div class="catalog-head"><div>'+(home?'<h2 class="section-heading">Jelajahi subtes</h2>':'<h1 class="page-title">Materi belajar</h1>')+'<p>Pilih subtes untuk membuka materi dan latihan soal.</p></div>'+filters()+'</div>'+(home?'':'<label class="search">'+icon('search')+'<input type="search" id="search" aria-label="Cari subtes atau materi" placeholder="Cari subtes atau materi…" value="'+esc(term)+'"></label>')+'<div class="card-grid" id="subjects"></div><p class="empty" id="no-results" hidden>Tidak ada subtes yang cocok. Coba kata lain atau pilih kelompok Semua.</p></section>';
 }
+function pathMenu(s,practice) {
+  return '<div class="path-menu">'+pathsFor(s).map(p=>{
+    const link=practice?"mulai/"+p.id:"subtes/"+p.id;
+    const selected=!practice&&s.id===p.id?' aria-current="page"':'';
+    return '<a href="#'+link+'"'+selected+'><small>Jalur '+p.pathNumber+'</small><b>'+esc(p.pathTitle)+'</b><span>'+(practice?p.questions.length+" soal":countDone(p)+"/"+p.lessons.length+" materi selesai")+'</span></a>';
+  }).join("")+'</div>';
+}
+function practicePaths(s) {
+  return '<div class="page">'+back("Semua latihan","latihan")+'<h1 class="page-title">'+esc(s.name)+'</h1><p class="subtext">Pilih jalur yang ingin kamu latih.</p>'+pathMenu(s,true)+'</div>';
+}
 function subjectPage(s) {
   const ls = s.lessons.map((l,i)=>'<a class="lesson-link" href="#baca/'+s.id+'/'+i+'"><span class="num">'+(db.done[idFor(s,i)]?icon('check'):i+1)+'</span><strong>'+esc(l.title)+'</strong><span class="trail">'+(db.done[idFor(s,i)]?'<small>Selesai</small>':'')+icon("chevron")+'</span></a>').join("");
-  return '<div class="page">'+back("Semua subtes","materi")+'<section class="subject-banner" style="'+theme(s)+'"><div class="card-top">'+subjectIcon(s)+'<span class="chip">'+(s.group==="TPS"?"Tes Potensi Skolastik":"Tes Literasi")+'</span></div><h1 class="page-title">'+esc(s.name)+'</h1><p class="subtext">'+esc(s.description)+'</p><div class="actions">'+btn("Baca materi","baca/"+s.id+"/"+Math.max(0,s.lessons.findIndex((_,i)=>!db.done[idFor(s,i)])),true,"book")+btn("Latihan subtes","mulai/"+s.id,false,"play")+'</div></section><section class="section-space"><div class="line-head"><h2 class="section-heading">Materi subtes</h2><span class="meta">'+countDone(s)+' dari '+s.lessons.length+' selesai</span></div><div class="lesson-list">'+ls+'</div></section></div>';
+  return '<div class="page">'+back("Semua subtes","materi")+'<section class="subject-banner" style="'+theme(s)+'"><div class="card-top">'+subjectIcon(s)+'<span class="chip">'+(s.group==="TPS"?"Tes Potensi Skolastik":"Tes Literasi")+'</span></div><h1 class="page-title">'+esc(s.name)+'</h1><p class="subtext">'+esc(s.description)+'</p><div class="actions">'+btn("Baca materi","baca/"+s.id+"/"+Math.max(0,s.lessons.findIndex((_,i)=>!db.done[idFor(s,i)])),true,"book")+btn("Latihan jalur","mulai/"+s.id,false,"play")+'</div></section>'+pathMenu(s,false)+'<section class="section-space"><div class="line-head"><h2 class="section-heading">'+esc(s.pathTitle)+'</h2><span class="meta">'+countDone(s)+' dari '+s.lessons.length+' selesai</span></div><div class="lesson-list">'+ls+'</div></section></div>';
 }
 function readPage(s,i) {
   const l=s.lessons[i], complete=!!db.done[idFor(s,i)];
-  return '<div class="page-narrow">'+back(s.name,"subtes/"+s.id)+'<article class="sheet"><p class="kicker">Materi '+(i+1)+' dari '+s.lessons.length+'</p><h1 class="page-title">'+esc(l.title)+'</h1><p class="reader">'+esc(l.body)+'</p><div class="example"><strong>Contoh</strong>'+esc(l.example)+'</div><div class="actions reader-actions"><button class="btn primary" data-complete="'+s.id+'/'+i+'">'+icon('check')+(complete?(i<s.lessons.length-1?"Materi berikutnya":"Lanjut ke latihan"):(i<s.lessons.length-1?"Tandai selesai & lanjut":"Selesaikan materi"))+'</button>'+btn("Daftar materi","subtes/"+s.id)+'</div></article></div>';
+  return '<div class="page-narrow">'+back("Peta · "+s.pathTitle,pathMapLink(s))+'<article class="sheet"><p class="kicker">Materi '+(i+1)+' dari '+s.lessons.length+'</p><h1 class="page-title">'+esc(l.title)+'</h1><p class="reader">'+esc(l.body)+'</p><div class="example"><strong>Contoh</strong>'+esc(l.example)+'</div><div class="actions reader-actions"><button class="btn primary" data-complete="'+s.id+'/'+i+'">'+icon('check')+(complete?(i<s.lessons.length-1?"Materi berikutnya":"Lanjut ke latihan"):(i<s.lessons.length-1?"Tandai selesai & lanjut":"Selesaikan materi"))+'</button>'+btn("Daftar materi","subtes/"+s.id)+'</div></article></div>';
 }
 function practicePage() {
   return '<div class="page"><h1 class="page-title">Latihan soal</h1><p class="subtext">Uji pemahamanmu dan pelajari alasan di balik setiap jawaban.</p><section class="mixed"><div><p class="kicker">7 soal · 7 subtes</p><h2>Latihan campuran</h2><p>Kerjakan satu soal dari setiap subtes dalam satu sesi.</p></div>'+btn("Buka latihan campuran","mulai/campuran",true,"play")+'</section><h2 class="section-heading section-space">Latihan per subtes</h2><div class="card-grid">'+subjects.map(s=>card(s,true)).join("")+'</div></div>';
 }
-const modeTitle = mode => byId(mode)?.name || "Latihan campuran";
+const modeTitle = mode => {const p=byId(mode);return p ? p.name+" · "+p.pathTitle : "Latihan campuran";};
 function startPage(mode) {
   const s=byId(mode), existing=db.session, continuing=existing?.mode===mode;
   return '<div class="page-narrow">'+back("Semua latihan","latihan")+'<section class="sheet"><p class="kicker">Latihan mandiri · '+(s?s.questions.length:subjects.length)+' soal</p><h1 class="page-title">'+esc(modeTitle(mode))+'</h1><p class="reader">'+(s?esc(s.description):"Coba satu soal acak dari masing-masing subtes UTBK-SNBT.")+' Pilih satu jawaban, lalu periksa pembahasannya sebelum lanjut.</p>'+(existing?'<div class="example"><strong>Latihan yang sedang berjalan</strong>'+esc(modeTitle(existing.mode))+' · soal '+(existing.pos+1)+' dari '+existing.items.length+'.'+(!continuing?' Memulai latihan ini akan mengganti sesi tersebut.':'')+'</div>':'')+'<div class="actions">'+(existing?btn("Lanjutkan sesi","sesi",true,"play"):'')+(!continuing?'<button class="btn '+(existing?'':'primary')+'" data-start="'+mode+'">'+icon("play")+'Mulai latihan</button>':'')+'</div></section></div>';
 }
 function newSession(mode) {
-  const items = mode==="campuran" ? subjects.map(s=>({id:s.id,i:Math.floor(Math.random()*s.questions.length)})) : byId(mode).questions.map((_,i)=>({id:mode,i}));
+  const items = mode==="campuran" ? subjects.map(sampleSubjectQuestion) : byId(mode).questions.map((_,i)=>({id:mode,i}));
   db.session = {mode,items,pos:0,choices:[],checked:[]}; save();nav("sesi");
 }
 function sessionPage() {
@@ -119,7 +151,7 @@ function sessionPage() {
     const kind=checked?(i===q.answer?" correct":i===picked?" wrong":""):"";
     return '<button class="option'+kind+'" '+(checked?'disabled ':'')+'data-pick="'+i+'" aria-pressed="'+(picked===i)+'"><span class="letter">'+letters[i]+'</span><span>'+esc(o)+'</span></button>';
   }).join("");
-  return '<div class="page-narrow">'+back("Kembali ke latihan","latihan")+'<section class="sheet"><div class="quiz-head"><p class="kicker" style="margin:0">'+esc(s.name)+'</p><span class="meta">Soal '+(ss.pos+1)+' dari '+ss.items.length+'</span></div><div class="quiz-progress">'+bar(ss.pos+(checked?1:0),ss.items.length)+'</div>'+(q.passage?'<div class="passage"'+(s.id==="lbi"?' lang="en"':'')+'>'+esc(q.passage)+'</div>':'')+'<h1 class="question"'+(s.id==="lbi"?' lang="en"':'')+'>'+esc(q.prompt)+'</h1><div class="options"'+(s.id==="lbi"?' lang="en"':'')+'>'+opts+'</div>'+(checked?'<div class="feedback '+(good?'good':'bad')+'" role="status"><strong>'+(good?"Jawabanmu benar.":"Jawaban yang tepat adalah "+letters[q.answer]+".")+'</strong><p>'+esc(q.explanation)+'</p></div>':'')+'<div class="actions">'+(checked?'<button class="btn primary" data-next>'+(ss.pos+1===ss.items.length?"Lihat hasil":"Soal berikutnya")+'</button>':'<button class="btn primary" data-check '+(Number.isInteger(picked)?'':'disabled')+'>Periksa jawaban</button>')+'</div></section></div>';
+  return '<div class="page-narrow">'+back("Kembali ke latihan","latihan")+'<section class="sheet"><div class="quiz-head"><p class="kicker" style="margin:0">'+esc(s.name)+'</p><span class="meta">Soal '+(ss.pos+1)+' dari '+ss.items.length+'</span></div><div class="quiz-progress">'+bar(ss.pos+(checked?1:0),ss.items.length)+'</div>'+(q.passage?'<div class="passage"'+(s.baseId==="lbi"?' lang="en"':'')+'>'+esc(q.passage)+'</div>':'')+'<h1 class="question"'+(s.baseId==="lbi"?' lang="en"':'')+'>'+esc(q.prompt)+'</h1><div class="options"'+(s.baseId==="lbi"?' lang="en"':'')+'>'+opts+'</div>'+(checked?'<div class="feedback '+(good?'good':'bad')+'" role="status"><strong>'+(good?"Jawabanmu benar.":"Jawaban yang tepat adalah "+letters[q.answer]+".")+'</strong><p>'+esc(q.explanation)+'</p></div>':'')+'<div class="actions">'+(checked?'<button class="btn primary" data-next>'+(ss.pos+1===ss.items.length?"Lihat hasil":"Soal berikutnya")+'</button>':'<button class="btn primary" data-check '+(Number.isInteger(picked)?'':'disabled')+'>Periksa jawaban</button>')+'</div></section></div>';
 }
 function finishSession() {
   const ss=db.session;
@@ -128,16 +160,20 @@ function finishSession() {
 }
 function score(r) {return r.items.filter(i=>byId(i.id).questions[i.i].answer===i.choice).length;}
 function resultsPage(r) {
-  return '<div class="page-narrow">'+back("Semua latihan","latihan")+'<section class="sheet"><p class="kicker">Latihan selesai</p><h1 class="page-title">'+esc(modeTitle(r.mode))+'</h1><div class="score">'+score(r)+' / '+r.items.length+'</div><p class="subtext">jawaban benar</p><div class="actions">'+btn("Latihan lagi","mulai/"+r.mode,true,"play")+btn("Lihat progres","progres",false,"chart")+'</div></section><section class="review section-space"><h2 class="section-heading">Pembahasan soal</h2>'+r.items.map((item,j)=>{
-    const q=byId(item.id).questions[item.i], lang=item.id==='lbi'?' lang="en"':'';
+  return '<div class="page-narrow">'+back("Semua latihan","latihan")+'<section class="sheet"><p class="kicker">Latihan selesai</p><h1 class="page-title">'+esc(modeTitle(r.mode))+'</h1><div class="score">'+score(r)+' / '+r.items.length+'</div><p class="subtext">jawaban benar</p><div class="actions">'+btn("Latihan lagi","mulai/"+r.mode,true,"play")+(byId(r.mode)?btn("Kembali ke peta",pathMapLink(byId(r.mode)),false,"book"):"")+btn("Lihat progres","progres",false,"chart")+'</div></section><section class="review section-space"><h2 class="section-heading">Pembahasan soal</h2>'+r.items.map((item,j)=>{
+    const q=byId(item.id).questions[item.i], lang=byId(item.id).baseId==='lbi'?' lang="en"':'';
     return '<details><summary>Soal '+(j+1)+' · '+(q.answer===item.choice?'Benar':'Belum tepat')+'</summary>'+(q.passage?'<div class="passage"'+lang+'>'+esc(q.passage)+'</div>':'')+'<p><strong'+lang+'>'+esc(q.prompt)+'</strong></p><p>Jawabanmu: <span'+lang+'>'+esc(q.options[item.choice])+'</span></p><p>Jawaban benar: <span'+lang+'>'+esc(q.options[q.answer])+'</span></p><p>'+esc(q.explanation)+'</p></details>';
   }).join("")+'</section></div>';
 }
 function progressPage() {
   const exams=db.tryoutHistory||[];
-  const lessons = subjects.reduce((n,s)=>n+countDone(s),0), answered=subjects.reduce((n,s)=>n+countAnswered(s),0);
+  const lessons = aggregate(allPaths,countDone), answered=aggregate(allPaths,countAnswered);
   const history = db.history.map(r=>'<a class="history-entry" href="#hasil/'+r.id+'"><div><strong>'+esc(modeTitle(r.mode))+'</strong><small>'+new Date(r.id).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})+'</small></div><span class="meta">'+score(r)+' / '+r.items.length+' benar '+icon('chevron')+'</span></a>').join("") + exams.map(r=>'<a class="history-entry" href="#tryout/hasil/'+r.id+'"><div><strong>Mini tryout</strong><small>'+new Date(r.id).toLocaleDateString("id-ID")+'</small></div><span class="meta">'+tryoutCorrect(r.items)+' / '+r.items.length+' benar '+icon("chevron")+'</span></a>').join("");
-  return '<div class="page"><h1 class="page-title">Progres saya</h1><p class="subtext">'+(storageAvailable?"Progres belajarmu tersimpan di browser pada perangkat ini.":"Penyimpanan browser tidak tersedia. Progres hanya tersimpan selama halaman ini terbuka.")+'</p><div class="stats">'+[[lessons+"/21","Materi selesai"],[answered+"/35","Soal dijawab"],[db.history.length+exams.length,"Sesi selesai"]].map(([v,l])=>'<div class="stat"><strong>'+v+'</strong><span>'+l+'</span></div>').join("")+'</div>'+(db.session?'<div class="mixed"><div><h2>Lanjutkan latihan</h2><p>'+esc(modeTitle(db.session.mode))+' · soal '+(db.session.pos+1)+' dari '+db.session.items.length+'</p></div>'+btn("Buka sesi","sesi",true,"play")+'</div>':'')+'<h2 class="section-heading section-space">Progres per subtes</h2><div class="progress-list">'+subjects.map(s=>'<a class="progress-item" href="#subtes/'+s.id+'">'+subjectIcon(s)+'<span><strong>'+esc(s.name)+'</strong><small>'+countDone(s)+'/'+s.lessons.length+' materi · '+countAnswered(s)+'/'+s.questions.length+' soal</small></span>'+bar(countDone(s)+countAnswered(s),s.lessons.length+s.questions.length)+icon('chevron')+'</a>').join("")+'</div><h2 class="section-heading section-space">Riwayat latihan</h2>'+(history?'<div class="history">'+history+'</div>':'<div class="empty">Hasil dan pembahasan akan muncul setelah kamu menyelesaikan latihan pertama. <a class="text-link" href="#latihan">Pilih latihan</a></div>')+'</div>';
+  return '<div class="page"><h1 class="page-title">Progres saya</h1><p class="subtext">'+(storageAvailable?"Progres belajarmu tersimpan di browser pada perangkat ini.":"Penyimpanan browser tidak tersedia. Progres hanya tersimpan selama halaman ini terbuka.")+'</p><div class="stats">'+[[lessons+"/"+aggregate(allPaths,p=>p.lessons.length),"Materi selesai"],[answered+"/"+aggregate(allPaths,p=>p.questions.length),"Soal dijawab"],[db.history.length+exams.length,"Sesi selesai"]].map(([v,l])=>'<div class="stat"><strong>'+v+'</strong><span>'+l+'</span></div>').join("")+'</div>'+(db.session?'<div class="mixed"><div><h2>Lanjutkan latihan</h2><p>'+esc(modeTitle(db.session.mode))+' · soal '+(db.session.pos+1)+' dari '+db.session.items.length+'</p></div>'+btn("Buka sesi","sesi",true,"play")+'</div>':'')+'<h2 class="section-heading section-space">Progres per subtes</h2><div class="progress-list">'+subjects.map(s=>{
+    const paths=pathsFor(s), done=aggregate(paths,countDone), answered=aggregate(paths,countAnswered);
+    const lessons=aggregate(paths,p=>p.lessons.length), questions=aggregate(paths,p=>p.questions.length);
+    return '<a class="progress-item" href="#subtes/'+s.id+'">'+subjectIcon(s)+'<span><strong>'+esc(s.name)+'</strong><small>'+done+'/'+lessons+' materi · '+answered+'/'+questions+' soal</small></span>'+bar(done+answered,lessons+questions)+icon('chevron')+'</a>';
+  }).join("")+'</div><h2 class="section-heading section-space">Riwayat latihan</h2>'+(history?'<div class="history">'+history+'</div>':'<div class="empty">Hasil dan pembahasan akan muncul setelah kamu menyelesaikan latihan pertama. <a class="text-link" href="#latihan">Pilih latihan</a></div>')+'</div>';
 }
 function render(focusMain=false) {
   const [page,arg,idx] = route(), s=byId(arg);
@@ -148,6 +184,7 @@ function render(focusMain=false) {
   else if(page==="subtes"&&s){html=subjectPage(s);current="materi";title=s.name;}
   else if(page==="baca"&&s&&/^\d+$/.test(idx)&&s.lessons[Number(idx)]){html=readPage(s,Number(idx));current="materi";title=s.lessons[Number(idx)].title;}
   else if(page==="tryout"){html=tryoutPage();current="tryout";title="Mini tryout";}
+  else if(page==="pilih-latihan"&&s){html=practicePaths(s);current="latihan";title=s.name;}
   else if(page==="latihan"){html=practicePage();current="latihan";title="Latihan soal";}
   else if(page==="mulai"&&(s||arg==="campuran")){html=startPage(arg);current="latihan";title=modeTitle(arg);}
   else if(page==="sesi"){html=db.session?sessionPage():practicePage();current="latihan";title="Latihan soal";}
@@ -181,5 +218,10 @@ main.addEventListener("click",e=>{
     ss.pos++;save();render(true);
   }
 });
-window.addEventListener("hashchange",()=>render(true));
+window.addEventListener("hashchange",event=>{
+  const previous = new URL(event.oldURL).hash.slice(1).split("/")[0] || "beranda";
+  const onMap = previous==="beranda" && route()[0]==="beranda" && route().length>1;
+  render(!onMap);
+  if(onMap) document.querySelector('.journey-choice[aria-current="page"]')?.focus({preventScroll:true});
+});
 render();

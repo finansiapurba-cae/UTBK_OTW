@@ -28,3 +28,9 @@ nav a[aria-current]{color:#225aa9;background:#dfecfc}nav a:hover{background:#f1f
 @media(max-width:760px){.header-inner.shell{width:calc(100% - 28px);gap:12px}.shell{width:calc(100% - 28px)}nav a{padding:8px 10px}.learner-name{display:none}.brand{font-size:1.45rem}.brand img{width:39px;height:39px}}
 @media(max-width:540px){.header-inner{padding-block:7px 1px}.header-inner nav{display:flex;justify-content:space-between;margin:3px 0 6px}.header-inner nav a{font-size:.95rem;flex:1;text-align:center}.learner{grid-column:2;grid-row:1}.shell{width:calc(100% - 20px)}.learner-name{display:inline}.site-header .brand img{width:37px;height:37px}}
 
+.path-menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.path-menu a{min-width:0;display:grid;gap:6px;padding:16px;border-radius:15px;background:#fff;border:1px solid #e9d6dd;color:var(--ink);box-shadow:0 3px 0 #e9dbe0}
+.path-menu a:hover,.path-menu a[aria-current]{border-color:#bf456e;background:#fff3f6}
+.path-menu small{font-size:.8rem;color:#9d355b;font-weight:750}
+.path-menu span{font-size:.86rem;color:var(--muted)}
+@media(max-width:560px){.path-menu{grid-template-columns:1fr;gap:8px}.path-menu a{padding:12px 15px;gap:3px}}

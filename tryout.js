@@ -64,7 +64,7 @@ function tryoutReview(result) {
   const rows = result.items.map((item, i) => {
     const subject = byId(item.id);
     const q = subject.questions[item.i];
-    const lang = item.id === "lbi" ? ' lang="en"' : '';
+    const lang = subject.baseId === "lbi" ? ' lang="en"' : '';
     const state = item.choice === null ? "Kosong" : item.choice === q.answer ? "Benar" : "Belum tepat";
     return '<details><summary>' + (i + 1) + '. ' + esc(subject.name) + ' · ' + state + '</summary>' +
       (q.passage ? '<div class="passage"' + lang + '>' + esc(q.passage) + '</div>' : '') +
@@ -110,7 +110,7 @@ function tryoutPage() {
   const item = active.items[active.pos];
   const subject = byId(item.id);
   const q = subject.questions[item.i];
-  const lang = item.id === "lbi" ? ' lang="en"' : '';
+  const lang = subject.baseId === "lbi" ? ' lang="en"' : '';
   const count = tryoutCount(active.items);
   const numbers = active.items.map((v, i) =>
     '<button type="button" class="btn tryout-number' + (i === active.pos ? ' primary' : '') +
@@ -141,9 +141,7 @@ document.addEventListener("click", event => {
   const action = button.dataset.tryout;
   if (action === "start" && !db.tryout) {
     const start = Date.now();
-    db.tryout = {id: start, start, until: start + TRYOUT_DURATION, pos: 0, items: subjects.map(s => ({
-      id: s.id, i: Math.floor(Math.random() * s.questions.length), choice: null
-    }))};
+    db.tryout = {id: start, start, until: start + TRYOUT_DURATION, pos: 0, items: subjects.map(s => ({...sampleSubjectQuestion(s), choice:null}))};
     tryoutConfirm = false;
   } else if (db.tryout) {
     const active = db.tryout;
