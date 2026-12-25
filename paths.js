@@ -4,19 +4,19 @@ window.UTBK_PATHS = {
       "title": "Aturan dan urutan",
       "lessons": [
         {
-          "title": "Syarat perlu dan syarat cukup",
-          "body": "Pada aturan «jika A, maka B», terjadinya A menjamin B. Untuk mengecek simpulan, bayangkan apakah B mungkin terjadi melalui jalan lain.",
-          "example": "Panitia mengatakan setiap finalis menerima surel. Rani menerima surel. Ia bisa saja penerima undangan penonton. Sebaliknya, jika Deni tidak menerima surel, Deni pasti bukan finalis menurut aturan itu."
+          "title": "Kapan kita bisa bilang “pasti”?",
+          "body": "Perhatikan arah aturannya. Kalau A terjadi, B pasti terjadi. Kalau kamu hanya tahu B terjadi, cek dulu apakah ada cara lain B bisa terjadi.",
+          "example": "Semua finalis mendapat email. Tahu Rani finalis? Berarti Rani pasti mendapat email. Tapi kalau kamu hanya tahu Rani mendapat email, kamu belum bisa bilang dia finalis. Penonton juga bisa mendapat undangan lewat email."
         },
         {
-          "title": "Merangkai urutan kegiatan",
-          "body": "Letakkan kegiatan yang memiliki waktu tetap terlebih dahulu. Masukkan aturan «tepat sesudah» sebagai satu pasangan, lalu pertimbangkan semua posisi yang tersisa.",
-          "example": "Empat sesi P, Q, R, S berlangsung bergantian. Q tepat sesudah P dan R tampil terakhir. Pasangan PQ dapat mengisi urutan 1–2 atau 2–3, sehingga S dapat tampil pertama atau ketiga."
+          "title": "Menyusun kegiatan sesuai urutan",
+          "body": "Isi dulu jadwal yang waktunya sudah pasti. Kalau dua kegiatan harus berurutan tanpa jeda, anggap keduanya satu pasangan.",
+          "example": "Ada empat acara. Pengumuman harus terakhir. Sambutan harus langsung disusul doa. Jika sambutan di urutan pertama, doa di urutan kedua. Jika sambutan di urutan kedua, doa di urutan ketiga. Kedua jadwal itu boleh."
         },
         {
-          "title": "Menguji kemungkinan",
-          "body": "Satu susunan yang mematuhi semua aturan cukup untuk menunjukkan sesuatu mungkin terjadi. Untuk menyatakan sesuatu pasti, singkirkan semua susunan yang melanggarnya.",
-          "example": "A, B, C duduk satu baris. A harus di kiri B. Urutan ACB sah, jadi C mungkin di tengah. Urutan CAB juga sah, sehingga C tidak harus di tengah."
+          "title": "Membedakan “mungkin” dan “pasti”",
+          "body": "Untuk bilang “mungkin”, kamu cukup menemukan satu contoh yang mengikuti aturan. Untuk bilang “pasti”, jawabannya harus benar di semua contoh yang mengikuti aturan.",
+          "example": "Ani harus duduk di sebelah kiri Budi. Coba baca posisi ini dari kiri ke kanan: Ani, Cici, Budi. Cici bisa duduk di tengah. Coba lagi: Cici, Ani, Budi. Aturannya tetap terpenuhi. Jadi Cici mungkin di tengah, tapi tidak harus."
         }
       ],
       "questions": [
@@ -83,22 +83,22 @@ window.UTBK_PATHS = {
       ]
     },
     {
-      "title": "Menimbang bukti dan argumen",
+      "title": "Memeriksa alasan di balik kesimpulan",
       "lessons": [
         {
-          "title": "Mencari penjelasan tandingan",
-          "body": "Ketika dua peristiwa muncul bersamaan, periksa apakah faktor lain berubah pada waktu yang sama. Faktor itu dapat menjelaskan sebagian atau seluruh perubahan yang tampak.",
-          "example": "Kunjungan taman naik setelah jalur sepeda dibuka, tepat ketika libur sekolah mulai. Bandingkan perubahan dengan taman serupa yang juga memasuki liburan tetapi belum membuka jalur sepeda."
+          "title": "Mungkinkah ada penyebab lain?",
+          "body": "Kalau satu kejadian terjadi setelah kejadian lain, cari tahu apa lagi yang berubah pada waktu itu. Mungkin ada lebih dari satu penyebab.",
+          "example": "Taman jadi lebih ramai setelah jalur sepeda dibuka. Ternyata, minggu itu juga awal libur sekolah. Apakah orang datang untuk bersepeda atau karena sedang libur? Coba bandingkan dengan taman serupa yang juga memasuki liburan, tetapi jalur sepedanya belum dibuka."
         },
         {
-          "title": "Memeriksa penyebut dan sampel",
-          "body": "Sebelum menyimpulkan satu kelompok lebih berhasil, cek siapa yang masuk ke hitungan dan berapa banyak orang yang berpeluang menghasilkan keberhasilan itu.",
-          "example": "Kursus A meluluskan 36 dari 40 peserta dan B meluluskan 45 dari 60. B memiliki lebih banyak lulusan, sedangkan proporsi kelulusan A lebih tinggi, yakni 90% dibanding 75%."
+          "title": "Berapa orang dari berapa orang?",
+          "body": "Kalau ingin tahu kelompok mana yang lebih sering berhasil, tanyakan dua hal. Berapa orang yang berhasil? Dari berapa orang yang ikut?",
+          "example": "Di kelas A, 36 dari 40 siswa lulus. Di kelas B, 45 dari 60 siswa lulus. Kelas B punya lebih banyak lulusan. Tapi kalau dihitung per 100 siswa, kelas A lebih tinggi: 36 ÷ 40 = 90%, sedangkan 45 ÷ 60 = 75%."
         },
         {
-          "title": "Menemukan asumsi penghubung",
-          "body": "Tandai dulu bukti dan simpulan. Bayangkan kondisi ketika buktinya tetap benar tetapi simpulannya gagal. Kondisi itu menunjukkan asumsi apa yang dibutuhkan.",
-          "example": "«Seluruh tamu sudah memiliki kursi karena ada 80 kursi untuk 75 tamu.» Argumen ini mengandaikan setidaknya 75 kursi dapat dipakai. Jika sepuluh kursi rusak, jumlah fisik 80 tidak cukup."
+          "title": "Apa yang kita anggap benar?",
+          "body": "Saat membaca kesimpulan, coba tanya, “Apa yang harus benar supaya kesimpulan ini masuk akal?” Kadang jawabannya tidak tertulis. Hal yang kita anggap benar itu disebut asumsi.",
+          "example": "Ada 80 kursi untuk 75 tamu. Dita bilang, “Semua tamu bisa duduk.” Dita menganggap setidaknya 75 kursi bisa dipakai.\n\nBagaimana kalau 10 kursi rusak? Kursi yang bisa dipakai tinggal 70. Jadi, ada 5 tamu yang tidak kebagian kursi."
         }
       ],
       "questions": [
@@ -170,19 +170,19 @@ window.UTBK_PATHS = {
       "title": "Pola dan fungsi",
       "lessons": [
         {
-          "title": "Membentuk rumus barisan",
-          "body": "Jika setiap kenaikan nomor langkah memberi tambahan tetap d, nilai pada langkah n adalah nilai langkah pertama ditambah (n − 1) kali d.",
-          "example": "Baris pertama berisi 8 kursi, lalu tiap baris berikutnya bertambah 3 kursi. Baris keenam memuat 8 + 5 × 3 = 23 kursi. Ada lima penambahan dari baris pertama ke baris keenam."
+          "title": "Mencari angka berikutnya dalam pola",
+          "body": "Lihat berapa banyak yang bertambah dari satu langkah ke langkah berikutnya. Kalau tambahannya selalu sama, mulai dari angka pertama lalu tambahkan sebanyak langkah yang kamu lewati.",
+          "example": "Baris pertama punya 8 kursi. Tiap baris berikutnya punya 3 kursi lebih banyak. Dari baris pertama ke baris keenam ada 5 kali penambahan. Jadi, baris keenam punya 8 + (5 × 3) = 23 kursi."
         },
         {
-          "title": "Membaca fungsi linear",
-          "body": "Pada fungsi f(x) = ax + b, koefisien a menyatakan perubahan keluaran per satu kenaikan masukan. Tentukan a dari dua pasangan nilai, lalu gunakan satu pasangan untuk mencari b.",
-          "example": "Jika f(2) = 11 dan f(5) = 23, masukan naik 3 dan keluaran naik 12. Jadi a = 4. Dari 11 = 4 × 2 + b diperoleh b = 3."
+          "title": "Membaca aturan fungsi linear",
+          "body": "Fungsi adalah aturan yang mengubah angka awal menjadi angka hasil. Tulisan f(2) = 11 berarti angka 2 menghasilkan 11. Dalam fungsi linear, setiap kali angka awal naik 1, angka hasil berubah dengan jumlah yang tetap.",
+          "example": "Misalnya f(2) = 11 dan f(5) = 23. Angka awal naik 3, sementara hasilnya naik 12. Jadi, tiap naik 1, hasilnya naik 12 ÷ 3 = 4. Untuk mencari aturan lengkapnya, coba 4 × 2 = 8. Agar menjadi 11, perlu tambah 3. Aturannya f(x) = 4 × x + 3."
         },
         {
-          "title": "Mengurutkan dua operasi",
-          "body": "Pada komposisi g(f(x)), kerjakan f terlebih dahulu. Untuk menemukan nilai awal dari hasil akhir, balikkan operasi dalam urutan terbalik.",
-          "example": "Mesin pertama mengalikan masukan dengan 3 dan mesin kedua menambah 4. Jika hasil akhir 25, nilai sebelum penambahan adalah 21 dan nilai awal 21 ÷ 3 = 7."
+          "title": "Mengikuti dua langkah hitung",
+          "body": "Kerjakan langkah sesuai urutan. Tulisan g(f(x)) berarti kerjakan f dulu, lalu pakai hasilnya untuk g. Kalau yang diketahui justru hasil akhirnya, mulai dari langkah terakhir dan balik cara hitungnya.",
+          "example": "Sebuah angka dikali 3, lalu ditambah 4. Hasilnya 25. Angka awalnya berapa? Balik langkah terakhir dulu. 25 − 4 = 21. Lalu balik langkah sebelumnya. 21 ÷ 3 = 7. Cek dari awal. 7 × 3 + 4 = 25."
         }
       ],
       "questions": [
@@ -249,22 +249,22 @@ window.UTBK_PATHS = {
       ]
     },
     {
-      "title": "Pencacahan dengan syarat",
+      "title": "Menghitung banyak cara",
       "lessons": [
         {
-          "title": "Membedakan urutan dan pilihan",
-          "body": "Jika tiap posisi memegang peran berbeda, hitung kemungkinan untuk setiap posisi. Jika hanya himpunan anggota yang penting, hilangkan hitungan ganda akibat menukar posisi.",
-          "example": "Dari empat orang, ketua dan wakil dipilih dalam 4 × 3 = 12 cara. Untuk memilih dua anggota dengan tugas sama, setiap pasangan terhitung dua kali dalam hitungan tadi. Ada 12 ÷ 2 = 6 pasangan."
+          "title": "Kapan urutan perlu dihitung?",
+          "body": "Bayangkan dua orang yang terpilih bertukar tempat. Kalau tugas mereka ikut berubah, hitung keduanya sebagai dua pilihan. Kalau keduanya tetap menjadi anggota tim yang sama, hitung pasangan itu sekali saja.",
+          "example": "Dari 4 siswa, ada 4 pilihan ketua dan 3 pilihan wakil. Totalnya 4 × 3 = 12 cara. Kalau kamu hanya memilih 2 anggota tim, Ani dan Bima membentuk tim yang sama dengan Bima dan Ani. Jadi, hanya ada 12 ÷ 2 = 6 tim."
         },
         {
-          "title": "Membagi persoalan menjadi kasus",
-          "body": "Gunakan kasus yang tidak saling tumpang tindih. Hitung setiap kasus sesuai pembatasnya, lalu tambahkan hasilnya. Cek bahwa semua kemungkinan sudah masuk.",
-          "example": "Dari 3 peserta seni dan 2 sains, dipilih pasangan dengan sedikitnya satu peserta seni. Dua peserta seni memberi 3 pasangan. Satu seni dan satu sains memberi 3 × 2 = 6. Total 9 pasangan."
+          "title": "Menghitung pilihan per kelompok",
+          "body": "Kalau soal memberi syarat, bagi pilihan menjadi beberapa kelompok. Pastikan setiap pilihan masuk tepat satu kelompok. Hitung isi tiap kelompok, lalu jumlahkan.",
+          "example": "Ada 3 anak klub seni dan 2 anak klub sains. Tiap anak hanya ikut satu klub. Kamu ingin memilih 2 anak, dan sedikitnya 1 harus dari klub seni. Dua anak seni bisa dipilih dalam 3 × 2 ÷ 2 = 3 cara. Satu anak seni dan satu anak sains bisa dipilih dalam 3 × 2 = 6 cara. Totalnya 3 + 6 = 9 pasangan."
         },
         {
-          "title": "Menghitung lewat komplemen",
-          "body": "Syarat «setidaknya satu» sering lebih mudah dihitung dari semua cara dikurangi cara yang sama sekali tidak memenuhi syarat. Gunakan satu jenis hitungan secara konsisten.",
-          "example": "Dari 5 buku berbeda, termasuk 2 buku cerita, pilih 2 untuk dipajang tanpa memperhatikan urutan. Ada 10 pasangan seluruhnya dan 3 pasangan tanpa buku cerita. Ada 7 pasangan dengan setidaknya satu cerita."
+          "title": "Mengurangi pilihan yang tidak cocok",
+          "body": "“Setidaknya satu” berarti satu atau lebih. Coba hitung semua pilihan dulu, lalu kurangi pilihan yang sama sekali tidak memenuhi syarat. Cara ini disebut menghitung lewat komplemen.",
+          "example": "Ada 5 buku berbeda. Dua buku cerita dan tiga buku pelajaran. Kamu ingin memilih 2 buku dengan setidaknya 1 buku cerita. Semua pasangan ada 5 × 4 ÷ 2 = 10. Pasangan yang keduanya buku pelajaran ada 3 × 2 ÷ 2 = 3. Jadi, ada 10 − 3 = 7 pasangan yang bisa dipilih."
         }
       ],
       "questions": [
@@ -333,22 +333,22 @@ window.UTBK_PATHS = {
   ],
   "pm": [
     {
-      "title": "Membaca tren dari data",
+      "title": "Membaca perubahan dari data",
       "lessons": [
         {
-          "title": "Membedakan persen dan poin persentase",
-          "body": "Perubahan dari satu persentase ke persentase lain dapat dinyatakan sebagai selisih dua angka atau perubahan relatif terhadap angka awal. Periksa besaran yang diminta.",
-          "example": "Kehadiran naik dari 60% ke 75%. Kenaikannya 15 poin persentase. Jika dibandingkan dengan tingkat awal, kenaikan relatifnya 15 ÷ 60 × 100% = 25%."
+          "title": "Naik berapa persen?",
+          "body": "Kalau kamu mengurangi dua angka persen, sebut selisihnya dalam poin persentase. Kalau ditanya berapa persen kenaikannya dibandingkan dengan awal, bagi selisih itu dengan angka awal, lalu kalikan 100%.",
+          "example": "Kehadiran siswa naik dari 60% ke 75%. Selisihnya 75 − 60 = 15 poin persentase. Dibandingkan dengan tingkat kehadiran awal, kenaikannya 15 ÷ 60 × 100% = 25%."
         },
         {
-          "title": "Membandingkan dengan penyebut yang adil",
-          "body": "Bila ukuran kelompok berbeda, pilih ukuran per orang, per hari, atau per satuan lain yang sesuai pertanyaan. Hitung ukuran itu pada setiap kelompok sebelum menarik simpulan.",
-          "example": "Loket A melayani 96 orang selama 4 jam, loket B 115 orang selama 5 jam. A melayani 24 orang per jam dan B 23. Total B lebih besar, tetapi laju layanan rata-rata A lebih tinggi."
+          "title": "Membandingkan jumlah per jam",
+          "body": "Dua loket bisa punya jumlah pelanggan yang berbeda karena lama bukanya berbeda. Untuk tahu mana yang melayani lebih banyak orang per jam, bagi jumlah pelanggan tiap loket dengan lama loket itu buka.",
+          "example": "Loket A melayani 96 orang dalam 4 jam. Rata-ratanya 96 ÷ 4 = 24 orang per jam. Loket B melayani 115 orang dalam 5 jam, yaitu 115 ÷ 5 = 23 orang per jam. Loket A melayani 1 orang lebih banyak per jam, meskipun jumlah pelanggan B lebih besar."
         },
         {
-          "title": "Memisahkan tambahan dan jumlah terkumpul",
-          "body": "Catatan kumulatif mencakup semua kejadian sejak awal. Selisih dua catatan kumulatif memberi jumlah kejadian selama selang di antaranya. Pertimbangkan panjang selang untuk menghitung laju.",
-          "example": "Donasi terkumpul 36 paket pada akhir Selasa dan 63 paket pada akhir Kamis. Selama Rabu dan Kamis bertambah 27 paket. Rata-rata pada dua hari itu sebesar 13,5 paket per hari."
+          "title": "Mencari berapa yang bertambah",
+          "body": "Jumlah kumulatif berarti jumlah yang sudah terkumpul sejak awal. Untuk mencari tambahan selama beberapa hari, kurangi jumlah terakhir dengan jumlah sebelum hari-hari itu.",
+          "example": "Pada Selasa malam sudah terkumpul 36 paket donasi. Pada Kamis malam jumlahnya 63 paket. Jadi, selama Rabu dan Kamis ada tambahan 63 − 36 = 27 paket. Rata-ratanya 27 ÷ 2 = 13,5 paket per hari."
         }
       ],
       "questions": [
@@ -415,22 +415,22 @@ window.UTBK_PATHS = {
       ]
     },
     {
-      "title": "Keputusan dengan beberapa batas",
+      "title": "Memilih rencana yang bisa dijalankan",
       "lessons": [
         {
-          "title": "Membaca kendala sumber daya",
-          "body": "Nyatakan pilihan sebagai variabel, lalu tulis satu batas untuk tiap sumber daya. Periksa setiap rencana pada semua batas, termasuk syarat bilangan bulat.",
-          "example": "Paket A memakai 2 lembar karton dan 1 pita. Paket B memakai 1 karton dan 2 pita. Dari 8 karton dan 7 pita, rencana 3 A dan 2 B tepat memakai 8 karton serta 7 pita. Rencana 4 A dan 1 B melewati batas karton."
+          "title": "Memeriksa apakah bahan cukup",
+          "body": "Mulai dari jumlah barang yang ingin dibuat. Hitung berapa banyak tiap bahan yang akan dipakai, lalu cocokkan satu per satu dengan persediaan. Kalau satu bahan saja kurang, rencananya perlu diubah.",
+          "example": "Kamu punya 8 lembar karton dan 7 pita. Paket A perlu 2 karton dan 1 pita. Paket B perlu 1 karton dan 2 pita. Kalau membuat 3 A dan 2 B, kamu memakai (3 × 2) + 2 = 8 karton dan 3 + (2 × 2) = 7 pita. Bahannya pas. Kalau membuat 4 A dan 1 B, kamu perlu 9 karton. Kurang 1 lembar."
         },
         {
-          "title": "Mencari hasil terbaik yang mungkin",
-          "body": "Setelah membentuk model, batasi jumlah pilihan yang perlu diuji. Untuk tiap kemungkinan jumlah satu jenis, cari jumlah terbesar jenis lain yang masih diizinkan. Bandingkan nilai tujuan.",
-          "example": "Tersedia 10 satuan ruang. Kotak A berukuran 3 dan bernilai 5 poin, kotak B berukuran 4 dan bernilai 7 poin. Jika B berjumlah 0, 1, atau 2, skor terbaik masing-masing 15, 17, dan 14. Pilihan terbaik ialah 2 A dan 1 B."
+          "title": "Mencari pilihan dengan poin terbanyak",
+          "body": "Coba jumlah yang mungkin untuk satu jenis barang. Untuk setiap pilihan, cek berapa barang lain yang masih muat. Hitung poinnya, lalu pilih jumlah poin terbesar.",
+          "example": "Rak punya 10 tempat. Kotak A memakai 3 tempat dan memberi 5 poin. Kotak B memakai 4 tempat dan memberi 7 poin. Paling banyak 2 kotak B bisa masuk. Coba ketiga pilihan ini.\n• Tanpa B, muat 3 A. Poinnya 3 × 5 = 15.\n• Dengan 1 B, muat 2 A. Poinnya 7 + (2 × 5) = 17.\n• Dengan 2 B, tidak ada A yang muat. Poinnya 2 × 7 = 14.\nPilihan terbaik adalah 1 B dan 2 A, dengan 17 poin."
         },
         {
-          "title": "Memeriksa pembulatan dan sisa",
-          "body": "Untuk benda yang tidak dapat dipecah, pembulatan bergantung pada tujuan. Kapasitas minimum dibulatkan ke atas, sedangkan jumlah maksimum yang muat dibulatkan ke bawah. Uji kembali hasil pada semua syarat.",
-          "example": "Dari 46 liter minuman, botol utuh berisi 3 liter dapat diisi penuh sebanyak 15 buah, dengan sisa 1 liter. Untuk menampung seluruh minuman, diperlukan 16 botol, satu di antaranya tidak penuh."
+          "title": "Kapan perlu membulatkan ke atas?",
+          "body": "Perhatikan apa yang ditanyakan. Kalau kamu hanya menghitung wadah yang penuh, hitung yang benar-benar terisi penuh. Kalau semua isi harus tertampung, siapkan satu wadah lagi untuk sisanya.",
+          "example": "Ada 46 liter minuman dan setiap botol muat 3 liter. Kamu bisa mengisi penuh 15 botol karena 15 × 3 = 45 liter. Masih ada 1 liter. Jadi, 15 botol bisa diisi penuh, tetapi untuk membawa semua minuman kamu perlu 16 botol."
         }
       ],
       "questions": [
@@ -499,22 +499,22 @@ window.UTBK_PATHS = {
   ],
   "ppu": [
     {
-      "title": "Jaringan makna kata",
+      "title": "Hubungan dan arti kata",
       "lessons": [
         {
-          "title": "Kata umum dan kata khusus",
-          "body": "Uji hubungan antara dua istilah dengan pola “setiap X termasuk Y”. Jika kalimat itu berlaku, Y mencakup X. Dua istilah yang berada pada tingkat sama dapat sama-sama menjadi anggota kelompok Y.",
-          "example": "Setiap biola termasuk alat musik. Akan tetapi, menyebut bahwa seseorang membawa alat musik belum cukup untuk menyimpulkan bahwa ia membawa biola."
+          "title": "Mana nama kelompok, mana nama jenis?",
+          "body": "Coba katakan, “Semua ... termasuk ...”. Taruh nama jenis di bagian pertama dan nama kelompok di bagian kedua. Cek apakah kalimatnya benar.",
+          "example": "Semua biola termasuk alat musik. Jadi, “biola” adalah nama jenis dan “alat musik” adalah nama kelompok. Kalau temanmu bilang ia membawa alat musik, ia bisa saja membawa gitar."
         },
         {
-          "title": "Makna yang dibawa imbuhan",
-          "body": "Temukan kata dasar, lalu periksa peran bentuk turunannya dalam kalimat. Sebuah bentuk dapat menunjukkan pelaku, alat, proses, atau hasil. Makna akhirnya mengikuti konteks.",
-          "example": "Dalam “penyaring air itu dipasang di ujung pipa”, penyaring adalah alat. Dalam “penyaring naskah mewawancarai penulis”, penyaring merujuk pada orang."
+          "title": "Apa yang berubah saat kata diberi imbuhan?",
+          "body": "Mulai dari kata dasarnya. Lalu baca kata lengkapnya dalam kalimat. Apakah kata itu menyebut orang, alat, atau kegiatan?",
+          "example": "Kata dasarnya “saring”. Dalam “Ibu mencuci penyaring teh”, yang dicuci adalah alat. Dalam “Penyaringan air memakan waktu satu jam”, yang memakan waktu adalah kegiatan menyaring air."
         },
         {
-          "title": "Pasangan kata yang tepat",
-          "body": "Sejumlah kata biasa berpasangan dalam konteks tertentu. Perhatikan kegiatan yang sedang terjadi, lalu pilih kata yang mempertahankan makna teknis pasangan itu.",
-          "example": "“Menempuh jarak lima kilometer” menjelaskan panjang perjalanan. Untuk lamanya perjalanan, gunakan “memerlukan waktu satu jam”."
+          "title": "Memilih kata yang cocok dipasangkan",
+          "body": "Lihat apa yang ingin kamu ceritakan. Kata yang cocok untuk menyebut jarak bisa berbeda dari kata yang cocok untuk menyebut waktu.",
+          "example": "“Bus menempuh jarak 30 kilometer” menjawab seberapa jauh bus berjalan. “Perjalanan memerlukan waktu satu jam” menjawab berapa lama. Kata “menempuh” cocok dengan “jarak”, sedangkan “memerlukan” cocok dengan “waktu”."
         }
       ],
       "questions": [
@@ -581,22 +581,22 @@ window.UTBK_PATHS = {
       ]
     },
     {
-      "title": "Maksud di balik ujaran",
+      "title": "Apa maksud pembicara?",
       "lessons": [
         {
-          "title": "Membedakan isi dan maksud",
-          "body": "Pisahkan informasi yang diucapkan dari tindakan yang secara wajar diminta pembicara. Perhatikan situasi, lawan bicara, dan pilihan kata.",
-          "example": "Ketika petugas berkata kepada antrean yang menutup pintu, “Jalur keluar masih dipakai,” ia sekaligus meminta orang memberi jalan."
+          "title": "Apa yang diharapkan pembicara?",
+          "body": "Orang kadang menyampaikan permintaan tanpa mengatakan “tolong”. Lihat situasinya. Setelah mendengar kalimat itu, apa yang diharapkan dari pendengarnya?",
+          "example": "Beberapa siswa mengobrol tepat di depan pintu. Petugas berkata, “Sebentar lagi orang-orang akan keluar lewat sini.” Ia memberi tahu apa yang akan terjadi sekaligus meminta siswa bergeser."
         },
         {
-          "title": "Menimbang kekuatan pernyataan",
-          "body": "Kata seperti mungkin, cenderung, selalu, dan pasti mengatur seberapa kuat penulis menyatakan sesuatu. Pertahankan kekuatan itu ketika membuat parafrasa.",
-          "example": "“Sebagian warga mungkin beralih ke bus” masih membuka kemungkinan bahwa warga tetap memakai kendaraan lama. Kata “pasti” menghapus kehati-hatian itu."
+          "title": "Seberapa yakin penulisnya?",
+          "body": "Saat menulis ulang kalimat, pertahankan siapa yang dibahas dan seberapa yakin penulisnya. Perhatikan kata “sebagian”, “mungkin”, “semua”, dan “pasti”.",
+          "example": "“Sebagian siswa mungkin naik bus.” Kamu bisa menulis, “Ada siswa yang bisa jadi akan naik bus.” Kalau kamu menulis “Semua siswa pasti naik bus”, jumlah siswa dan tingkat kepastiannya sama-sama berubah."
         },
         {
-          "title": "Menafsirkan perbandingan",
-          "body": "Cari ciri yang benar-benar dipindahkan dari pembanding ke hal yang dibahas. Ciri lain pada pembanding belum tentu berlaku.",
-          "example": "Jika editor menyebut judul sebagai “pintu masuk bacaan”, kesamaannya ialah fungsi memperkenalkan isi. Judul tentu tidak memiliki engsel atau ukuran pintu."
+          "title": "Apa maksud perbandingan ini?",
+          "body": "Kadang penulis menjelaskan sesuatu dengan membandingkannya dengan benda yang kita kenal. Cari persamaan yang cocok dengan isi kalimat.",
+          "example": "“Judul adalah pintu masuk sebuah cerita.” Apa yang kita temui lebih dulu saat masuk rumah? Pintu. Begitu juga saat mulai membaca cerita, judul memberi kita gambaran awal tentang isinya."
         }
       ],
       "questions": [
@@ -665,22 +665,22 @@ window.UTBK_PATHS = {
   ],
   "pbm": [
     {
-      "title": "Menyunting agar makna tepat",
+      "title": "Memperbaiki kalimat tanpa mengubah arti",
       "lessons": [
         {
-          "title": "Memperjelas pelaku",
-          "body": "Dua pelaku dalam satu kalimat dapat membuat kata ia atau -nya merujuk ke orang yang berbeda. Ulangi nama atau jabatan bila pembaca memerlukan kepastian.",
-          "example": "Kalimat “Rina mengabari Mira setelah ia tiba” belum menunjukkan siapa yang tiba. Jika Mira yang tiba, tulis “Setelah Mira tiba, Rina mengabarinya.”"
+          "title": "Siapa yang dimaksud dengan “ia”?",
+          "body": "Kalau ada dua orang dalam satu kalimat, kata “ia” atau “-nya” bisa membingungkan. Sebutkan lagi nama orangnya di bagian yang bisa salah dibaca.",
+          "example": "“Rina menelepon Mira setelah ia tiba di sekolah.” Siapa yang tiba? Kalau yang tiba Mira, tulis “Setelah Mira tiba di sekolah, Rina meneleponnya.”"
         },
         {
-          "title": "Menempatkan kata pembatas",
-          "body": "Letak hanya, hampir, dan juga dapat mengubah bagian yang dibatasi. Tempatkan kata itu dekat unsur yang memang ingin dikhususkan.",
-          "example": "“Hanya Raka meminjam tiga buku” membatasi peminjamnya. “Raka hanya meminjam tiga buku” dapat membatasi kegiatan atau jumlahnya, bergantung pada konteks."
+          "title": "Di mana kata “hanya” diletakkan?",
+          "body": "Letakkan “hanya” dekat dengan bagian yang ingin kamu batasi. Pindahkan letaknya, lalu cek apakah artinya ikut berubah.",
+          "example": "“Hanya Raka yang datang hari Senin” berarti Raka datang sendirian pada hari itu. “Raka datang hanya pada hari Senin” menjelaskan hari kedatangan Raka. Orangnya sama, tetapi informasi yang dibatasi berbeda."
         },
         {
-          "title": "Menggabungkan dua informasi",
-          "body": "Sebelum menggabungkan kalimat, tentukan hubungan yang harus bertahan, misalnya syarat, tujuan, atau urutan waktu. Baca kembali hasilnya sambil memeriksa siapa yang melakukan tiap tindakan.",
-          "example": "“Petugas menutup pintu. Tujuannya agar suara latihan tidak mengganggu kelas.” Kedua kalimat dapat menjadi “Petugas menutup pintu agar suara latihan tidak mengganggu kelas.”"
+          "title": "Menggabungkan dua kalimat",
+          "body": "Sebelum menggabungkan dua kalimat, cari hubungannya. Apakah kalimat kedua menjelaskan tujuan, syarat, atau urutan waktu? Pilih kata penghubung yang sesuai.",
+          "example": "“Petugas menutup pintu. Tujuannya supaya suara latihan tidak mengganggu kelas.” Karena kalimat kedua menyebut tujuan, kita bisa menulis, “Petugas menutup pintu agar suara latihan tidak mengganggu kelas.”"
         }
       ],
       "questions": [
@@ -747,22 +747,22 @@ window.UTBK_PATHS = {
       ]
     },
     {
-      "title": "Merangkai argumen tertulis",
+      "title": "Menulis pendapat dan alasannya",
       "lessons": [
         {
-          "title": "Memilih bukti untuk tesis",
-          "body": "Tentukan usul atau klaim yang dibela penulis. Pilih rincian yang benar-benar mendukungnya, lalu jelaskan kaitannya dengan klaim.",
-          "example": "Jika tesisnya bahwa jam kunjungan Sabtu perlu diperpanjang, jumlah pengunjung yang terpaksa pulang saat penutupan lebih relevan daripada warna kursi ruang tunggu."
+          "title": "Bukti mana yang mendukung pendapat?",
+          "body": "Tulis dulu apa yang ingin diyakinkan penulis kepada pembaca. Itulah pendapat utamanya, kadang disebut tesis. Lalu cari fakta yang menjelaskan mengapa pendapat itu layak diterima.",
+          "example": "Rani ingin perpustakaan buka lebih lama pada Sabtu. Saat perpustakaan tutup pukul dua, ia mencatat 12 siswa masih mengantre untuk meminjam buku. Antrean itu menjadi alasan untuk mencoba jam buka yang lebih panjang."
         },
         {
-          "title": "Menanggapi keberatan",
-          "body": "Sebutkan keberatan secara akurat, lalu tanggapi alasan utamanya dengan solusi atau bukti. Serangan pribadi tidak menjawab masalah yang diajukan.",
-          "example": "Jika keberatannya biaya cetak, penulis dapat mengusulkan percobaan buletin digital beserta perkiraan biaya. Menyebut pengkritik kurang kreatif mengabaikan persoalan biaya."
+          "title": "Menjawab keberatan orang lain",
+          "body": "Dengarkan dulu masalah yang disebut orang itu. Jawab masalahnya dengan alasan, bukti, atau usul yang bisa dicoba.",
+          "example": "Temanmu berkata, “Kalau buletin dicetak untuk semua siswa, biayanya terlalu besar.” Kamu bisa menjawab, “Bagaimana kalau kita kirim versi digital dan cetak beberapa lembar untuk papan pengumuman?” Usulmu langsung menjawab masalah biaya."
         },
         {
-          "title": "Menutup paragraf secara proporsional",
-          "body": "Simpulan mengikuti kekuatan dan batas bukti yang telah disampaikan. Pilih penutup yang mengikat kembali temuan pada tesis tanpa memasukkan hasil baru.",
-          "example": "Percobaan di satu lorong menunjukkan perbaikan alur antrean. Penutup yang proporsional mengusulkan uji lanjut di lorong lain sebelum penerapan luas."
+          "title": "Menulis kesimpulan yang sesuai bukti",
+          "body": "Sebelum menutup paragraf, periksa siapa atau tempat mana yang sudah diamati. Batasi kesimpulanmu pada hasil yang benar-benar kamu punya.",
+          "example": "Sekolah mencoba tanda panah di satu lorong. Selama percobaan, antrean di lorong itu jadi lebih teratur. Penutup yang sesuai: “Tanda panah ini layak dicoba di lorong lain.” Kita masih perlu melihat hasilnya di sana."
         }
       ],
       "questions": [
@@ -831,22 +831,22 @@ window.UTBK_PATHS = {
   ],
   "lip": [
     {
-      "title": "Membedah rancangan percobaan",
+      "title": "Cara memeriksa percobaan",
       "lessons": [
         {
-          "title": "Menentukan pembanding",
-          "body": "Cari faktor yang sengaja diubah dan hasil yang hendak diukur. Dua kelompok lebih mudah dibandingkan jika kondisi penting lainnya dibuat sama.",
-          "example": "Untuk menilai pengaruh bahan pembungkus pada pencairan es, gunakan massa es, suhu awal, tempat, dan lama pengamatan yang sama. Bedakan hanya bahan pembungkusnya."
+          "title": "Apa yang harus dibuat sama?",
+          "body": "Tentukan satu hal yang ingin kamu uji. Ubah hal itu saja. Usahakan hal lain yang bisa memengaruhi hasil tetap sama.",
+          "example": "Kamu ingin tahu mana yang membuat es lebih lambat mencair, kain atau kertas. Ambil dua es batu yang sama besar dari cetakan yang sama. Bungkus satu dengan kain dan satu dengan kertas. Taruh berdampingan, lalu ukur berapa lama masing-masing es mencair."
         },
         {
-          "title": "Mengikuti mekanisme",
-          "body": "Tuliskan urutan proses yang diusulkan penulis. Untuk menguji mekanisme itu, pilih pengukuran yang menyentuh salah satu langkah perantara.",
-          "example": "Jika atap berwarna terang diduga mengurangi panas dengan memantulkan lebih banyak cahaya, perbandingan cahaya pantul membantu menguji langkah perantara tersebut."
+          "title": "Bagaimana kita mengecek sebuah dugaan?",
+          "body": "Saat membaca penjelasan, cari langkah yang menghubungkan penyebab dengan hasilnya. Pikirkan apa yang bisa kamu ukur untuk mengecek langkah itu.",
+          "example": "Rani menduga atap putih lebih sejuk karena lebih banyak memantulkan cahaya. Bagaimana mengecek bagian tentang pantulan? Sinari dua potong bahan atap yang sama, satu putih dan satu hitam. Dengan alat ukur pada posisi yang sama, bandingkan banyaknya cahaya yang dipantulkan."
         },
         {
-          "title": "Membaca hasil tak terduga",
-          "body": "Satu hasil yang berbeda dapat muncul dari variasi kondisi, pengukuran, atau mekanisme yang belum dipahami. Periksa catatan dan lakukan pengulangan sebelum menghapus data.",
-          "example": "Tiga pengukuran menunjukkan 18, 19, dan 29 menit. Periksa pencatatan waktu dan kondisi percobaan ketiga. Menyingkirkan 29 semata-mata karena nilainya besar dapat menyembunyikan temuan penting."
+          "title": "Bagaimana kalau satu hasil jauh berbeda?",
+          "body": "Simpan dulu semua hasilnya. Periksa cara pengukuran dan catatan percobaan. Kalau ada yang berbeda, cari tahu apa yang terjadi, lalu ulangi percobaan.",
+          "example": "Dalam tiga percobaan, es mencair dalam 18, 19, dan 29 menit. Mengapa yang terakhir lebih lama? Cek apakah esnya lebih besar atau waktunya salah dicatat. Catat juga hasil 29 menit itu saat kamu mencoba lagi dengan es yang sama besar."
         }
       ],
       "questions": [
@@ -913,22 +913,22 @@ window.UTBK_PATHS = {
       ]
     },
     {
-      "title": "Menguji cerita di balik angka",
+      "title": "Apa arti angka dalam laporan?",
       "lessons": [
         {
-          "title": "Mencari kelompok yang terlewat",
-          "body": "Tanyakan siapa yang dapat masuk ke data dan siapa yang sulit terwakili. Cara mengumpulkan informasi menentukan kelompok mana yang boleh dijelaskan oleh hasilnya.",
-          "example": "Survei kepuasan yang hanya dibagikan saat pertunjukan malam menjangkau penonton malam. Pengunjung siang dan orang yang mengurungkan niat datang dapat memiliki pengalaman lain."
+          "title": "Siapa yang belum ditanya?",
+          "body": "Lihat di mana dan kapan pertanyaan dibagikan. Siapa yang punya kesempatan menjawab? Siapa yang bisa terlewat?",
+          "example": "Museum ingin tahu jam buka yang disukai pengunjung. Petugas hanya bertanya kepada orang yang datang malam hari. Untuk mengetahui pilihan pengunjung siang, petugas perlu datang juga pada siang hari."
         },
         {
-          "title": "Membedakan jumlah dan tingkat",
-          "body": "Cari bilangan pembanding ketika ukuran kelompok atau banyaknya kesempatan berbeda. Hitung jumlah kejadian per satuan yang sesuai dengan pertanyaan.",
-          "example": "Dua halte mengalami 12 dan 9 keluhan dari 600 dan 300 penumpang. Halte pertama mencatat 2 keluhan per 100 penumpang, sedangkan halte kedua mencatat 3."
+          "title": "Berapa keluhan untuk setiap 100 penumpang?",
+          "body": "Tempat yang lebih ramai bisa mendapat lebih banyak keluhan. Agar mudah dibandingkan, hitung berapa keluhan untuk jumlah penumpang yang sama, misalnya setiap 100 orang.",
+          "example": "Halte A menerima 12 keluhan dari 600 penumpang. Bagi 12 dengan 6, hasilnya 2 keluhan per 100 penumpang. Halte B menerima 9 keluhan dari 300 penumpang. Bagi 9 dengan 3, hasilnya 3 per 100. Halte B menerima lebih banyak keluhan untuk setiap 100 penumpang."
         },
         {
-          "title": "Memeriksa perubahan pencatatan",
-          "body": "Kenaikan angka dapat mencerminkan perubahan kejadian, perubahan definisi, atau cara data dihimpun. Periksa apakah aturan pencatatan tetap sama sepanjang waktu.",
-          "example": "Saat museum mulai menghitung anak di bawah lima tahun dalam total pengunjung, kenaikan angka tahunan ikut dipengaruhi oleh aturan baru. Bandingkan ulang tahun sebelumnya dengan definisi yang sama jika datanya tersedia."
+          "title": "Apakah cara menghitungnya berubah?",
+          "body": "Kalau angka di laporan naik, periksa dulu siapa atau apa saja yang dihitung pada tiap tahun. Gunakan aturan yang sama supaya angkanya bisa dibandingkan.",
+          "example": "Tahun lalu museum mencatat 100 pengunjung usia lima tahun ke atas. Tahun ini tercatat 120 orang, termasuk 20 anak di bawah lima tahun. Untuk memakai aturan tahun lalu, hitung 120 − 20 = 100. Jumlah pengunjung usia lima tahun ke atas ternyata tetap 100."
         }
       ],
       "questions": [
@@ -997,22 +997,22 @@ window.UTBK_PATHS = {
   ],
   "lbi": [
     {
-      "title": "Following rules and exceptions",
+      "title": "Membaca aturan dan pengecualian",
       "lessons": [
         {
-          "title": "Mengenali syarat dan kewajiban",
-          "body": "Bedakan must, may, dan only if. Must menyatakan kewajiban, may memberi izin, dan only if menetapkan syarat yang harus terpenuhi. Cari pelaku dan kegiatan yang dikenai aturan.",
-          "example": "“Visitors may borrow a tablet only if they leave an ID.” Menitipkan kartu identitas adalah syarat untuk meminjam. Pengunjung yang membawa kartu tetap bebas memilih apakah akan meminjam."
+          "title": "Mana yang wajib dan mana yang boleh?",
+          "body": "Dalam aturan, must berarti “harus”, may berarti “boleh”, dan only if berarti “hanya jika”. Periksa siapa yang harus memenuhi syarat dan apa yang boleh ia lakukan setelahnya.",
+          "example": "“Students may use the lab only if a teacher is present.” Untuk memakai lab, siswa perlu menunggu sampai ada guru. Tanpa guru, lab belum boleh dipakai. Kata may juga berarti siswa bebas memilih untuk memakai lab."
         },
         {
-          "title": "Membatasi pengecualian",
-          "body": "Perhatikan tepatnya bagian aturan yang diubah oleh except, unless, atau however. Persyaratan lain tetap berlaku jika teks tidak mengubahnya.",
-          "example": "“All groups must register and pay, except that school groups pay no fee.” Kelompok sekolah bebas biaya dan tetap perlu mendaftar."
+          "title": "Aturan mana yang punya pengecualian?",
+          "body": "Perhatikan except (kecuali) atau unless (kecuali jika). Cari tahu siapa yang mendapat pengecualian dan bagian aturan mana yang berubah.",
+          "example": "“All groups must register. All groups pay a fee except school groups.” Semua kelompok harus mendaftar. Kelompok sekolah bebas biaya, tetapi mereka tetap harus mendaftar."
         },
         {
-          "title": "Menelusuri urutan tindakan",
-          "body": "Tandai titik awal batas waktu serta kejadian yang harus berlangsung sebelum tindakan berikutnya. Bedakan tanggal mengajukan, menerima, dan mengonfirmasi.",
-          "example": "“Confirm within two days of receiving the offer” memulai hitungan dua hari ketika tawaran diterima. Tanggal mengisi formulir awal tidak memulai hitungan itu."
+          "title": "Kapan waktu mulai dihitung?",
+          "body": "Cari tindakan yang diminta dan kejadian yang memulai hitungan waktu. Receiving berarti “menerima”, sedangkan sending berarti “mengirim”. Kedua kejadian itu bisa terjadi pada waktu yang berbeda.",
+          "example": "“Reply within 48 hours of receiving the offer.” Artinya, balas paling lambat 48 jam setelah kamu menerima tawaran. Jika tawaran tiba Senin pukul 10 pagi, batas balasnya Rabu pukul 10 pagi."
         }
       ],
       "questions": [
@@ -1079,22 +1079,22 @@ window.UTBK_PATHS = {
       ]
     },
     {
-      "title": "Weighing competing viewpoints",
+      "title": "Membandingkan dua pendapat",
       "lessons": [
         {
-          "title": "Menemukan batas persetujuan",
-          "body": "Dua penulis dapat menyetujui tujuan yang sama sambil mengusulkan cara berbeda. Tulis ulang satu pernyataan dari tiap penulis, lalu cari bagian yang didukung keduanya.",
-          "example": "“Build more crossings near schools” dan “Move the bus stop to a safer crossing” sama-sama membahas keselamatan. Keduanya belum tentu sepakat tentang penambahan penyeberangan."
+          "title": "Bagian mana yang disetujui keduanya?",
+          "body": "Baca satu pendapat dulu, lalu pendapat yang lain. Cari satu hal yang benar-benar didukung kedua penulis. Mereka bisa setuju soal tujuan meskipun usulnya berbeda.",
+          "example": "A: “Add a crossing so students can cross safely.” B: “Move the bus stop so students can cross safely.” Keduanya ingin siswa bisa menyeberang dengan aman. A mengusulkan tempat penyeberangan baru. B mengusulkan memindahkan halte."
         },
         {
-          "title": "Memisahkan keberatan dan sanggahan",
-          "body": "Cari pihak yang sebenarnya memegang suatu pandangan. Kata critics, supporters, although, dan yet sering menandai perpindahan dari keberatan orang lain ke jawaban penulis.",
-          "example": "“Critics call the plan costly, yet shared equipment could reduce expenses.” Frasa costly mewakili kritik. Gagasan tentang peralatan bersama menjadi tanggapan terhadap biaya."
+          "title": "Membedakan kritik dan jawaban penulis",
+          "body": "Cari siapa yang bicara pada tiap bagian kalimat. Critics berarti “orang yang mengkritik”. Setelah kata yet (tetapi), penulis sering memberi jawaban atas kritik itu.",
+          "example": "“Critics say the plan costs too much, yet schools could share the equipment.” Yang mengkritik menganggap rencananya terlalu mahal. Penulis menjawab bahwa beberapa sekolah bisa memakai alat bersama untuk menghemat biaya."
         },
         {
-          "title": "Memilih bukti yang membedakan penjelasan",
-          "body": "Dua hipotesis bisa sama-sama cocok dengan satu kejadian. Bukti yang paling berguna memberi hasil berbeda menurut kedua hipotesis dan mempertahankan faktor lain serupa.",
-          "example": "Jika kunjungan naik sesudah jam buka dan promosi sama-sama berubah, bandingkan tempat dengan promosi yang sama tetapi perubahan jam berbeda untuk menilai peran jam buka."
+          "title": "Menguji dua kemungkinan penyebab",
+          "body": "Kalau dua hal berubah bersamaan, keduanya mungkin menjelaskan hasil yang sama. Untuk melihat pengaruh salah satunya, cari perbandingan yang membuat hal lain tetap sama.",
+          "example": "“The museum stayed open later and ran more ads. Visits rose.” Museum buka lebih lama dan memasang lebih banyak iklan. Mana yang menarik pengunjung? Coba bandingkan dua museum serupa yang iklannya sama banyak. Jika hanya satu yang menambah jam buka, kita bisa menilai pengaruh jam buka dengan lebih jelas."
         }
       ],
       "questions": [

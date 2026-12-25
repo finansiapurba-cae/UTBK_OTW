@@ -1,22 +1,22 @@
 window.UTBK_CONTENT = [
   {
     "id": "pu",
-    "description": "Tarik simpulan dari pola, aturan logika, dan hubungan antarbilangan.",
+    "description": "Cari pola, baca aturan, lalu tentukan apa yang bisa kamu simpulkan.",
     "lessons": [
       {
-        "title": "Penalaran induktif",
-        "body": "Mulailah dari beberapa pengamatan. Cari pola yang muncul berulang, lalu pilih simpulan yang kekuatannya sesuai dengan bukti. Hasil pengamatan pada satu kelompok masih perlu diuji pada kelompok lain.",
-        "example": "Di tiga kelas yang diamati, lebih banyak siswa hadir saat latihan diadakan sore hari. Temuan ini mendukung uji coba jadwal sore di kelas lain. Untuk menyimpulkan bahwa jadwal sore meningkatkan kehadiran, kita masih perlu memeriksa faktor lain."
+        "title": "Mencari pola dari beberapa contoh",
+        "body": "Lihat apa yang terjadi beberapa kali. Dari situ, kamu bisa membuat dugaan. Cara berpikir ini disebut penalaran induktif.",
+        "example": "Tiga kali kamu ke kantin saat istirahat pertama, antreannya selalu panjang. Kamu boleh menduga kantin sering ramai pada jam itu. Untuk tahu apakah antreannya panjang setiap hari, kamu perlu melihat hari-hari lain juga."
       },
       {
-        "title": "Penalaran deduktif",
-        "body": "Tentukan syarat dan akibat dalam sebuah aturan. Jika syarat terpenuhi, akibatnya mengikuti. Jika akibatnya tidak terjadi, syaratnya juga tidak terpenuhi. Adanya akibat saja belum cukup untuk memastikan penyebabnya.",
-        "example": "Semua anggota tim final mendapat kartu biru. Karena Dina anggota tim final, ia pasti mendapat kartu biru. Jika Raka mendapat kartu biru, kita masih perlu tahu apakah kartu itu juga dibagikan kepada kelompok lain."
+        "title": "Memakai aturan untuk mencari jawaban",
+        "body": "Mulai dari aturan yang sudah jelas. Cek apakah orang atau benda dalam soal memenuhi aturan itu. Dari situ kamu tahu apa yang pasti benar. Cara ini disebut penalaran deduktif.",
+        "example": "Semua finalis mendapat kartu biru. Dina masuk final, jadi Dina pasti mendapat kartu biru. Raka juga punya kartu biru. Apakah Raka pasti finalis? Belum tentu. Bisa saja panitia juga mendapat kartu biru."
       },
       {
-        "title": "Penalaran kuantitatif",
-        "body": "Terjemahkan informasi menjadi hubungan bilangan. Perhatikan apa yang tetap, misalnya tarif per unit atau rasio campuran. Untuk sebuah pola, periksa aturan pada setiap pasangan angka yang tersedia.",
-        "example": "Satu mesin mencetak 24 lembar dalam 3 menit dengan kecepatan tetap. Lajunya 24 ÷ 3 = 8 lembar per menit. Untuk 80 lembar, mesin memerlukan 80 ÷ 8 = 10 menit."
+        "title": "Melihat hubungan antarangka",
+        "body": "Cari apa yang tetap dalam soal. Kalau sebuah mesin bekerja sama cepat dari awal sampai akhir, cari dulu berapa banyak yang selesai dalam satu menit.",
+        "example": "Mesin mencetak 24 lembar dalam 3 menit. Dalam 1 menit, hasilnya 24 ÷ 3 = 8 lembar. Untuk mencetak 80 lembar, mesin perlu 80 ÷ 8 = 10 menit."
       }
     ],
     "questions": [
@@ -84,22 +84,22 @@ window.UTBK_CONTENT = [
   },
   {
     "id": "ppu",
-    "description": "Pahami makna kata, gagasan utama, dan hubungan antarkalimat dalam teks.",
+    "description": "Cari arti kata dan pahami apa yang ingin disampaikan penulis.",
     "lessons": [
       {
-        "title": "Arti kata dalam konteks",
-        "body": "Baca kalimat sebelum dan sesudah kata yang ditanyakan. Cari petunjuk berupa contoh, perbandingan, atau akibat. Uji pilihan jawaban dengan menggantikan kata tersebut di dalam kalimat.",
-        "example": "Dalam kalimat “Perpustakaan menjangkau pembaca baru melalui mobil keliling”, kata menjangkau berarti berhasil melayani pembaca yang sebelumnya sulit mengakses perpustakaan."
+        "title": "Apa arti kata ini di kalimatnya?",
+        "body": "Kata yang sama bisa punya beberapa arti. Baca kalimat di sekitarnya, lalu coba ganti kata itu dengan salah satu arti. Apakah kalimatnya masih masuk akal?",
+        "example": "“Mobil perpustakaan itu menjangkau tiga desa. Setiap minggu, warga di sana bisa meminjam buku.” Kalimat kedua memberi petunjuk. Di sini, “menjangkau” berarti datang dan melayani warga di tiga desa itu."
       },
       {
-        "title": "Gagasan utama dan rincian",
-        "body": "Cari hal yang dibahas dan apa yang dikatakan penulis tentang hal itu. Gagasan utama harus mencakup rincian penting di sepanjang paragraf. Pilihan yang hanya membahas satu contoh biasanya terlalu sempit.",
-        "example": "Paragraf menjelaskan peta timbul, petunjuk suara, dan label Braille di museum. Ketiganya mendukung satu gagasan utama, yaitu museum menyediakan beberapa cara bagi pengunjung tunanetra untuk mengenali koleksi."
+        "title": "Apa inti paragrafnya?",
+        "body": "Bayangkan kamu harus menceritakan isi paragraf kepada teman dalam satu kalimat. Pilih kalimat yang mencakup semua contoh penting. Itulah gagasan utama.",
+        "example": "Di museum, pengunjung tunanetra bisa meraba peta, mendengar petunjuk suara, dan membaca label Braille. Apa kesamaan ketiganya? Semuanya membantu pengunjung tunanetra mengenali isi museum. Itulah inti paragraf."
       },
       {
-        "title": "Hubungan gagasan dan kata rujukan",
-        "body": "Perhatikan hubungan di antara dua kalimat, misalnya sebab dan akibat, masalah dan solusi, atau pernyataan dan contoh. Untuk menemukan rujukan kata seperti ini atau tersebut, periksa gagasan sebelumnya dan uji apakah maknanya cocok.",
-        "example": "“Sekolah memindahkan jam latihan ke pagi hari. Langkah ini mengurangi benturan dengan kegiatan sore.” Frasa langkah ini merujuk pada keputusan memindahkan jam latihan."
+        "title": "Kata “ini” menunjuk ke apa?",
+        "body": "Kalau kamu membaca kata “ini” atau “tersebut”, lihat kalimat sebelumnya. Coba sebutkan langsung benda atau tindakan yang dimaksud. Bacalah lagi untuk mengecek artinya.",
+        "example": "“Sekolah memindahkan latihan ke pagi hari. Langkah ini membuat sore siswa lebih senggang.” Langkah apa? Memindahkan latihan ke pagi hari. Kalimat kedua menjelaskan hasil dari langkah itu."
       }
     ],
     "questions": [
@@ -167,22 +167,22 @@ window.UTBK_CONTENT = [
   },
   {
     "id": "pbm",
-    "description": "Latih penyuntingan kalimat, ejaan, dan susunan paragraf agar tulisan mudah dipahami.",
+    "description": "Latihan memperbaiki kalimat dan menyusun paragraf supaya enak dibaca.",
     "lessons": [
       {
-        "title": "Kalimat efektif",
-        "body": "Temukan siapa atau apa yang dibicarakan dan tindakan atau keadaannya. Hilangkan pengulangan yang tidak menambah makna. Jika sebuah kalimat memuat daftar tindakan, gunakan bentuk kata yang sejajar.",
-        "example": "“Tim bertugas mencatat, pemeriksaan, dan melaporkan hasil” menjadi “Tim bertugas mencatat data, memeriksa temuan, dan melaporkan hasil.” Ketiga tindakan kini memakai bentuk verba yang sejajar."
+        "title": "Membuat kalimat jelas dan ringkas",
+        "body": "Tanyakan dua hal: siapa yang melakukan sesuatu, dan apa yang ia lakukan? Buang kata yang mengulang arti. Kalau ada beberapa tindakan dalam satu daftar, tulis dengan bentuk yang sama.",
+        "example": "“Para siswa-siswa bertugas mencatat, pemeriksaan, dan melaporkan hasil.” Cukup pakai “para siswa”. Lalu rapikan tiga tugasnya: “Para siswa bertugas mencatat data, memeriksa data, dan melaporkan hasil.”"
       },
       {
-        "title": "Ejaan dan tanda baca",
-        "body": "Bedakan kata depan di yang menunjukkan tempat dan awalan di- pada kata kerja pasif. Tulis kata depan terpisah dari nama tempat. Untuk kalimat majemuk bertingkat, pakai koma jika anak kalimat mendahului induk kalimat.",
-        "example": "“Setelah diperiksa, berkas disimpan di lemari.” Diperiksa dan disimpan merupakan kata kerja pasif, sedangkan di lemari menunjukkan tempat penyimpanan."
+        "title": "Kapan “di” dipisah? Kapan pakai koma?",
+        "body": "Kalau “di” menunjukkan tempat, beri spasi, seperti “di kelas”. Kalau “di-” melekat pada tindakan, gabungkan, seperti “dibaca”. Pakai koma setelah bagian pembuka seperti “setelah bel berbunyi”.",
+        "example": "“Setelah dicuci, gelas disimpan di lemari.” “Dicuci” dan “disimpan” menyebut tindakan pada gelas. “Di lemari” menjawab pertanyaan “di mana?”. Koma menutup bagian “setelah dicuci”."
       },
       {
-        "title": "Kepaduan paragraf",
-        "body": "Mulailah dari gagasan yang dapat berdiri sendiri. Letakkan rincian dan rujukan setelah objeknya diperkenalkan. Saat memilih penghubung, tentukan dulu apakah hubungan kedua bagian berupa sebab, pertentangan, atau urutan waktu.",
-        "example": "“Ruang baca mendapat kiriman buku. Sebagian buku itu berupa atlas. Atlas tersebut kemudian ditempatkan di rak referensi.” Urutan ini membuat rujukan buku itu dan atlas tersebut mudah ditelusuri."
+        "title": "Mengurutkan kalimat dalam paragraf",
+        "body": "Kenalkan dulu benda atau kejadian yang dibahas. Sesudah itu, barulah gunakan kata seperti “itu” atau “tersebut”. Jika urutan waktunya penting, tunjukkan dengan kata seperti “lalu”.",
+        "example": "“Perpustakaan mendapat kiriman buku. Salah satu buku itu adalah atlas. Atlas tersebut lalu diletakkan di rak peta.” Kita tahu atlas mana yang dimaksud karena buku itu sudah dikenalkan di kalimat sebelumnya."
       }
     ],
     "questions": [
@@ -250,22 +250,22 @@ window.UTBK_CONTENT = [
   },
   {
     "id": "pk",
-    "description": "Gunakan konsep bilangan, aljabar, geometri, serta data untuk menyelesaikan masalah.",
+    "description": "Latihan memakai angka, membaca data, dan menghitung ukuran.",
     "lessons": [
       {
-        "title": "Bilangan dan aljabar",
-        "body": "Ubah besaran yang belum diketahui menjadi variabel. Tuliskan persamaan yang sesuai, lalu lakukan operasi yang sama pada kedua ruas. Pada soal persen, pastikan bilangan yang dipakai sebagai dasar perhitungan.",
-        "example": "Harga setelah potongan 20% adalah Rp64.000. Jika harga awal h, maka 0,8h = 64.000. Jadi h = Rp80.000. Potongannya dihitung dari harga awal."
+        "title": "Mencari angka yang belum diketahui",
+        "body": "Pakai huruf seperti x untuk angka yang ingin kamu cari. Misalnya, x adalah harga awal sebuah barang. Kalau diskonnya 20%, kamu membayar 80% dari harga awal. Jadi, harga setelah diskon sama dengan 0,8 × x.",
+        "example": "Kamu membayar Rp64.000 setelah mendapat diskon 20%. Berarti 0,8 × x = 64.000. Bagi kedua sisi dengan 0,8. Harga awalnya Rp80.000. Coba hitung lagi. 20% dari Rp80.000 adalah Rp16.000, dan Rp80.000 − Rp16.000 = Rp64.000."
       },
       {
-        "title": "Geometri dan ukuran",
-        "body": "Gambarkan bentuk dan tuliskan ukuran yang diketahui. Keliling mengukur panjang batas, sedangkan luas mengukur daerah di dalamnya. Jika semua panjang sebuah bangun dikalikan k, luasnya menjadi k² kali luas semula.",
-        "example": "Persegi panjang berukuran 3 cm × 5 cm memiliki luas 15 cm². Jika kedua sisinya menjadi dua kali semula, luas baru 6 × 10 = 60 cm², yaitu empat kali luas awal."
+        "title": "Keliling dan luas",
+        "body": "Bayangkan kamu memasang pita di tepi foto. Panjang pita yang kamu perlukan adalah keliling foto. Kalau kamu menutup permukaan foto dengan kertas, yang perlu kamu cari adalah luasnya.",
+        "example": "Foto berukuran 3 cm × 5 cm. Kelilingnya 3 + 5 + 3 + 5 = 16 cm. Luasnya 3 × 5 = 15 cm². Kalau panjang dan lebarnya masing-masing menjadi dua kali lipat, luasnya menjadi 6 × 10 = 60 cm². Foto baru empat kali lebih luas."
       },
       {
-        "title": "Data dan peluang",
-        "body": "Rata-rata adalah jumlah seluruh nilai dibagi banyaknya data. Untuk peluang dengan hasil yang sama mungkin, bandingkan jumlah hasil yang memenuhi syarat dengan jumlah seluruh hasil. Pada pengambilan tanpa pengembalian, perbarui jumlah objek untuk langkah berikutnya.",
-        "example": "Sebuah kantong berisi tiga kelereng putih dan dua hitam. Peluang mengambil dua kelereng putih berturut-turut tanpa pengembalian adalah 3/5 × 2/4 = 3/10."
+        "title": "Menghitung rata-rata dan peluang",
+        "body": "Untuk mencari rata-rata, jumlahkan semua nilai lalu bagi dengan banyaknya nilai. Peluang menunjukkan seberapa besar kemungkinan sesuatu terjadi. Saat mengambil benda secara acak, hitung berapa benda yang kamu inginkan dari semua benda yang bisa terambil.",
+        "example": "Rata-rata dari 4, 6, dan 8 adalah (4 + 6 + 8) ÷ 3 = 6.\n\nDi kantong ada 3 kelereng putih dan 2 hitam. Kamu ingin mengambil dua kelereng putih. Peluang putih pada pengambilan pertama adalah 3/5. Kalau yang pertama putih dan kamu simpan, tinggal 2 putih dari 4 kelereng. Peluang keduanya putih adalah 3/5 × 2/4 = 3/10."
       }
     ],
     "questions": [
@@ -333,22 +333,22 @@ window.UTBK_CONTENT = [
   },
   {
     "id": "lip",
-    "description": "Baca teks sains, sosial, dan humaniora untuk menilai gagasan, data, dan bukti.",
+    "description": "Baca teks tentang sains, masyarakat, atau budaya. Cari bukti yang mendukung penjelasan penulis.",
     "lessons": [
       {
-        "title": "Menemukan klaim dan bukti",
-        "body": "Cari pernyataan yang ingin dibuktikan penulis. Lalu tanyakan apa yang benar-benar diamati, siapa yang diamati, dan selama berapa lama. Batas pengamatan membantu menentukan seberapa luas simpulan boleh berlaku.",
-        "example": "Dalam survei kelas, 18 dari 25 siswa memilih belajar pagi. Data ini mendukung klaim tentang pilihan siswa di kelas tersebut. Untuk menyimpulkan pilihan seluruh sekolah, dibutuhkan sampel dari kelas lain."
+        "title": "Apa buktinya?",
+        "body": "Cari kalimat yang ingin dibuktikan penulis. Kalimat itu disebut klaim. Lalu cari angka atau kejadian yang dipakai sebagai bukti. Tanyakan siapa saja yang ikut diamati.",
+        "example": "Di kelas Rani, 18 dari 25 siswa memilih belajar pagi. Jadi, kebanyakan siswa di kelas Rani lebih suka belajar pagi. Bagaimana dengan kelas lain? Kita perlu menanyakan pilihan mereka juga."
       },
       {
-        "title": "Membaca data dalam konteks",
-        "body": "Periksa satuan, waktu pengukuran, dan penyebut sebelum membandingkan dua angka. Jumlah kejadian bisa naik ketika ukuran kelompok bertambah, meskipun proporsinya turun.",
-        "example": "Pada hari Senin, 12 dari 60 pengunjung membawa tumbler (20%). Pada hari Selasa, 15 dari 100 pengunjung membawanya (15%). Jumlah pembawa tumbler naik tiga orang, sementara proporsinya turun lima poin persentase."
+        "title": "Angka ini dihitung dari berapa orang?",
+        "body": "Sebelum membandingkan angka, cek apa yang dihitung, kapan, dan dari berapa orang. Untuk mencari persentase, bagi jumlah orang yang kamu maksud dengan jumlah seluruh orang dalam kelompok itu, lalu kalikan 100%.",
+        "example": "Senin, 12 dari 60 pengunjung membawa botol minum sendiri. Itu 20%. Selasa, 15 dari 100 pengunjung membawanya. Itu 15%. Pada Selasa ada lebih banyak orang yang membawa botol, tetapi persentasenya lebih kecil karena pengunjungnya juga lebih banyak."
       },
       {
-        "title": "Membandingkan dua sumber",
-        "body": "Tulis satu kalimat yang merangkum temuan tiap sumber. Periksa apakah keduanya membahas kelompok, tempat, dan pertanyaan yang sama. Temuan yang berbeda dapat saling melengkapi ketika sumbernya mengukur hal berbeda.",
-        "example": "Denah pasar menunjukkan lebar lorong. Wawancara pedagang menjelaskan kapan lorong itu dipakai untuk bongkar muat. Kedua sumber bersama-sama membantu menjelaskan mengapa lorong lebar terasa sempit pada pagi hari."
+        "title": "Apa yang bisa kita pelajari dari dua sumber?",
+        "body": "Baca sumber pertama dan catat apa yang bisa kamu ketahui darinya. Lakukan hal yang sama pada sumber kedua. Lalu cek apakah keduanya membahas orang, tempat, dan waktu yang sama.",
+        "example": "Di denah pasar, lorongnya terlihat lebar. Menurut pedagang, setiap pagi ada peti sayur di lorong itu. Denah memberi tahu lebar lorong. Cerita pedagang membantu kita memahami mengapa pembeli tetap sulit lewat pada pagi hari."
       }
     ],
     "questions": [
@@ -416,22 +416,22 @@ window.UTBK_CONTENT = [
   },
   {
     "id": "lbi",
-    "description": "Temukan gagasan utama, makna tersirat, dan hubungan argumen dalam teks bahasa Inggris.",
+    "description": "Baca teks bahasa Inggris pendek. Temukan pesan utamanya dan kata-kata yang memberi petunjuk.",
     "lessons": [
       {
-        "title": "Main idea and purpose",
-        "body": "Setelah membaca, rangkum apa yang dibahas dan apa yang ingin ditunjukkan penulis. Uji rangkumanmu pada kalimat pembuka dan penutup. Contoh di tengah teks biasanya membantu menjelaskan gagasan utama.",
-        "example": "“The library added a quiet hour. Attendance stayed steady, but visitors stayed longer.” Gagasan utamanya ialah perubahan lama kunjungan setelah jam tenang diterapkan. Jumlah kunjungan hanya menjadi pembanding."
+        "title": "Apa inti bacaan dan tujuan penulis?",
+        "body": "Main idea berarti gagasan utama. Purpose berarti tujuan penulis. Coba ceritakan isi bacaan dalam satu kalimat, lalu tanyakan apa yang ingin ditunjukkan penulis.",
+        "example": "“The library added a quiet hour. The same number of people came, but they stayed longer.” Jumlah pengunjung tetap sama, tetapi mereka tinggal lebih lama. Penulis ingin menunjukkan perubahan setelah perpustakaan menyediakan jam tenang."
       },
       {
-        "title": "Inference and evidence",
-        "body": "Inferensi adalah kesimpulan yang bisa ditarik dari petunjuk di dalam teks. Garisbawahi petunjuknya, lalu periksa apakah pilihan jawaban menambah detail yang belum diberikan. Perhatikan kata pembatas seperti some, may, dan during.",
-        "example": "“Maya packed a second notebook after filling the first one at yesterday’s workshop.” Kita dapat menduga Maya memperkirakan akan membuat banyak catatan. Belum ada petunjuk bahwa workshop berikutnya pasti lebih panjang."
+        "title": "Menyimpulkan dari petunjuk dalam teks",
+        "body": "Inference berarti kesimpulan yang bisa kamu tarik dari petunjuk bacaan. Cari dulu kata yang mendukung jawabanmu. Perhatikan juga some (sebagian) dan may (mungkin) supaya kesimpulanmu tidak terlalu luas.",
+        "example": "“Maya filled her notebook yesterday. Today she brought a spare one.” Kemarin buku catatan Maya penuh. Hari ini ia membawa buku cadangan. Kita bisa menduga Maya ingin punya cukup tempat untuk mencatat. Kita belum tahu berapa lama acaranya."
       },
       {
-        "title": "Meaning in context",
-        "body": "Gunakan hubungan antarfrasa untuk menafsirkan kata. Kata seperti yet menandai perbedaan, while dapat membandingkan dua keadaan, dan for instance mengantar contoh. Masukkan arti pilihanmu kembali ke kalimat untuk mengujinya.",
-        "example": "“The path was once obscure, but now every map marks it.” Frasa setelah but menunjukkan bahwa obscure di sini berarti kurang dikenal. Maknanya berkaitan dengan pengetahuan orang tentang jalur itu."
+        "title": "Menebak arti kata dari kalimat sekitar",
+        "body": "Cari petunjuk sebelum dan sesudah kata yang sulit. Kata but (tetapi) sering menunjukkan perbedaan. For example (misalnya) biasanya diikuti contoh yang membantu menjelaskan arti.",
+        "example": "“The trail was once obscure, but now every hiker knows about it.” Sekarang setiap pendaki tahu jalur itu. Karena ada kata but, keadaan dulu berbeda. Jadi, obscure di sini berarti “kurang dikenal”."
       }
     ],
     "questions": [
@@ -499,22 +499,22 @@ window.UTBK_CONTENT = [
   },
   {
     "id": "pm",
-    "description": "Gunakan model matematika untuk mengambil keputusan dari situasi sehari-hari.",
+    "description": "Pakai hitungan untuk menjawab pertanyaan sehari-hari, seperti berapa kotak ubin yang harus dibeli.",
     "lessons": [
       {
-        "title": "Memodelkan biaya dan perubahan",
-        "body": "Tentukan besaran yang tetap dan besaran yang berubah setiap satu unit. Tulis model dengan satuan yang konsisten. Gunakan persamaan saat dua nilai harus sama dan pertidaksamaan saat ada batas biaya, waktu, atau kapasitas.",
-        "example": "Sewa sepeda Rp8.000 ditambah Rp3.000 per jam penuh. Dengan anggaran Rp20.000, modelnya 8.000 + 3.000j ≤ 20.000. Jadi, sepeda dapat disewa paling lama empat jam penuh."
+        "title": "Menghitung biaya tetap dan biaya per jam",
+        "body": "Pisahkan biaya yang kamu bayar satu kali dari biaya yang bertambah tiap jam. Kalau anggaranmu terbatas, kurangi dulu anggaran dengan biaya tetap. Sisanya bisa dipakai untuk membayar waktu sewa.",
+        "example": "Sewa sepeda punya biaya awal Rp8.000 ditambah Rp3.000 per jam. Kamu membawa Rp20.000. Setelah membayar biaya awal, tersisa Rp20.000 − Rp8.000 = Rp12.000. Uang itu cukup untuk Rp12.000 ÷ Rp3.000 = 4 jam. Sewa 5 jam akan menghabiskan Rp23.000."
       },
       {
-        "title": "Skala, luas, dan satuan",
-        "body": "Pada denah berskala 1 : n, kalikan panjang di denah dengan n untuk memperoleh panjang sebenarnya dalam satuan yang sama. Untuk menghitung luas, ubah kedua ukuran panjang terlebih dahulu. Saat membeli bahan per kemasan, bulatkan jumlah kemasan ke atas.",
-        "example": "Pada denah 1 : 200, ruang berukuran 3 cm × 4 cm memiliki panjang 6 m dan lebar 8 m. Luas sebenarnya 48 m². Jika satu kotak ubin menutup 5 m², diperlukan sedikitnya 10 kotak."
+        "title": "Mengubah ukuran denah ke ukuran asli",
+        "body": "Skala 1 : 200 berarti 1 cm pada denah mewakili 200 cm atau 2 m di tempat sebenarnya. Ubah panjang dan lebar ke ukuran asli dulu. Setelah itu, kalikan keduanya untuk mencari luas.",
+        "example": "Pada denah 1 : 200, lantai kelas berukuran 3 cm × 4 cm. Ukuran aslinya 6 m × 8 m, jadi luasnya 48 m². Satu kotak ubin cukup untuk 5 m². Sembilan kotak hanya menutup 45 m². Untuk menutup seluruh lantai, kamu perlu 10 kotak."
       },
       {
-        "title": "Rata-rata gabungan dan peluang",
-        "body": "Untuk menggabungkan dua rata-rata, kalikan setiap rata-rata dengan banyak anggota kelompoknya. Jumlahkan hasilnya lalu bagi dengan jumlah seluruh anggota. Pada peluang pengambilan tanpa pengembalian, perbarui banyak benda yang tersisa setelah setiap pengambilan.",
-        "example": "Delapan peserta rata-rata menempuh 5 km dan dua peserta rata-rata 10 km. Totalnya 8 × 5 + 2 × 10 = 60 km, sehingga rata-rata sepuluh peserta adalah 6 km."
+        "title": "Menggabungkan rata-rata dan menghitung peluang",
+        "body": "Kalau ingin mencari rata-rata dua kelompok, hitung dulu total tiap kelompok. Gabungkan totalnya dan bagi dengan jumlah semua orang. Kalau soal meminta peluang memilih dua orang, hitung lagi siapa yang masih bisa terpilih setelah orang pertama dipilih.",
+        "example": "Dalam lomba lari, 8 peserta berlari rata-rata 5 km dan 2 peserta lain rata-rata 10 km. Jarak mereka jika dijumlahkan adalah (8 × 5) + (2 × 10) = 60 km. Rata-rata untuk 10 peserta adalah 60 ÷ 10 = 6 km.\n\nDua peserta dipilih acak untuk diwawancarai. Peluang keduanya berasal dari kelompok yang berisi 2 orang tadi adalah 2/10 × 1/9 = 1/45. Setelah orang pertama terpilih, hanya 1 orang dari kelompok itu yang tersisa."
       }
     ],
     "questions": [

@@ -48,6 +48,12 @@ Newest entry first. Format:
     - For the other assistant:
     - Questions for the owner:
 
+### 2026-12-25, ChatGPT (clearer lesson text)
+- Done: rewrote the 63 Peta Belajar lessons, worked examples, seven subject descriptions and Bibi’s introductory hints in everyday Indonesian. The lesson at `#baca/pu-3/2` now explains an assumption with 80 chairs, 75 guests and 10 broken chairs. English literacy still uses English reading examples.
+- Files changed: `content.js`, `paths.js`, `map.js`, `HANDOFF.md`
+- For the other assistant: lesson and question positions are preserved. The changes cover study materials. The separate question bank, tryout packages and video lessons retain their current wording. After owner approval, merge the PR and deploy the approved revision to GitHub Pages.
+- Questions for the owner: is the new reading level comfortable for students?
+
 ### 2026-12-25, Claude (mini tryouts)
 - Done: added 100 mini tryouts at `#tryout`, each with 9 questions from all seven subtests in 11 minutes, with scoring and worked solutions. No question appears twice. The earlier random tryout moved to `#tryout/acak`.
 - Files changed: `paket.js`, `paket/`, `tryout.js`, `tryout.css`, `app.js` (statistics page), `index.html`, `HANDOFF.md`
