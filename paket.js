@@ -1,9 +1,12 @@
 "use strict";
 
 const PAKET_COUNT = 100;
-const PAKET_MINUTES = 11;
-// Urutan soal di setiap berkas paket. Jumlahnya mengikuti perbandingan soal UTBK 2027.
-const paketParts = {pu:2, ppu:1, pbm:1, pk:1, lip:2, lbi:1, pm:1};
+const paketFormat = {
+  version: "70-v1",
+  minutes: 85,
+  parts: {pu:10, ppu:10, pbm:10, pk:10, lip:10, lbi:10, pm:10}
+};
+const {minutes: PAKET_MINUTES, parts: paketParts} = paketFormat;
 const PAKET_SIZE = Object.values(paketParts).reduce((a,b)=>a+b,0);
 const paketCache = {};
 let paketError = 0;
@@ -13,21 +16,27 @@ let paketConfirm = false;
 function paketLoad(n) {
   if (paketCache[n]) return;
   const wanted = location.hash;
-  fetch("./paket/" + n + ".json").then(response => {
+  fetch("./paket/" + n + ".json?v=" + encodeURIComponent(paketFormat.version)).then(async response => {
     if (!response.ok) throw new Error(response.status);
-    return response.json();
+    const items = await response.json();
+    if (!Array.isArray(items) || items.length !== PAKET_SIZE) throw new Error("Isi paket belum lengkap");
+    return items;
   }).then(items => {paketCache[n] = items; paketError = 0;}, () => {paketError = n;}).then(() => {
     if (location.hash === wanted) render();
   });
 }
 function paketCorrect(items, choices) {return items.filter((q,i) => q.a === choices[i]).length;}
+// Saved attempts have one choice slot per question, even for unanswered questions.
+function paketAttemptSize(r) {return r.choices?.length || r.size || 9;}
+function paketAttemptItems(r) {return paketCache[r.n].slice(0,paketAttemptSize(r));}
 function paketBest(n) {
-  const scores = (db.paketHistory || []).filter(r => r.n === n).map(r => r.correct);
-  return scores.length ? Math.max(...scores) : null;
+  return (db.paketHistory || []).filter(r => r.n === n).reduce((best,r) =>
+    !best || r.correct * paketAttemptSize(best) > best.correct * paketAttemptSize(r) ? r : best, null);
 }
 function paketFinish(expired) {
   const {n,start,until,choices} = db.paket;
-  const result = {id:start, n, start, ended:Math.min(Date.now(),until), expired, choices, correct:paketCorrect(paketCache[n],choices)};
+  const items = paketAttemptItems(db.paket);
+  const result = {id:start, n, start, ended:Math.min(Date.now(),until), expired, choices, size:items.length, correct:paketCorrect(items,choices)};
   db.paketHistory = [result, ...(db.paketHistory || [])];
   db.paket = null;
   paketConfirm = false;
@@ -46,16 +55,16 @@ function paketSubjects() {
   return '<ul class="paket-subjects">' + subjects.map(s => '<li>' + subjectIcon(s) + '<span><b>' + esc(s.label) + '</b><small>' + esc(s.name) + '</small></span><em>' + paketParts[s.id] + ' soal</em></li>').join("") + '</ul>';
 }
 function paketHistoryRows(limit) {
-  return (db.paketHistory || []).slice(0,limit).map(r => '<a class="history-entry" href="#tryout/paket/hasil/' + r.id + '"><span><strong>Mini tryout paket ' + r.n + '</strong><small>' +
-    new Date(r.start).toLocaleString("id-ID",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}) + '</small></span><span class="meta">' + r.correct + ' / ' + PAKET_SIZE + ' benar ' + icon("chevron") + '</span></a>').join("");
+  return (db.paketHistory || []).slice(0,limit).map(r => '<a class="history-entry" href="#tryout/paket/hasil/' + r.id + '"><span><strong>Tryout paket ' + r.n + '</strong><small>' +
+    new Date(r.start).toLocaleString("id-ID",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}) + '</small></span><span class="meta">' + r.correct + ' / ' + paketAttemptSize(r) + ' benar ' + icon("chevron") + '</span></a>').join("");
 }
 function paketList() {
   const best = Array.from({length:PAKET_COUNT},(_,i) => paketBest(i+1));
   const done = best.filter(b => b !== null).length;
   const next = best.indexOf(null) + 1 || 1;
-  const tiles = best.map((b,i) => '<a href="#tryout/paket/' + (i+1) + '"' + (b===null?'':' class="done"') + ' aria-label="Paket ' + (i+1) + ', ' + (b===null?'belum dikerjakan':'nilai terbaik ' + b + ' dari ' + PAKET_SIZE) + '"><b>' + (i+1) + '</b><small>' + (b===null?'Belum':b + '/' + PAKET_SIZE) + '</small></a>').join("");
+  const tiles = best.map((b,i) => '<a href="#tryout/paket/' + (i+1) + '"' + (b===null?'':' class="done"') + ' aria-label="Paket ' + (i+1) + ', ' + (b===null?'belum dikerjakan':'nilai terbaik ' + b.correct + ' dari ' + paketAttemptSize(b)) + '"><b>' + (i+1) + '</b><small>' + (b===null?'Belum':b.correct + '/' + paketAttemptSize(b)) + '</small></a>').join("");
   const history = paketHistoryRows(5);
-  return '<div class="page"><h1 class="page-title">Mini tryout UTBK</h1><p class="subtext">' + PAKET_COUNT + ' paket. Setiap paket berisi ' + PAKET_SIZE + ' soal dari 7 subtes dan selesai dalam ' + PAKET_MINUTES + ' menit, secepat tempo UTBK 2027.</p>' +
+  return '<div class="page"><h1 class="page-title">Paket tryout UTBK</h1><p class="subtext">' + PAKET_COUNT + ' paket latihan. Setiap paket berisi ' + PAKET_SIZE + ' soal dari 7 subtes. Waktu pengerjaannya ' + PAKET_MINUTES + ' menit.</p>' +
     '<section class="sheet paket-intro"><div class="line-head"><h2 class="section-heading">Isi setiap paket</h2><span class="meta">' + done + ' dari ' + PAKET_COUNT + ' paket selesai</span></div>' + bar(done,PAKET_COUNT) + paketSubjects() +
     (db.paket ? paketRunning() : '<div class="actions">' + btn((done?"Lanjut ke paket ":"Mulai dari paket ") + next, "tryout/paket/" + next, true, "play") + '</div>') + '</section>' +
     '<h2 class="section-heading section-space">Pilih paket</h2><div class="paket-grid">' + tiles + '</div>' +
@@ -71,8 +80,8 @@ function paketWaiting(n) {
 }
 function paketStart(n) {
   const best = paketBest(n);
-  return '<div class="page-narrow">' + back("Semua paket","tryout") + '<section class="sheet"><p class="kicker">' + PAKET_SIZE + ' soal · ' + PAKET_MINUTES + ' menit</p><h1 class="page-title">Mini tryout paket ' + n + '</h1>' +
-    '<p class="reader">Kamu bisa melewati soal dan mengubah jawaban hingga waktu habis. Pembahasan terbuka setelah selesai.' + (best===null?'':' Nilai terbaikmu ' + best + ' dari ' + PAKET_SIZE + '.') + '</p>' + paketSubjects() +
+  return '<div class="page-narrow">' + back("Semua paket","tryout") + '<section class="sheet"><p class="kicker">' + PAKET_SIZE + ' soal · ' + PAKET_MINUTES + ' menit</p><h1 class="page-title">Tryout paket ' + n + '</h1>' +
+    '<p class="reader">Kamu bisa melewati soal dan mengubah jawaban hingga waktu habis. Pembahasan terbuka setelah selesai.' + (best===null?'':' Nilai terbaikmu ' + best.correct + ' dari ' + paketAttemptSize(best) + '.') + '</p>' + paketSubjects() +
     (db.paket ? paketRunning() : '<div class="actions">' + paketButton("Mulai paket " + n,"start",true,' data-n="' + n + '"') + '</div>') + '</section></div>';
 }
 function paketLang(q) {return q.s==="lbi" ? ' lang="en"' : '';}
@@ -85,18 +94,18 @@ function paketTick() {
   if (clock) clock.textContent = tryoutTime(seconds);
 }
 function paketSession() {
-  const {n,pos,choices,until} = db.paket, items = paketCache[n], q = items[pos], subject = byId(q.s);
+  const {n,pos,choices,until} = db.paket, items = paketAttemptItems(db.paket), q = items[pos], subject = byId(q.s);
   const count = choices.filter(c => c !== null).length, last = pos === items.length-1;
   paketTimer = setInterval(paketTick,350);
   const numbers = items.map((_,i) => '<button type="button" class="btn tryout-number' + (i===pos?' primary':'') + '" data-paket="go" data-i="' + i + '" aria-label="Soal ' + (i+1) + ', ' + (choices[i]===null?'belum dijawab':'sudah dijawab') + '"' + (i===pos?' aria-current="step"':'') + '>' + (i+1) + (choices[i]===null?'':' ✓') + '</button>').join("");
   const options = q.o.map((o,i) => '<button type="button" class="option" data-paket="pick" data-i="' + i + '" aria-pressed="' + (choices[pos]===i) + '"><span class="letter">' + "ABCDE"[i] + '</span><span>' + o + '</span></button>').join("");
   const confirmPanel = paketConfirm ? '<div class="example" role="group" aria-label="Konfirmasi selesai"><strong>Kumpulkan jawaban sekarang?</strong>' + count + ' dari ' + items.length + ' soal terjawab. Setelah dikumpulkan, pembahasan akan terbuka.<div class="actions">' + paketButton("Kumpulkan jawaban","submit",true) + paketButton("Kembali mengerjakan","cancel") + '</div></div>' : '';
   return '<div class="page-narrow paket"><section class="sheet"><div class="quiz-head"><p class="kicker">Paket ' + n + ' · ' + esc(subject.label) + '<small>' + esc(subject.name) + '</small></p><strong class="tryout-clock">Sisa waktu <span data-paket-clock role="timer">' + tryoutTime((until-Date.now())/1000) + '</span></strong></div>' +
-    '<div class="actions tryout-nav" role="group" aria-label="Navigasi soal">' + numbers + '</div><p class="subtext">' + count + ' / ' + items.length + ' dijawab</p>' + paketPassage(q) + '<h1 class="question"' + paketLang(q) + '>' + q.q + '</h1><div class="options"' + paketLang(q) + '>' + options + '</div><div class="actions">' +
+    '<details class="paket-jump"><summary>Soal ' + (pos+1) + ' dari ' + items.length + ' · Pilih nomor</summary><div class="actions tryout-nav" role="group" aria-label="Navigasi soal">' + numbers + '</div></details><p class="subtext">' + count + ' / ' + items.length + ' dijawab</p>' + paketPassage(q) + '<h1 class="question"' + paketLang(q) + '>' + q.q + '</h1><div class="options"' + paketLang(q) + '>' + options + '</div><div class="actions">' +
     (last?'':paketButton("Berikutnya","next",true)) + (pos?paketButton("Sebelumnya","prev"):'') + paketButton("Selesaikan paket","finish",last) + '</div>' + confirmPanel + '</section></div>';
 }
 function paketReview(r) {
-  const items = paketCache[r.n], blank = r.choices.filter(c => c===null).length;
+  const items = paketAttemptItems(r), blank = r.choices.filter(c => c===null).length;
   const rows = items.map((q,i) => {
     const c = r.choices[i], lang = paketLang(q), state = c===null?"Kosong":c===q.a?"Benar":"Belum tepat";
     const answer = k => '<span' + lang + '>' + "ABCDE"[k] + '. ' + q.o[k] + '</span>';
@@ -141,9 +150,9 @@ document.addEventListener("click",event => {
     if (!db.paket) return;
     if (action==="submit" || Date.now()>=db.paket.until) {nav("tryout/paket/hasil/" + paketFinish(Date.now()>=db.paket.until).id);return;}
     if (action==="pick") db.paket.choices[db.paket.pos] = i;
-    if (action==="go") db.paket.pos = i;
-    if (action==="prev") db.paket.pos--;
-    if (action==="next") db.paket.pos++;
+    if (action==="go" && Number.isInteger(i) && i>=0 && i<paketAttemptSize(db.paket)) db.paket.pos = i;
+    if (action==="prev" && db.paket.pos>0) db.paket.pos--;
+    if (action==="next" && db.paket.pos+1<paketAttemptSize(db.paket)) db.paket.pos++;
     paketConfirm = action==="finish";
   }
   save();

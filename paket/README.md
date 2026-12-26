@@ -1,16 +1,20 @@
-# Paket mini tryout
+# Paket tryout UTBK
 
-Seratus berkas, satu untuk setiap paket. Setiap berkas berisi 9 soal dengan urutan subtes `pu, pu, ppu, pbm, pk, lip, lip, lbi, pm`. Perbandingannya mengikuti UTBK 2027 (160 soal dalam 195 menit), dan waktunya 11 menit. Tidak ada soal yang muncul di dua paket.
+Tersedia 100 paket. Setiap paket memuat 70 soal, dengan 10 soal untuk masing-masing dari tujuh subtes. Waktu latihan adalah 85 menit. Waktu dan pembagian ini dipilih untuk latihan di UTBK OTW.
+
+## Isi berkas
 
 | Kunci | Isi |
 | --- | --- |
-| `s`, `t` | Id subtes di `app.js` dan topik |
-| `p`, `q` | Teks bacaan (jika ada) dan pertanyaan |
-| `o`, `a` | Lima pilihan dan letak jawaban benar, dihitung dari 0 |
+| `s`, `t` | ID subtes di `app.js` dan topik |
+| `p`, `q` | Bacaan atau data jika diperlukan, lalu pertanyaan |
+| `o`, `a` | Lima pilihan dan indeks jawaban benar, dimulai dari 0 |
 | `e` | Pembahasan |
-| `src` | Judul dan tautan sumber, hanya untuk soal yang bukan tulisan sendiri |
+| `src` | Judul dan tautan sumber untuk soal adaptasi |
 
-- 628 soal ditulis oleh Claude (AI). Belum ada guru yang memeriksanya.
-- 272 soal ber-`src` disesuaikan dari [Ruang Belajar UTBK](https://github.com/wwerrss/ruang-belajar-utbk) (Ruang Belajar Contributors, 2026) dan tetap berlisensi [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.id).
-- Isinya HTML yang langsung ditampilkan, jadi hanya masukkan data yang sudah diperiksa.
-- Riwayat pelajar menyimpan letak jawabannya. Memperbaiki kata aman, tetapi jangan mengubah urutan soal atau pilihan.
+## Asal dan pemeriksaan
+
+- Sebanyak 6.100 soal tambahan dibuat sebagai variasi latihan. Soal dalam satu keluarga dapat melatih cara berpikir yang sama dengan bacaan atau angka berbeda. Untuk soal berbasis data, gunakan angka yang diberikan dalam bacaan.
+- Pada 900 soal sebelumnya, 628 ditulis oleh Claude dan 272 disesuaikan dari [Ruang Belajar UTBK](https://github.com/wwerrss/ruang-belajar-utbk) (Ruang Belajar Contributors, 2026). Soal adaptasi tetap berlisensi [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.id) dan mencantumkan sumber di pembahasan.
+- Soal latihan ini dibuat untuk UTBK OTW. Pemeriksaan otomatis mencakup jumlah per subtes, lima pilihan berbeda, indeks kunci, keberadaan pembahasan, dan pengulangan soal lengkap. Jalankan `python paket/verify.py` dari akar repositori. Validasi struktur saja tidak dapat membuktikan bahwa isi setiap soal tepat. Paket belum ditelaah satu per satu oleh guru.
+- Sembilan soal awal di setiap berkas dipertahankan pada posisi semula. Riwayat dan sesi lama memakai panjang daftar jawaban yang tersimpan. Perbaiki salah ketik di tempat dan pertahankan urutan pilihan agar riwayat siswa tetap sesuai.
