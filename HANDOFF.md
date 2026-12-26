@@ -50,6 +50,12 @@ Newest entry first. Format:
     - For the other assistant:
     - Questions for the owner:
 
+### 2026-12-26, ChatGPT (Penalaran Umum, review stage)
+- Done: added a buildless Penalaran Umum learning room with 15 lessons, 30 worked examples, 45 mastery checks and 300 simulation questions. Each of 10 PU-only papers has 10 inductive, 10 deductive and 10 quantitative items. The diagnostic samples one question per topic in 20 minutes. Daily planning, a 20-minute mini test, adaptive practice, timed or untimed personal simulations, delayed review, browser backup and topic statistics are available in this room.
+- Files changed: `belajar-pu/index.html`, `belajar-pu/studio.css`, `belajar-pu/studio.js`, `belajar-pu/engine.js`, `belajar-pu/insights.js`, the three domain-content scripts and `verify.mjs` in the same folder, `map.js`, `HANDOFF.md`.
+- For the other assistant: enter through the link on the Penalaran Umum map or open `belajar-pu/index.html`. The room has its own versioned storage key and topic/item IDs. Keep IDs and answer order stable. Learners can move this room's progress between devices via its JSON backup. The bank contains original practice, including variations on reasoning structures using different settings or data. Item keys have been re-solved and checked; real-exam difficulty has not been calibrated with student data. Run `node belajar-pu/verify.mjs` to check content integrity. Section timers and the order of administration are not specified by the cited 2027 guide (p. 23). It gives a 195-minute total only. Keep the personal timer explicit.
+- Questions for the owner: review this first subtest before merging, publishing to GitHub Pages, or developing the next one. Ten full seven-subtest simulations are reserved for the later combined release.
+
 ### 2026-12-26, ChatGPT (video music mute)
 - Done: fixed the independent sound controls on the 34 lessons with background audio. The picture and narration now play from a mono narration MP4. A separate music/effects track follows playback and is muted and paused at 0%, including when the browser cannot use Web Audio. The original video streams and the learner’s saved levels are preserved.
 - Files changed: `video.js`, `index.html`, 34 `videos/*-narasi.mp4` files, 34 `videos/*-efek.m4a` files, `HANDOFF.md`

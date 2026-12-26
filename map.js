@@ -46,7 +46,7 @@ function selectedMapPath() {
 function subjectPicker(current) {
   return '<nav class="subject-picker" aria-label="Pilih subtes">'+subjects.map(s=>{
     const path=pathsFor(s).find(p=>p.pathNumber===db.mapPaths?.[s.id]) || pathsFor(s)[0];
-    return '<a class="subject-choice" href="#'+pathMapLink(path)+'" data-map-choice="'+s.id+'"'+(s.id===current.baseId?' aria-current="true"':'')+'>'+subjectIcon(s)+'<span><strong>'+esc(s.label)+'</strong><small>'+esc(s.name)+'</small></span></a>';
+    return '<a class="subject-choice" href="#'+pathMapLink(path)+'" data-map-choice="'+s.id+'"'+(s.id===current.baseId?' aria-current="true"':'')+'>'+subjectIcon(s)+'<span><strong>'+esc(s.name)+'</strong><small>'+esc(s.label)+'</small></span></a>';
   }).join("")+'</nav>';
 }
 function pathPicker(s) {
@@ -98,6 +98,7 @@ function mapPage() {
     '<div class="map-toolbar"><h2 class="map-toolbar-title">Pilih pelajaran</h2>'+
     '<a class="map-totals" href="#progres" aria-label="'+totalLessons+' pelajaran selesai dan '+trophies+' trofi jalur. Buka statistik."><span title="Pelajaran selesai">'+mapGlyph("scroll")+'<b>'+totalLessons+'</b></span><span title="Trofi jalur">'+mapGlyph("trophy")+'<b>'+trophies+'</b></span></a></div>'+
     subjectPicker(s)+
+    (s.baseId==='pu' ? '<section class="map-lesson"><div><p>Penalaran Umum · Belajar mandiri</p><h2>Tes awal dan rencana belajar</h2><span>15 materi, Buku Salah, dan 10 paket simulasi subtes.</span></div><a class="map-cta" href="./belajar-pu/index.html">Buka ruang belajar →</a></section>' : '')+
     '<div class="map-tabs" aria-label="Pilihan belajar"><span aria-current="page">'+mapGlyph("map")+' Peta belajar</span><a href="#materi">'+icon("book")+' Daftar materi</a><a href="#mulai/'+s.id+'">'+icon("quiz")+' Latihan jalur</a></div>'+
     pathPicker(s)+'<article class="map-panel map-world-'+s.pathNumber+'"><header class="map-heading"><button type="button" class="map-switch" data-map-subject="'+(index-1)+'" aria-label="Subtes sebelumnya" '+(index===0?"disabled":"")+'>'+icon("back")+'</button>'+
     '<div><p>'+esc(s.label)+' <span>·</span> JALUR '+s.pathNumber+' DARI '+pathsFor(s).length+'</p><h1>'+esc(s.pathTitle)+'</h1></div>'+
