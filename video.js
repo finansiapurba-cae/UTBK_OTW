@@ -1,22 +1,229 @@
 "use strict";
 
+// Video dengan split:true memakai berkas berakhiran -2kanal.mp4, yang menyimpan suara penjelasan di kanal kiri dan musik serta efek
+// di kanal kanan. Pemutar di bawah memisahkannya, jadi setiap kanal punya volume sendiri.
 const studyVideos = [
-  {file:"1-logika-jika-maka", subject:"pu", time:"1.15", title:"Jangan kebalik! Trik “jika A, maka B”",
-   text:"Semua finalis dapat kartu biru. Raka punya kartu biru. Berarti Raka finalis? Lihat alasannya lewat gambar lingkaran, lalu coba satu soal di akhir video."},
-  {file:"2-persen-bertingkat", subject:"pk", time:"1.14", title:"Naik 20% lalu diskon 20%, kok tidak balik ke harga awal?",
-   text:"Pahami persen bertingkat lewat gambar, lalu cari harga awal dengan cara cepat memakai pengali."},
-  {file:"3-rata-rata-gabungan", subject:"pm", time:"1.05", title:"Rata-rata gabungan pakai jungkat-jungkit",
-   text:"Ada berapa siswa putra kalau rata-rata gabungannya 74? Jawab dengan jungkat-jungkit, lalu cek dengan cara biasa."},
-  {file:"4-di-disambung-atau-dipisah", subject:"pbm", time:"0.56", title:"“di” disambung atau dipisah?",
-   text:"Disimpan atau di simpan? Pakai dua tes gampang supaya kamu tidak ketukar lagi."}
+  {split:true, file:"1-detektif-kartu-biru", subject:"pu", time:"1:10", title:"Detektif Bibi: Siapa Finalis Sebenarnya?",
+   text:"Semua finalis punya kartu biru, tapi apakah yang punya kartu biru pasti finalis? Pelajari logika “jika A, maka B” lewat kasus Detektif Bibi."},
+  {split:true, file:"2-si-harga-diskon", subject:"pk", time:"1:08", title:"Si Harga: Naik 20%, Diskon 20%, Kok Beda?",
+   text:"Harga naik 20% lalu didiskon 20% tidak kembali ke harga awal. Lihat alasannya, lalu cari harga awal dengan mesin pengali."},
+  {split:true, file:"3-misteri-jungkat-jungkit", subject:"pm", time:"1:00", title:"Misteri Jungkat-Jungkit: Rata-Rata Gabungan",
+   text:"Cari jumlah siswa dari rata-rata gabungan dengan membayangkan jungkat-jungkit, lalu cek lagi dengan cara biasa."},
+  {split:true, file:"4-kereta-kata-di", subject:"pbm", time:"1:03", title:"Kereta Kata: “di” Disambung atau Dipisah?",
+   text:"Dua tes gampang supaya kamu tidak ketukar lagi antara “di” yang disambung dan yang dipisah."},
+  {split:true, file:"5-teratai-ajaib", subject:"pk", time:"0:51", title:"Teratai Ajaib: Kapan Kolamnya Setengah Penuh?",
+   text:"Kenalan dengan barisan geometri lewat kolam teratai yang tumbuh dua kali lipat tiap hari. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"6-bianglala-angka-terakhir", subject:"pk", time:"0:49", title:"Angka Terakhir 7 Pangkat 2.027? Naik Bianglala Aja!",
+   text:"Cari angka satuan bilangan berpangkat besar dengan pola yang berputar tiap empat. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"7-selisih-kuadrat-5-detik", subject:"pk", time:"0:51", title:"2.027² − 2.026² dalam 5 Detik!",
+   text:"Lihat kenapa a² − b² = (a + b)(a − b) lewat potongan kertas, lalu pakai untuk hitung cepat. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"8-dua-dadu", subject:"pk", time:"0:43", title:"Dua Dadu: Jumlah Berapa yang Paling Sering Muncul?",
+   text:"Belajar peluang dengan membuka semua 36 kemungkinan dua dadu. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"9-semut-dan-kotak", subject:"pk", time:"0:52", title:"Semut Cari Jalan Pintas di Kotak",
+   text:"Buka kotaknya jadi datar, tarik garis lurus, lalu pakai Pythagoras. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"10-pabrik-fungsi", subject:"pk", time:"0:50", title:"Pabrik Fungsi: f bundaran g, Mana yang Duluan?",
+   text:"Fungsi komposisi jadi gampang kalau dibayangkan sebagai mesin pabrik. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"11-satu-pizza-atau-dua", subject:"pm", time:"0:43", title:"1 Pizza Besar atau 2 Pizza Kecil?",
+   text:"Kenapa luas tidak bertambah seperti diameter, dan kenapa itu sering jadi jebakan soal. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"12-ojek-hijau-kuning", subject:"pm", time:"0:51", title:"Ojek Hijau atau Kuning, Mana Lebih Hemat?",
+   text:"Ubah soal cerita tarif jadi model matematika dan grafik, lalu cari titik ketemunya. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"13-jebakan-rata-rata-kecepatan", subject:"pm", time:"0:48", title:"60 dan 40, Rata-Ratanya Bukan 50!",
+   text:"Bongkar jebakan kecepatan rata-rata dengan total jarak dan total waktu. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"14-dua-keran", subject:"pm", time:"0:46", title:"Dua Keran Dibuka Bareng, Penuhnya Berapa Jam?",
+   text:"Cara gampang menjawab soal kerja bersama: hitung hasil per jam. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"15-jabat-tangan", subject:"pm", time:"0:40", title:"10 Orang Bersalaman, Ada Berapa Jabat Tangan?",
+   text:"Kombinasi lewat cerita pesta, plus soal jumlah pertandingan futsal. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"16-tukang-bangunan", subject:"pm", time:"0:45", title:"6 Tukang 10 Hari, Kalau 4 Tukang?",
+   text:"Perbandingan berbalik nilai, lengkap dengan jebakan kata tambah. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"17-detektif-tanaman", subject:"lip", time:"0:50", title:"Kenapa Tanaman Ini Kerdil? Variabel Bebas vs Terikat",
+   text:"Selidiki dua pot tanaman kayak ilmuwan dan kenali jenis variabel percobaan. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"18-gelembung-oksigen", subject:"lip", time:"0:47", title:"Gelembung Oksigen: Cara Baca Grafik Sains",
+   text:"Baca grafik fotosintesis dan temukan faktor pembatasnya. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"19-misteri-es-krim", subject:"lip", time:"0:47", title:"Es Krim Bikin Kulit Terbakar? Korelasi vs Sebab-Akibat",
+   text:"Bedakan korelasi dan sebab-akibat dengan mencari faktor ketiga. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"20-es-mencair", subject:"lip", time:"0:40", title:"Es Mencair, Gelasnya Tumpah Nggak?",
+   text:"Es mengapung vs es di daratan: mana yang menaikkan permukaan laut? Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"21-langit-biru", subject:"lip", time:"0:42", title:"Cahaya Matahari Putih, Kok Langitnya Biru?",
+   text:"Ikuti rantai sebab-akibat hamburan cahaya, dari langit siang sampai sore. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"22-tangga-ph", subject:"lip", time:"0:45", title:"pH Turun 1 = 10 Kali Lebih Asam!",
+   text:"Pahami skala pH lewat tangga ajaib, lalu hitung dampak hujan asam. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"23-kekebalan-kelompok", subject:"lip", time:"0:45", title:"Berapa Orang yang Harus Kebal?",
+   text:"Hitung kekebalan kelompok dengan model sederhana yang gampang dibayangkan. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"24-iklan-vs-penelitian", subject:"lip", time:"0:45", title:"Iklan vs Penelitian: Percaya yang Mana?",
+   text:"Bandingkan dua sumber dan nilai mana bukti yang lebih kuat. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"25-kucing-suka-ikan", subject:"pu", time:"0:44", title:"Semua + Sebagian = ? Logika Kucing dan Ikan",
+   text:"Tarik simpulan dari kata semua dan sebagian pakai lingkaran. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"26-katak-pola-bilangan", subject:"pu", time:"0:41", title:"2, 6, 12, 20, 30, ... Lanjutannya?",
+   text:"Ikut lompatan katak untuk menemukan pola bilangan. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"27-juara-lomba-lari", subject:"pu", time:"0:41", title:"Papan Skor Rusak! Siapa Juara Satunya?",
+   text:"Pecahkan soal urutan langkah demi langkah dari petunjuk yang paling pasti. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"28-timbangan-buah", subject:"pu", time:"0:38", title:"1 Melon = Berapa Jeruk? Teka-Teki Timbangan",
+   text:"Penalaran kuantitatif lewat timbangan buah. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"29-memetik-apa", subject:"ppu", time:"0:41", title:"Memetik Bunga, Gitar, Pelajaran: Kok Beda Arti?",
+   text:"Tebak arti kata dari konteks kalimatnya. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"30-benang-kata-rujukan", subject:"ppu", time:"0:41", title:"Tempat Tersebut Itu Apa? Trik Kata Rujukan",
+   text:"Tarik benang kata rujukan sampai ketemu yang ditunjuk. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"31-balon-keberatan-kata", subject:"pbm", time:"0:37", title:"Balon Keberatan Kata: Trik Kalimat Efektif",
+   text:"Buang kata yang dobel supaya kalimatnya ringan dan jelas. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"32-penyusup-paragraf", subject:"pbm", time:"0:38", title:"Ada Penyusup di Paragraf Ini!",
+   text:"Cari kalimat sumbang dan pahami paragraf yang padu. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"33-payung-main-idea", subject:"lbi", time:"0:40", title:"Cari Main Idea Pakai Payung",
+   text:"Baca teks bahasa Inggris pendek dan pilih main idea yang memayungi semua kalimat. Ada satu soal latihan yang dibahas bareng Bibi."},
+  {split:true, file:"34-kata-asing-santai", subject:"lbi", time:"0:42", title:"“Bear” Bukan Beruang? Tebak Arti dari Konteks",
+   text:"Tebak arti kata bahasa Inggris dari petunjuk di sekitarnya. Ada satu soal latihan yang dibahas bareng Bibi."}
 ];
-function videoPage() {
-  return '<div class="page"><h1 class="page-title">Video belajar</h1><p class="subtext">Satu trik dalam satu menit bersama Bibi, lengkap dengan soal dan pembahasannya.</p><div class="video-grid">'+studyVideos.map(v=>{
-    const s=byId(v.subject);
-    return '<article class="video-card"><video controls playsinline preload="none" width="1280" height="720" poster="./videos/'+v.file+'.jpg" src="./videos/'+v.file+'.mp4" aria-label="'+esc(v.title)+'"></video><div class="video-copy"><p class="kicker">'+esc(s.name)+' · '+v.time+'</p><h2>'+esc(v.title)+'</h2><p>'+esc(v.text)+'</p><div class="actions">'+btn("Latihan","pilih-latihan/"+s.id,false,"quiz")+btn("Bank soal","bank/"+s.id,false,"stack")+'</div></div></article>';
-  }).join("")+'</div></div>';
+const videoSpeeds = [0.75,1,1.25,1.5];
+const videoIcons = {
+  play:'<path d="M7 4.6v14.8a1 1 0 0 0 1.5.9l12-7.4a1 1 0 0 0 0-1.8l-12-7.4A1 1 0 0 0 7 4.6Z" fill="currentColor" stroke="none"/>',
+  pause:'<path d="M8.5 5v14M15.5 5v14" stroke-width="3.4"/>',
+  sound:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6m2.7-8.8a8.2 8.2 0 0 1 0 11.6"/>',
+  muted:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zm12 .3 4.5 4.5m0-4.5L16 14.3"/>',
+  tune:'<path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.4"/><circle cx="8.5" cy="17" r="2.4"/>',
+  full:'<path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>'
+};
+let videoAudio;
+const videoGraphs = new WeakMap();
+
+function videoIcon(name) {return '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24">'+videoIcons[name]+'</svg>';}
+function videoTime(seconds) {
+  const total=Math.floor(seconds||0);
+  return Math.floor(total/60)+":"+String(total%60).padStart(2,"0");
 }
-// Hanya satu video yang diputar pada satu waktu.
-document.addEventListener("play",event=>{
-  document.querySelectorAll("video").forEach(v=>{if(v!==event.target)v.pause();});
-},true);
+function videoSound() {return {voice:1,effects:1,speed:1,muted:false,...db.videoSound};}
+function videoSlider(key,label) {
+  return '<label class="player-level"><span>'+label+'</span><input type="range" min="0" max="100" step="5" data-video-level="'+key+'" aria-label="'+label+'"><output></output></label>';
+}
+function videoCard(v,i) {
+  const s=byId(v.subject);
+  return '<article class="video-card" data-video-subject="'+s.id+'"><div class="player" data-video="'+i+'">'+
+    '<div class="player-stage"><button type="button" class="player-start" data-video-start aria-label="Putar video: '+esc(v.title)+'"><img src="./videos/'+v.file+'.jpg" alt="" width="960" height="540" loading="lazy"><span>'+videoIcon("play")+'</span></button></div>'+
+    '<div class="player-bar" hidden><button type="button" data-video-toggle aria-label="Jeda">'+videoIcon("pause")+'</button><input type="range" class="player-seek" min="0" max="1000" value="0" data-video-seek aria-label="Posisi video"><span class="player-time">0:00</span>'+
+    '<button type="button" data-video-mute aria-label="Matikan suara">'+videoIcon("sound")+'</button><button type="button" data-video-full aria-label="Layar penuh">'+videoIcon("full")+'</button></div>'+
+    '<button type="button" class="player-tune" data-video-tune aria-expanded="false">'+videoIcon("tune")+'Atur suara</button>'+
+    '<div class="player-panel" hidden>'+videoSlider("voice",v.split?"Suara penjelasan":"Volume")+(v.split?videoSlider("effects","Musik dan efek"):"")+
+    '<div class="player-speed" role="group" aria-label="Kecepatan"><span>Kecepatan</span>'+videoSpeeds.map(n=>'<button type="button" data-video-speed="'+n+'">'+String(n).replace(".",",")+'×</button>').join("")+'</div></div></div>'+
+    '<div class="video-copy"><p class="kicker">'+esc(s.label+" · "+s.name)+' · '+v.time+'</p><h2>'+esc(v.title)+'</h2><p>'+esc(v.text)+'</p><div class="actions">'+btn("Latihan","pilih-latihan/"+s.id,false,"quiz")+btn("Bank soal","bank/"+s.id,false,"stack")+'</div></div></article>';
+}
+function videoPage() {
+  const groups=subjects.filter(s=>studyVideos.some(v=>v.subject===s.id));
+  return '<div class="page video-page"><h1 class="page-title">Video belajar</h1><p class="subtext">Satu trik dalam satu menit bersama Bibi, lengkap dengan soal dan pembahasannya.</p>'+
+    '<div class="bank-kinds video-filter" role="group" aria-label="Mata pelajaran">'+[{id:"",label:"Semua"},...groups].map(s=>'<button type="button" class="filter" data-video-filter="'+s.id+'" aria-pressed="'+!s.id+'">'+esc(s.label)+' <small>'+studyVideos.filter(v=>!s.id||v.subject===s.id).length+'</small></button>').join("")+'</div>'+
+    '<div class="video-grid">'+studyVideos.map(videoCard).join("")+'</div></div>';
+}
+
+// Volume lewat Web Audio, karena Safari di iPhone mengabaikan video.volume.
+function videoGraph(video,split) {
+  if(videoGraphs.has(video))return;
+  const Context=window.AudioContext||window.webkitAudioContext;
+  if(!Context)return;
+  videoAudio ||= new Context();
+  const source=videoAudio.createMediaElementSource(video);
+  const voice=videoAudio.createGain(), effects=videoAudio.createGain();
+  // Satu kanal masuk ke gain satu kanal, lalu keluar di kedua pengeras suara.
+  if(split) {
+    const splitter=videoAudio.createChannelSplitter(2);
+    source.connect(splitter);
+    splitter.connect(voice,0);splitter.connect(effects,1);
+    effects.connect(videoAudio.destination);
+  } else source.connect(voice);
+  voice.connect(videoAudio.destination);
+  videoGraphs.set(video,{voice,effects});
+}
+function applyVideoSound() {
+  const sound=videoSound();
+  document.querySelectorAll(".player").forEach(player=>{
+    const video=player.querySelector("video");
+    if(video) {
+      const graph=videoGraphs.get(video);
+      video.muted=sound.muted;
+      video.playbackRate=video.defaultPlaybackRate=sound.speed;
+      if(graph){graph.voice.gain.value=sound.voice;graph.effects.gain.value=sound.effects;}
+      else video.volume=sound.voice;
+    }
+    player.querySelectorAll("[data-video-level]").forEach(input=>{
+      const percent=Math.round(sound[input.dataset.videoLevel]*100);
+      input.value=percent;input.style.setProperty("--fill",percent+"%");
+      input.nextElementSibling.textContent=percent+"%";
+    });
+    player.querySelectorAll("[data-video-speed]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.videoSpeed)===sound.speed)));
+    const mute=player.querySelector("[data-video-mute]");
+    mute.innerHTML=videoIcon(sound.muted?"muted":"sound");
+    mute.setAttribute("aria-label",sound.muted?"Nyalakan suara":"Matikan suara");
+  });
+}
+function setVideoSound(change) {db.videoSound={...videoSound(),...change};save();applyVideoSound();}
+function playVideo(video) {
+  // Harus dipanggil langsung dari ketukan, supaya browser mengizinkan suara.
+  if(videoAudio&&videoAudio.state!=="running")videoAudio.resume();
+  document.querySelectorAll(".player video").forEach(v=>{if(v!==video)v.pause();});
+  video.play().catch(error=>{
+    // Dijeda sebelum sempat mulai bukan kegagalan.
+    if(error.name==="AbortError"||!video.isConnected)return;
+    const player=video.closest(".player");
+    if(!player.querySelector(".player-error"))player.querySelector(".player-stage").insertAdjacentHTML("beforeend",'<p class="player-error" role="alert">Video gagal diputar. Periksa koneksimu, lalu tekan putar lagi.</p>');
+  });
+}
+function startVideo(player) {
+  const v=studyVideos[Number(player.dataset.video)], video=document.createElement("video");
+  video.playsInline=true;video.preload="auto";
+  video.poster="./videos/"+v.file+".jpg";
+  video.src="./videos/"+v.file+(v.split?"-2kanal":"")+".mp4";
+  video.setAttribute("aria-label",v.title);
+  player.querySelector(".player-start").replaceWith(video);
+  player.querySelector(".player-bar").hidden=false;
+  const toggle=player.querySelector("[data-video-toggle]"), seek=player.querySelector("[data-video-seek]"), time=player.querySelector(".player-time");
+  const state=()=>{toggle.innerHTML=videoIcon(video.paused?"play":"pause");toggle.setAttribute("aria-label",video.paused?"Putar":"Jeda");};
+  const progress=()=>{
+    const part=video.duration?video.currentTime/video.duration:0;
+    seek.value=Math.round(part*1000);seek.style.setProperty("--fill",part*100+"%");
+    seek.setAttribute("aria-valuetext",videoTime(video.currentTime)+" dari "+videoTime(video.duration));
+    time.textContent=videoTime(video.currentTime)+" / "+videoTime(video.duration);
+  };
+  for(const name of ["play","pause","ended"])video.addEventListener(name,state);
+  for(const name of ["timeupdate","loadedmetadata","seeked"])video.addEventListener(name,progress);
+  video.addEventListener("playing",()=>player.querySelector(".player-error")?.remove());
+  video.addEventListener("click",()=>video.paused?playVideo(video):video.pause());
+  videoGraph(video,v.split);
+  applyVideoSound();playVideo(video);toggle.focus({preventScroll:true});
+}
+function toggleFullscreen(player) {
+  const video=player.querySelector("video");
+  if(document.fullscreenElement)document.exitFullscreen();
+  else if(player.requestFullscreen)player.requestFullscreen().catch(()=>{});
+  else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();
+}
+document.addEventListener("click",event=>{
+  const b=event.target.closest(".video-page button");
+  if(!b)return;
+  if(b.hasAttribute("data-video-filter")) {
+    const subject=b.dataset.videoFilter;
+    document.querySelectorAll("[data-video-filter]").forEach(f=>f.setAttribute("aria-pressed",String(f===b)));
+    document.querySelectorAll(".video-card").forEach(card=>{
+      card.hidden=Boolean(subject)&&card.dataset.videoSubject!==subject;
+      if(card.hidden)card.querySelector("video")?.pause();
+    });
+    return;
+  }
+  const player=b.closest(".player");
+  if(!player)return;
+  const video=player.querySelector("video");
+  if(b.hasAttribute("data-video-start"))startVideo(player);
+  else if(b.hasAttribute("data-video-toggle"))video.paused?playVideo(video):video.pause();
+  else if(b.hasAttribute("data-video-mute"))setVideoSound({muted:!videoSound().muted});
+  else if(b.hasAttribute("data-video-full"))toggleFullscreen(player);
+  else if(b.hasAttribute("data-video-speed"))setVideoSound({speed:Number(b.dataset.videoSpeed)});
+  else if(b.hasAttribute("data-video-tune")) {
+    const panel=player.querySelector(".player-panel");
+    panel.hidden=!panel.hidden;b.setAttribute("aria-expanded",String(!panel.hidden));
+    applyVideoSound();
+  }
+});
+document.addEventListener("input",event=>{
+  const input=event.target;
+  if(input.matches("[data-video-seek]")) {
+    const video=input.closest(".player").querySelector("video");
+    if(video.duration)video.currentTime=input.value/1000*video.duration;
+  }
+  // Menggeser volume juga menyalakan lagi suara yang dimatikan.
+  if(input.matches("[data-video-level]"))setVideoSound({[input.dataset.videoLevel]:input.value/100,muted:false});
+});
