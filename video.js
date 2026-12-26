@@ -1,7 +1,6 @@
 "use strict";
 
-// Video dengan split:true memakai berkas berakhiran -2kanal.mp4, yang menyimpan suara penjelasan di kanal kiri dan musik serta efek
-// di kanal kanan. Pemutar di bawah memisahkannya, jadi setiap kanal punya volume sendiri.
+// Untuk video split, gambar dan narasi berada di -narasi.mp4; musik/efek ada di -efek.m4a.
 const studyVideos = [
   {file:"35-pasangan-kata", subject:"ppu", time:"0:47", title:"Kompas dan Arah, Jam dan Apa?",
    text:"Cari hubungan antara dua kata, lalu pakai hubungan yang sama untuk memilih pasangan berikutnya."},
@@ -142,7 +141,9 @@ const videoIcons = {
   full:'<path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>'
 };
 let videoAudio;
-const videoGraphs = new WeakMap();
+const mediaGains = new WeakMap();
+const effectsTracks = new WeakMap();
+let currentVideo;
 
 function videoIcon(name) {return '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24">'+videoIcons[name]+'</svg>';}
 function videoTime(seconds) {
@@ -160,7 +161,7 @@ function videoCard(v,i) {
     '<div class="player-bar" hidden><button type="button" data-video-toggle aria-label="Jeda">'+videoIcon("pause")+'</button><input type="range" class="player-seek" min="0" max="1000" value="0" data-video-seek aria-label="Posisi video"><span class="player-time">0:00</span>'+
     '<button type="button" data-video-mute aria-label="Matikan suara">'+videoIcon("sound")+'</button><button type="button" data-video-full aria-label="Layar penuh">'+videoIcon("full")+'</button></div>'+
     '<button type="button" class="player-tune" data-video-tune aria-expanded="false">'+videoIcon("tune")+'Atur suara</button>'+
-    '<div class="player-panel" hidden>'+videoSlider("voice",v.split?"Suara penjelasan":"Volume")+(v.split?videoSlider("effects","Musik dan efek"):"")+
+    '<div class="player-panel" hidden>'+videoSlider("voice",v.split?"Suara penjelasan":"Volume")+(v.split?videoSlider("effects","Musik dan efek suara"):"")+
     '<div class="player-speed" role="group" aria-label="Kecepatan"><span>Kecepatan</span>'+videoSpeeds.map(n=>'<button type="button" data-video-speed="'+n+'">'+String(n).replace(".",",")+'×</button>').join("")+'</div></div></div>'+
     '<div class="video-copy"><p class="kicker">'+esc(s.label+" · "+s.name)+' · '+v.time+'</p><h2>'+esc(v.title)+'</h2><p>'+esc(v.text)+'</p><div class="actions">'+btn("Latihan","pilih-latihan/"+s.id,false,"quiz")+btn("Bank soal","bank/"+s.id,false,"stack")+'</div></div></article>';
 }
@@ -171,34 +172,98 @@ function videoPage() {
     '<div class="video-grid">'+studyVideos.map(videoCard).join("")+'</div></div>';
 }
 
-// Volume lewat Web Audio, karena Safari di iPhone mengabaikan video.volume.
-function videoGraph(video,split) {
-  if(videoGraphs.has(video))return;
-  const Context=window.AudioContext||window.webkitAudioContext;
-  if(!Context)return;
-  videoAudio ||= new Context();
-  const source=videoAudio.createMediaElementSource(video);
-  const voice=videoAudio.createGain(), effects=videoAudio.createGain();
-  // Satu kanal masuk ke gain satu kanal, lalu keluar di kedua pengeras suara.
-  if(split) {
-    const splitter=videoAudio.createChannelSplitter(2);
-    source.connect(splitter);
-    splitter.connect(voice,0);splitter.connect(effects,1);
-    effects.connect(videoAudio.destination);
-  } else source.connect(voice);
-  voice.connect(videoAudio.destination);
-  videoGraphs.set(video,{voice,effects});
+// Native mute remains authoritative even on devices that ignore media.volume.
+function connectLevel(media) {
+  if (mediaGains.has(media)) return;
+  let source;
+  let gain = null;
+  try {
+    const Context = window.AudioContext || window.webkitAudioContext;
+    if (Context) {
+      videoAudio ||= new Context();
+      const level = videoAudio.createGain();
+      level.connect(videoAudio.destination);
+      source = videoAudio.createMediaElementSource(media);
+      source.connect(level);
+      gain = level;
+    }
+  } catch {
+    // A browser may expose Web Audio but reject routing this media element.
+    if (source) source.connect(videoAudio.destination);
+  }
+  mediaGains.set(media, gain);
 }
-function applyVideoSound() {
+function setLevel(media, value, muted) {
+  media.muted = muted || value === 0;
+  const gain = mediaGains.get(media);
+  if (gain) gain.gain.value = value;
+  else media.volume = value;
+}
+function wakeVideoAudio() {
+  if (videoAudio && videoAudio.state !== "running") videoAudio.resume().catch(() => {});
+}
+function stopEffects(track) {
+  track.audio.muted = true;
+  if (!track.audio.paused) track.audio.pause();
+}
+function syncEffects(video, gesture = false) {
+  const track = effectsTracks.get(video);
+  if (!track) return;
+  const audio = track.audio, sound = videoSound();
+  if (sound.muted || sound.effects === 0 || video.paused || video.ended ||
+      video.seeking || !video.isConnected || (!track.running && !gesture)) {
+    stopEffects(track);
+    return;
+  }
+
+  if (!audio.hasAttribute("src")) {
+    audio.src = track.url;
+    connectLevel(audio);
+  }
+  if (gesture) {
+    track.blocked = false;
+    wakeVideoAudio();
+  }
+  audio.playbackRate = audio.defaultPlaybackRate = video.playbackRate;
+  if (audio.readyState >= 1 && !audio.seeking && Math.abs(audio.currentTime - video.currentTime) > 0.12) {
+    audio.currentTime = video.currentTime;
+  }
+  // Unlock both elements from the original tap, keeping the sidecar quiet until the picture plays.
+  setLevel(audio, sound.effects, !track.running || audio.seeking);
+  if (audio.paused && !track.blocked && !audio.ended) {
+    audio.play().catch(error => {
+      if (error.name !== "AbortError") track.blocked = true;
+    });
+  }
+}
+function addEffectsTrack(video, url) {
+  const audio = document.createElement("audio");
+  audio.preload = "none";
+  audio.hidden = true;
+  audio.muted = true;
+  video.after(audio);
+  const track = {audio, url, running:false, blocked:false};
+  effectsTracks.set(video, track);
+  const follow = () => syncEffects(video);
+  video.addEventListener("playing", () => {track.running = true; follow();});
+  for (const name of ["waiting", "seeking", "pause", "ended", "emptied"]) {
+    video.addEventListener(name, () => {track.running = false; stopEffects(track);});
+  }
+  video.addEventListener("seeked", () => {
+    track.running = !video.paused && !video.ended && video.readyState >= 3;
+    follow();
+  });
+  for (const name of ["timeupdate", "ratechange"]) video.addEventListener(name, follow);
+  for (const name of ["loadedmetadata", "seeked", "playing"]) audio.addEventListener(name, follow);
+}
+function applyVideoSound(gesture = false) {
   const sound=videoSound();
   document.querySelectorAll(".player").forEach(player=>{
     const video=player.querySelector("video");
     if(video) {
-      const graph=videoGraphs.get(video);
-      video.muted=sound.muted;
+      setLevel(video,sound.voice,sound.muted);
       video.playbackRate=video.defaultPlaybackRate=sound.speed;
-      if(graph){graph.voice.gain.value=sound.voice;graph.effects.gain.value=sound.effects;}
-      else video.volume=sound.voice;
+      syncEffects(video,gesture && video === currentVideo && !video.paused);
     }
     player.querySelectorAll("[data-video-level]").forEach(input=>{
       const percent=Math.round(sound[input.dataset.videoLevel]*100);
@@ -211,23 +276,34 @@ function applyVideoSound() {
     mute.setAttribute("aria-label",sound.muted?"Nyalakan suara":"Matikan suara");
   });
 }
-function setVideoSound(change) {db.videoSound={...videoSound(),...change};save();applyVideoSound();}
+function setVideoSound(change) {db.videoSound={...videoSound(),...change};save();applyVideoSound(true);}
 function playVideo(video) {
   // Harus dipanggil langsung dari ketukan, supaya browser mengizinkan suara.
-  if(videoAudio&&videoAudio.state!=="running")videoAudio.resume();
-  document.querySelectorAll(".player video").forEach(v=>{if(v!==video)v.pause();});
+  if (currentVideo !== video) stopCurrentVideo();
+  currentVideo = video;
+  wakeVideoAudio();
   video.play().catch(error=>{
     // Dijeda sebelum sempat mulai bukan kegagalan.
     if(error.name==="AbortError"||!video.isConnected)return;
     const player=video.closest(".player");
     if(!player.querySelector(".player-error"))player.querySelector(".player-stage").insertAdjacentHTML("beforeend",'<p class="player-error" role="alert">Video gagal diputar. Periksa koneksimu, lalu tekan putar lagi.</p>');
   });
+  syncEffects(video,true);
 }
+function stopCurrentVideo() {
+  if (!currentVideo) return;
+  currentVideo.pause();
+  const track = effectsTracks.get(currentVideo);
+  if (track) stopEffects(track);
+  currentVideo = null;
+}
+window.addEventListener("hashchange",stopCurrentVideo);
+window.addEventListener("pagehide",stopCurrentVideo);
 function startVideo(player) {
   const v=studyVideos[Number(player.dataset.video)], video=document.createElement("video");
   video.playsInline=true;video.preload="auto";
   video.poster="./videos/"+v.file+".jpg";
-  video.src="./videos/"+v.file+(v.split?"-2kanal":"")+".mp4";
+  video.src="./videos/"+v.file+(v.split?"-narasi":"")+".mp4";
   video.setAttribute("aria-label",v.title);
   player.querySelector(".player-start").replaceWith(video);
   player.querySelector(".player-bar").hidden=false;
@@ -243,7 +319,8 @@ function startVideo(player) {
   for(const name of ["timeupdate","loadedmetadata","seeked"])video.addEventListener(name,progress);
   video.addEventListener("playing",()=>player.querySelector(".player-error")?.remove());
   video.addEventListener("click",()=>video.paused?playVideo(video):video.pause());
-  videoGraph(video,v.split);
+  connectLevel(video);
+  if (v.split) addEffectsTrack(video,"./videos/"+v.file+"-efek.m4a");
   applyVideoSound();playVideo(video);toggle.focus({preventScroll:true});
 }
 function toggleFullscreen(player) {
