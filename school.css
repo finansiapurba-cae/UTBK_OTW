@@ -10,7 +10,7 @@ body{background:linear-gradient(180deg,#fbe6ea,#fff3f2 640px,#fff6ee 100%);color
 .header-inner.shell{width:min(1220px,calc(100% - 58px))}
 .brand{font-size:1.7rem;letter-spacing:-.075em;font-weight:900;gap:7px;color:#163553}
 .brand em{font-style:normal;color:#2964bd}
-.brand img{width:49px;height:49px;object-fit:contain}
+.brand img{width:49px;height:49px;object-fit:contain;border-radius:18%}
 nav{gap:4px}nav a{padding:10px 16px;font-weight:700;font-size:1rem;color:#384f65}
 nav a[aria-current]{color:#225aa9;background:#dfecfc}nav a:hover{background:#f1f6fd}
 .learner{margin-left:auto;display:inline-flex;align-items:center;gap:10px;border:1px solid #e0e8ef;border-radius:15px;background:white;padding:6px 12px 6px 7px;color:#324e67;font-weight:750}

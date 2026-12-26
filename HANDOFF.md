@@ -50,6 +50,12 @@ Newest entry first. Format:
     - For the other assistant:
     - Questions for the owner:
 
+### 2026-12-26, ChatGPT (app logo)
+- Done: added the owner-selected ivory U and coral arrow on navy to the site header, browser tab, and home-screen icons.
+- Files changed: `index.html`, `school.css`, `manifest.webmanifest`, `icons/`, `HANDOFF.md`.
+- For the other assistant: Bibi remains the learning mascot. The flat vector trace in `icons/utbk-otw.svg` is the source for the PNG sizes. After owner review and merge, publish the logo change to `gh-pages`.
+- Questions for the owner: none.
+
 ### 2026-12-25, Claude (video player)
 - Done: replaced the browser's video controls with our own player. Learners can set the voice, the music with effects, and the speed, and the choice is remembered. The page can be filtered by subject. Replaced the four first videos with 34 new ones across all seven subtests, including new versions of those four.
 - Files changed: `video.js`, `videos/`, `media.css`, `index.html`, `HANDOFF.md`
