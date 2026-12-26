@@ -188,7 +188,7 @@ function render(focusMain=false) {
   else if(page==="materi"){html=catalog(false);current="materi";title="Materi belajar";}
   else if(page==="subtes"&&s){html=subjectPage(s);current="materi";title=s.name;}
   else if(page==="baca"&&s&&/^\d+$/.test(idx)&&s.lessons[Number(idx)]){html=readPage(s,Number(idx));current="materi";title=s.lessons[Number(idx)].title;}
-  else if(page==="tryout"){html=tryoutPage();current="tryout";title="Mini tryout";}
+  else if(page==="tryout"){html=tryoutPage();current="tryout";title="Tryout";}
   else if(page==="video"){html=videoPage();current="video";title="Video belajar";}
   else if(page==="bank"&&Object.hasOwn(bankSizes,bankId)){html=bankPage(bankId);current="latihan";title="Bank soal "+bankName(bankId);}
   else if(page==="pilih-latihan"&&s){html=practicePaths(s);current="latihan";title=s.name;}

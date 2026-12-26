@@ -50,6 +50,12 @@ Newest entry first. Format:
     - For the other assistant:
     - Questions for the owner:
 
+### 2026-12-26, ChatGPT (tryout expansion and video lessons)
+- Done: expanded each of the 100 tryouts to 70 questions, 10 per subtest, with worked explanations. Each new sitting has 85 minutes. The original nine positions and their answer choices are preserved for older attempts. Added 30 original narrated videos with covers and playback in the existing seven subject filters, bringing the catalog to 64.
+- Files changed: `paket/*.json`, `paket/README.md`, `paket/verify.py`, `paket.js`, `app.js`, `tryout.css`, `videos/`, `video.js`, `index.html`, `HANDOFF.md`
+- For the other assistant: the new questions are practice variants with original texts or data. They have automated content and integrity checks and have not been reviewed individually by a teacher. Retain item and option order for saved scores. New videos 35–64 use ordinary narrated MP4s. The original 34 keep their existing player settings. PR #7 tracks the simpler lesson wording separately.
+- Questions for the owner: approve the expanded tryouts and video catalog for the live website?
+
 ### 2026-12-25, Claude (video player)
 - Done: replaced the browser's video controls with our own player. Learners can set the voice, the music with effects, and the speed, and the choice is remembered. The page can be filtered by subject. Replaced the four first videos with 34 new ones across all seven subtests, including new versions of those four.
 - Files changed: `video.js`, `videos/`, `media.css`, `index.html`, `HANDOFF.md`

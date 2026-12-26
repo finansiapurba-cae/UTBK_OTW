@@ -28,3 +28,6 @@
 .paket table {border-collapse:collapse;margin:12px 0;font-size:.94rem}
 .paket th,.paket td {border:1px solid #dcd3da;padding:6px 10px;text-align:left}
 .paket-options {margin:10px 0;padding-left:26px;line-height:1.6}
+.paket-jump {margin:14px 0 6px}
+.paket-jump summary {width:fit-content;cursor:pointer;font-weight:700;padding:6px 0}
+.paket-jump[open] .tryout-nav {margin-bottom:14px}
