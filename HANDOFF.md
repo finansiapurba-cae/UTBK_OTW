@@ -50,6 +50,12 @@ Newest entry first. Format:
     - For the other assistant:
     - Questions for the owner:
 
+### 2026-12-26, ChatGPT (video music mute)
+- Done: fixed the independent sound controls on the 34 lessons with background audio. The picture and narration now play from a mono narration MP4. A separate music/effects track follows playback and is muted and paused at 0%, including when the browser cannot use Web Audio. The original video streams and the learner’s saved levels are preserved.
+- Files changed: `video.js`, `index.html`, 34 `videos/*-narasi.mp4` files, 34 `videos/*-efek.m4a` files, `HANDOFF.md`
+- For the other assistant: for a catalog entry with `split:true`, ship the narration master and the mono effects M4A with the same timing. Entries without the flag continue to use a single MP4. For a listening check, the “Bear” video has a natural narration pause around 25–28 seconds, so with effects at 0% that section should be silent.
+- Questions for the owner: none about the sound behavior.
+
 ### 2026-12-26, ChatGPT (tryout expansion and video lessons)
 - Done: expanded each of the 100 tryouts to 70 questions, 10 per subtest, with worked explanations. Each new sitting has 85 minutes. The original nine positions and their answer choices are preserved for older attempts. Added 30 original narrated videos with covers and playback in the existing seven subject filters, bringing the catalog to 64.
 - Files changed: `paket/*.json`, `paket/README.md`, `paket/verify.py`, `paket.js`, `app.js`, `tryout.css`, `videos/`, `video.js`, `index.html`, `HANDOFF.md`
