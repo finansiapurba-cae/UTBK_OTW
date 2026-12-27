@@ -9,7 +9,7 @@ const mapScenes = [
    trail:"M160 320 C42 518 170 760 280 700 S407 392 490 440 S576 754 670 700 Q785 626 780 420"}
 ];
 const mapEnvironments = {
-  sawah: "Sawah Terasering",
+  robot: "Dunia Robot",
   bakau: "Hutan Bakau",
   observatorium: "Observatorium Bintang",
   pelabuhan: "Pelabuhan Rempah",
@@ -113,6 +113,10 @@ function mapNode(s,i) {
 function mapPage() {
   const s=selectedMapPath(), index=subjects.findIndex(row=>row.id===s.baseId);
   const scene=mapScenes[s.pathNumber-1];
+  if (db.mapEnvironment === "sawah") {
+    db.mapEnvironment = "robot";
+    save();
+  }
   const environment = validMapEnvironment(db.mapEnvironment);
   const background = environment ? ' data-environment="' + environment + '" style="background-image:' + mapEnvironmentImage(environment) + '"' : '';
   const steps=s.lessons.length+2;
