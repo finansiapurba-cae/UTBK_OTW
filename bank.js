@@ -10,7 +10,7 @@ const bankKinds = {
   drill:["Drill hitungan","Soal berpola dengan angka yang berganti. Bukan soal UTBK."]
 };
 // Jumlah soal per berkas di folder bank, supaya daftar subtes tidak perlu memuat semuanya.
-const bankSizes = {pu:344, ppu:72, pbm:95, pk:388, lip:107, lbi:105, pm:326, indo:39};
+const bankSizes = {pu:344, ppu:74, pbm:100, pk:396, lip:127, lbi:110, pm:330, indo:39};
 const bankTotal = Object.values(bankSizes).reduce((a,b)=>a+b,0);
 const bankCache = {};
 let bank = {subject:"",kind:"",year:"",find:"",rows:[],shown:0};
@@ -34,7 +34,7 @@ function supplementPage() {
 function bankPage(id, source) {
   const tabs=Object.keys(bankSizes).map(s=>'<a href="#bank/'+s+'"'+(s===id?' aria-current="page"':'')+'><b>'+esc(bankLabel(s))+'</b> <small>'+esc(bankName(s))+' · '+bankSizes[s]+' soal</small></a>').join("");
   const fromBook = source === "buku" && Object.hasOwn(supplementSizes, id);
-  return '<div class="page bank">'+(fromBook ? back("Kembali ke suplemen","suplemen") : back("Peta belajar","beranda"))+'<h1 class="page-title">Bank soal</h1><p class="subtext">Kerjakan soalnya, pilih jawabanmu, lalu buka solusinya. Rujukan tersedia di atas setiap pertanyaan.</p>'+
+  return '<div class="page bank">'+(fromBook ? back("Kembali ke suplemen","suplemen") : back("Peta belajar","beranda"))+'<h1 class="page-title">Bank soal</h1><p class="subtext">Kerjakan soalnya, pilih jawabanmu, lalu buka solusinya. Setiap soal mencantumkan rujukannya.</p>'+
     '<nav class="bank-tabs" aria-label="Subtes bank soal">'+tabs+'</nav>'+
     '<h2 class="section-heading">'+esc(bankLabel(id)+" · "+bankName(id))+'</h2>'+(id==="indo"?'<p class="subtext">Mulai UTBK 2027, subtes ini diganti Literasi Ilmu Pengetahuan. Soalnya tetap berguna untuk melatih pemahaman bacaan.</p>':'')+
     '<div class="bank-tools"><div class="bank-kinds" id="bank-kinds" role="group" aria-label="Jenis soal"></div><label class="search">'+icon("search")+'<input type="search" id="bank-find" aria-label="Cari soal" placeholder="Cari topik atau kata…"></label><select id="bank-year" aria-label="Tahun soal"></select></div>'+
@@ -50,7 +50,7 @@ function bankPage(id, source) {
 function bankPlain(html) {return html.replace(/<[^>]+>/g," ").replace(/&\w+;/g," ");}
 async function loadBank(id) {
   if(bankCache[id])return;
-  const response=await fetch("./bank/"+id+".json?v=eduka2");
+  const response=await fetch("./bank/"+id+".json?v=latihan-baru1");
   if(!response.ok)throw new Error(response.status);
   const rows=await response.json();
   rows.forEach(x=>{x.words=bankPlain([x.title,x.topic,x.ref,x.stim||"",x.q,x.concept||""].join(" ")).toLocaleLowerCase("id");});
@@ -94,7 +94,8 @@ function moreBank() {
 function bankCard(x) {
   const options=x.opts?.length?'<div class="options">'+x.opts.map(([k,text])=>'<button type="button" class="option" data-bank-pick="'+k+'" aria-pressed="false"><span class="letter">'+k+'</span><span>'+text+'</span></button>').join("")+'</div>':'';
   const statements=x.st?.length?'<ol class="bank-statements">'+x.st.map(s=>'<li>'+s[1]+'</li>').join("")+'</ol>':'';
-  return '<article class="sheet bank-card" data-bank-id="'+x.id+'"'+(bank.subject==="lbi"&&["curated","buku"].includes(x.kind)?' lang="en"':'')+'><div class="bank-label" lang="id"><span class="chip bank-'+x.kind+'">'+bankKinds[x.kind][0]+'</span><span>'+(x.year?x.year+' · ':'')+x.topic+'</span></div><h3 lang="id" tabindex="-1">'+x.title+'</h3>'+(x.stim?'<div class="passage">'+x.stim+'</div>':'')+'<p class="bank-reference" lang="id"><b>Rujukan:</b> '+x.ref+'</p><div class="bank-question">'+x.q+'</div>'+statements+options+
+  const reference='<p class="bank-reference" lang="id"><b>Rujukan:</b> '+x.ref+'</p>';
+  return '<article class="sheet bank-card" data-bank-id="'+x.id+'"'+(bank.subject==="lbi"&&["curated","buku","baru"].includes(x.kind)?' lang="en"':'')+'><div class="bank-label" lang="id"><span class="chip bank-'+x.kind+'">'+bankKinds[x.kind][0]+'</span><span>'+(x.year?x.year+' · ':'')+x.topic+'</span></div><h3 lang="id" tabindex="-1">'+x.title+'</h3>'+(x.stim?'<div class="passage">'+x.stim+'</div>':'')+(x.refBelow?'':reference)+'<div class="bank-question">'+x.q+'</div>'+statements+(x.refBelow?reference:'')+options+
     '<div class="actions" lang="id"><button type="button" class="btn primary" data-bank-solve aria-expanded="false">Lihat solusi</button>'+(x.url?'<a class="btn" href="'+x.url+'" target="_blank" rel="noopener noreferrer">'+icon("external")+(x.kind==="past"?"Buka naskah":"Buka sumber")+'</a>':'')+'</div><div class="bank-solution" hidden></div></article>';
 }
 function bankAnswer(x) {

@@ -54,6 +54,12 @@ Newest entry first. Format:
     - For the other assistant:
     - Questions for the owner:
 
+### 2026-12-27, Claude (new questions on the SIMAK UI topics)
+- Done: the owner sent the book *Primagama Smart Solution SIMAK UI* (Grasindo, 2017). Its copyright page forbids quoting or copying without written permission, so nothing was taken from it. Added 44 new questions, written by Claude, on topics the book covers: 20 for Literasi Ilmu Pengetahuan (16 of them social studies, which had none), 8 pk, 4 pm, 5 pbm, 2 ppu and 5 lbi. Each has a solution and an English version where the subtest is not a language test. The reference sits directly below the question, as the owner asked.
+- Files changed: `bank/lip.json`, `bank/pk.json`, `bank/pm.json`, `bank/pbm.json`, `bank/ppu.json`, `bank/lbi.json`, `bank/README.md`, `bank.js`, `lang/en.json`, `lang.js`, `index.html`, `HANDOFF.md`
+- For the other assistant: please do not copy questions from the SIMAK UI book into this public repository. `refBelow` in a bank row puts its reference below the question; other rows are unchanged. No teacher has checked the new questions, so a second check is welcome.
+- Questions for the owner: publish this on the live site?
+
 ### 2026-12-27, ChatGPT (Kebun Teh on path 5)
 - Done: assigned the sunset tea plantation from the owner's reference to Jalur 5 for all seven subtests. The phone crop includes the tea house.
 - Files changed: `map.css`, `index.html`, `HANDOFF.md`
