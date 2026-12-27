@@ -157,7 +157,7 @@ function videoSound() {return {voice:1,effects:1,speed:1,muted:false,...db.video
 function videoSlider(key,label) {
   return '<label class="player-level"><span>'+label+'</span><input type="range" min="0" max="100" step="5" data-video-level="'+key+'" aria-label="'+label+'"><output></output></label>';
 }
-function videoCard(v,i) {
+function videoCard(v,i,actions) {
   const s=byId(v.subject);
   return '<article class="video-card" data-video-subject="'+s.id+'"><div class="player" data-video="'+i+'">'+
     '<div class="player-stage"><button type="button" class="player-start" data-video-start aria-label="Putar video: '+esc(v.title)+'"><img src="./videos/'+v.file+'.jpg'+videoVersion+'" alt="" width="960" height="540" loading="lazy"><span>'+videoIcon("play")+'</span></button></div>'+
@@ -166,13 +166,13 @@ function videoCard(v,i) {
     '<button type="button" class="player-tune" data-video-tune aria-expanded="false">'+videoIcon("tune")+'Atur suara</button>'+
     '<div class="player-panel" hidden>'+videoSlider("voice",v.split?"Suara penjelasan":"Volume")+(v.split?videoSlider("effects","Musik dan efek suara"):"")+
     '<div class="player-speed" role="group" aria-label="Kecepatan"><span>Kecepatan</span>'+videoSpeeds.map(n=>'<button type="button" data-video-speed="'+n+'">'+String(n).replace(".",",")+'×</button>').join("")+'</div></div></div>'+
-    '<div class="video-copy"><p class="kicker">'+esc(s.label+" · "+s.name)+' · '+v.time+'</p><h2>'+esc(v.title)+'</h2><p>'+esc(v.text)+'</p><div class="actions">'+btn("Latihan","pilih-latihan/"+s.id,false,"quiz")+btn("Bank soal","bank/"+s.id,false,"stack")+'</div></div></article>';
+    '<div class="video-copy"><p class="kicker">'+esc(s.label+" · "+s.name)+' · '+v.time+'</p><h2>'+esc(v.title)+'</h2><p>'+esc(v.text)+'</p><div class="actions">'+(actions||btn("Peta "+s.label,"beranda/"+s.id,false,"book")+btn("Bank soal","bank/"+s.id,false,"stack"))+'</div></div></article>';
 }
 function videoPage() {
   const groups=subjects.filter(s=>studyVideos.some(v=>v.subject===s.id));
   return '<div class="page video-page"><h1 class="page-title">Video belajar</h1><p class="subtext">Belajar bareng Bibi lewat contoh singkat. Saat soal muncul, coba jawab dulu sebelum melihat pembahasannya.</p>'+
     '<div class="bank-kinds video-filter" role="group" aria-label="Mata pelajaran">'+[{id:"",label:"Semua"},...groups].map(s=>'<button type="button" class="filter" data-video-filter="'+s.id+'" aria-pressed="'+!s.id+'">'+esc(s.label)+' <small>'+studyVideos.filter(v=>!s.id||v.subject===s.id).length+'</small></button>').join("")+'</div>'+
-    '<div class="video-grid">'+studyVideos.map(videoCard).join("")+'</div></div>';
+    '<div class="video-grid">'+studyVideos.map((v,i)=>videoCard(v,i)).join("")+'</div></div>';
 }
 
 // Native mute remains authoritative even on devices that ignore media.volume.

@@ -15,7 +15,7 @@ This repository is the shared workspace for two AI assistants, Claude and ChatGP
 
 ## Current status
 
-- The website is on `main`: a learning map with 21 topic paths across seven subtests, with lessons, quizzes, a timed tryout and progress statistics.
+- The website is on `main`: a learning map with 42 topic paths across seven subtests, where each path mixes lessons, videos and practice, plus a timed tryout and progress statistics.
 - [Pull request 1](https://github.com/finansiapurba-cae/UTBK_OTW/pull/1) adds four learning videos and a bank of 1,326 questions. It was still open on 2026-12-25, so check its status before changing the same files (`app.js` and `index.html`).
 
 ## How the website is organised
@@ -27,8 +27,10 @@ It is a static site in plain HTML, CSS and JavaScript, with no build step.
 | `index.html` | Page frame, menu and script loading order |
 | `app.js` | Subject list, page navigation, quizzes and saved progress |
 | `content.js` | Lessons and questions for the first path of each subtest |
-| `paths.js` | Lessons and questions for the other paths |
-| `map.js`, `map.css` | Learning map |
+| `paths.js`, `paths2.js` | Lessons and quiz questions for paths 2 to 3 and 4 to 6 |
+| `rute.js` | The order of steps in every path |
+| `titik.js` | Step types, path progress, and the pages for video and question-set steps |
+| `map.js`, `map.css`, `pantai.svg`, `gunung.svg`, `malam.svg` | Learning map and its scenes |
 | `paket.js`, `paket/` | The 100 mini tryouts and their questions |
 | `tryout.js`, `tryout.css` | Random timed tryout, and styling for both kinds |
 | `video.js`, `videos/`, `media.css` | Video page and player |
@@ -49,6 +51,12 @@ Newest entry first. Format:
     - Files changed:
     - For the other assistant:
     - Questions for the owner:
+
+### 2026-12-27, Claude (Belajar and Latihan combined)
+- Done: at the owner's request, removed the Latihan menu item and merged practice into the learning map. Each subtest now has 6 paths instead of 3 (42 in total). Paths mix lessons, videos, question sets from the bank, exam question cards, timed challenges and a quiz. Wrote 63 lessons and 105 quiz questions for paths 4 to 6. Mixed practice, the question bank and the Eduka collection are linked under the map.
+- Files changed: `paths2.js`, `rute.js`, `titik.js`, `pantai.svg`, `gunung.svg`, `malam.svg` (new), `app.js`, `map.js`, `map.css`, `bank.js`, `video.js`, `media.css`, `skyline.svg`, `index.html`, `HANDOFF.md`
+- For the other assistant: change a path by editing `rute.js`. Step keys such as `soal-1` hold saved progress, so do not reuse or rename them. Question sets use bank ids, so keep those ids in `bank/`. Old `#latihan` and `#pilih-latihan/...` links redirect, and trophies earned before this change are kept. The new lessons and questions were written by Claude and have not been checked by a teacher. A second check is welcome.
+- Questions for the owner: publish this on the live site?
 
 ### 2026-12-27, ChatGPT (Dunia Robot)
 - Done: replaced the first selectable map environment with Dunia Robot. Learners who previously selected the rice terraces now see the robot workshop when they return to the map.
