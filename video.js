@@ -172,7 +172,7 @@ function videoPage() {
   const groups=subjects.filter(s=>studyVideos.some(v=>v.subject===s.id));
   return '<div class="page video-page"><h1 class="page-title">Video belajar</h1><p class="subtext">Belajar bareng Bibi lewat contoh singkat. Saat soal muncul, coba jawab dulu sebelum melihat pembahasannya.</p>'+
     '<div class="bank-kinds video-filter" role="group" aria-label="Mata pelajaran">'+[{id:"",label:"Semua"},...groups].map(s=>'<button type="button" class="filter" data-video-filter="'+s.id+'" aria-pressed="'+!s.id+'">'+esc(s.label)+' <small>'+studyVideos.filter(v=>!s.id||v.subject===s.id).length+'</small></button>').join("")+'</div>'+
-    '<div class="video-grid">'+studyVideos.map(videoCard).join("")+'</div></div>';
+    '<div class="video-grid">'+studyVideos.map((v,i)=>videoCard(v,i)).join("")+'</div></div>';
 }
 
 // Native mute remains authoritative even on devices that ignore media.volume.
