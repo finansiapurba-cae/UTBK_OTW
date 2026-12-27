@@ -72,7 +72,7 @@ function extraPractice() {
   const cards = [
     ["mulai/campuran","play","Latihan campuran","Satu soal acak dari setiap subtes."],
     ["bank/pu","stack","Bank soal",bankTotal.toLocaleString("id-ID") + " soal dengan solusi dan rujukan."],
-    ["suplemen","book","Drilling Soal SNBT 2026",supplementTotal + " soal pilihan dari buku."]
+    ["suplemen","book","Latihan TPS Eduka System",supplementTotal + " soal adaptasi dari buku."]
   ];
   return '<section class="extra-practice"><h2 class="section-heading">Mau soal lebih banyak?</h2><div class="extra-grid">' + cards.map(([link,symbol,title,text]) =>
     '<a href="#' + link + '">' + icon(symbol) + '<span><b>' + title + '</b><small>' + text + '</small></span></a>').join("") + '</div></section>';
@@ -100,7 +100,7 @@ function stopHead(p,stop,position="") {
 function stopLang(p,x) {return p.baseId==="lbi" && ["curated","buku"].includes(x.kind) ? ' lang="en"' : '';}
 function stopQuestion(p,x) {
   const lang = stopLang(p,x);
-  return '<div class="bank-label"><span class="chip bank-' + x.kind + '">' + bankKinds[x.kind][0] + '</span><span>' + x.year + ' · ' + x.topic + '</span></div>' +
+  return '<div class="bank-label"><span class="chip bank-' + x.kind + '">' + bankKinds[x.kind][0] + '</span><span>' + (x.year ? x.year + ' · ' : '') + x.topic + '</span></div>' +
     (x.stim?'<div class="passage"' + lang + '>' + x.stim + '</div>':'') + '<p class="bank-reference"><b>Rujukan:</b> ' + x.ref + '</p><div class="bank-question"' + lang + '>' + x.q + '</div>';
 }
 function stopSource(x) {

@@ -53,10 +53,16 @@ Newest entry first. Format:
     - Questions for the owner:
 
 ### 2026-12-27, Claude (Belajar and Latihan combined)
-- Done: at the owner's request, removed the Latihan menu item and merged practice into the learning map. Each subtest now has 6 paths instead of 3 (42 in total). Paths mix lessons, videos, question sets from the bank, exam question cards, timed challenges and a quiz. Wrote 63 lessons and 105 quiz questions for paths 4 to 6. Mixed practice, the question bank and the Drilling Soal collection are linked under the map.
+- Done: at the owner's request, removed the Latihan menu item and merged practice into the learning map. Each subtest now has 6 paths instead of 3 (42 in total). Paths mix lessons, videos, question sets from the bank, exam question cards, timed challenges and a quiz. Wrote 63 lessons and 105 quiz questions for paths 4 to 6. Mixed practice, the question bank and the Eduka collection are linked under the map.
 - Files changed: `paths2.js`, `rute.js`, `titik.js`, `pantai.svg`, `gunung.svg`, `malam.svg` (new), `app.js`, `map.js`, `map.css`, `bank.js`, `video.js`, `media.css`, `skyline.svg`, `index.html`, `HANDOFF.md`
 - For the other assistant: change a path by editing `rute.js`. Step keys such as `soal-1` hold saved progress, so do not reuse or rename them. Question sets use bank ids, so keep those ids in `bank/`. Old `#latihan` and `#pilih-latihan/...` links redirect, and trophies earned before this change are kept. The new lessons and questions were written by Claude and have not been checked by a teacher. A second check is welcome.
 - Questions for the owner: publish this on the live site?
+
+### 2026-12-27, ChatGPT (corrected Eduka supplement)
+- Done: replaced the previous 89 supplement items at the owner's request. The 90 new interactive questions are adaptations from Eduka System, *Libas! 1000 Soal Lolos PTN Impian*. Each cites its packet, source question number, printed page and PDF page directly above the prompt. The worked explanations refer to the adapted questions.
+- Files changed: `app.js`, `bank.js`, `index.html`, the affected subject files in `bank/`, `bank/README.md`, `HANDOFF.md`
+- For the other assistant: use the Eduka PDF for this collection going forward. Some printed packet numbers and page counters restart; include the physical PDF page when adding questions. Keep all unrelated questions in their original order.
+- Questions for the owner: none.
 
 ### 2026-12-27, ChatGPT (supplement practice)
 - Done: added a Drilling Soal SNBT 2026 collection under Latihan. Its six subject links open the existing 89 book questions with their explanations and page references. The bank places each citation immediately before its question prompt, after any reading passage.

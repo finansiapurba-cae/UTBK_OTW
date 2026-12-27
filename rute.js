@@ -15,7 +15,7 @@ window.UTBK_ROUTES = {
   "pu-2": [
     "materi:0",
     "materi:1",
-    {"key":"soal-1","type":"soal","title":"Syarat dan jadwal","ids":["q-pu-0005","q-pu-0006","q-pu-0015","q-pu-0016","paten-cog-1"]},
+    {"key":"soal-1","type":"soal","title":"Syarat dan akibat","ids":["q-pu-0015","q-pu-0016","q-pu-0018","q-pu-0028","q-pu-d0002"]},
     "video:53-satu-contoh-penyangkal",
     "materi:2",
     "kuis"
@@ -25,14 +25,14 @@ window.UTBK_ROUTES = {
     "video:52-dugaan-di-balik-rencana",
     "materi:1",
     "materi:2",
-    {"key":"soal-1","type":"soal","title":"Menguatkan atau melemahkan","ids":["q-pu-0003","q-pu-0025","q-pu-0027","paten-cog-10","paten-cog-11"]},
+    {"key":"soal-1","type":"soal","title":"Menguatkan atau melemahkan","ids":["q-pu-0003","q-pu-0025","q-pu-0027","eduka-p030-q1","eduka-p320-q1"]},
     "kuis"
   ],
   "pu-4": [
     "video:25-kucing-suka-ikan",
     "materi:0",
     "materi:1",
-    {"key":"soal-1","type":"soal","title":"Simpulan dan ingkaran","ids":["q-pu-0012","q-pu-0013","q-pu-0014","q-pu-0020","paten-cog-7"]},
+    {"key":"soal-1","type":"soal","title":"Simpulan dan ingkaran","ids":["q-pu-0012","q-pu-0013","q-pu-0014","q-pu-0020"]},
     "materi:2",
     {"key":"kartu-1","type":"kartu","title":"Silogisme ujian asli","ids":["sbmptn-2017-241-04","sbmptn-2017-241-05","sbmptn-2016-319-05","sbmptn-2015-610-04","sbmptn-2013-118-16"]},
     "kuis"
@@ -52,7 +52,7 @@ window.UTBK_ROUTES = {
     "materi:0",
     {"key":"kartu-1","type":"kartu","title":"Urutan dari ujian asli","ids":["sbmptn-2016-319-11","sbmptn-2014-652-86","sbmptn-2015-610-12","sbmptn-2016-319-13"]},
     "materi:1",
-    {"key":"soal-1","type":"soal","title":"Antrean dan jadwal","ids":["paten-cog-16","paten-cog-19","paten-cog-20","paten-cog-21","paten-cog-26"]},
+    {"key":"soal-1","type":"soal","title":"Urutan dan jadwal","ids":["q-pu-0005","q-pu-0006","eduka-p231-q4"]},
     "materi:2",
     "kuis"
   ],
@@ -69,7 +69,7 @@ window.UTBK_ROUTES = {
     "video:39-kata-umum-khusus",
     "materi:1",
     "video:38-awalan-ter",
-    {"key":"soal-1","type":"soal","title":"Imbuhan dan frasa","ids":["q-ppu-0003","q-ppu-0004","q-ppu-0007","q-ppu-0021","paten-umum-12"]},
+    {"key":"soal-1","type":"soal","title":"Imbuhan dan frasa","ids":["q-ppu-0003","q-ppu-0004","q-ppu-0007","q-ppu-0021","eduka-p248-q9"]},
     "materi:2",
     "kuis"
   ],
@@ -84,7 +84,7 @@ window.UTBK_ROUTES = {
   "ppu-4": [
     "video:29-memetik-apa",
     "materi:0",
-    {"key":"soal-1","type":"soal","title":"Kata dan ungkapan","ids":["q-ppu-0012","q-ppu-0017","paten-baca-17","paten-baca-38","paten-indo-5"]},
+    {"key":"soal-1","type":"soal","title":"Kata dan ungkapan","ids":["q-ppu-0012","q-ppu-0017","eduka-p016-q2","eduka-p064-q2","eduka-p093-q4"]},
     "materi:1",
     {"key":"kartu-1","type":"kartu","title":"Analogi ujian asli","ids":["sbmptn-2015-610-06","sbmptn-2015-610-07","sbmptn-2015-610-08","sbmptn-2015-610-09","sbmptn-2015-610-10"]},
     "materi:2",
@@ -103,7 +103,7 @@ window.UTBK_ROUTES = {
     "materi:0",
     "video:37-tingkat-kepastian",
     "materi:1",
-    {"key":"soal-1","type":"soal","title":"Inti kalimat","ids":["q-ppu-0006","q-ppu-0014","q-ppu-0025"]},
+    {"key":"soal-1","type":"soal","title":"Gagasan dan simpulan","ids":["eduka-p068-q11","eduka-p124-q10","eduka-p154-q8","eduka-p244-q1","eduka-p329-q2"]},
     "materi:2",
     {"key":"kartu-1","type":"kartu","title":"Makna kata ujian asli","ids":["sbmptn-2014-652-21","sbmptn-2014-652-27","sbmptn-2014-613-23","sbmptn-2014-613-28","sbmptn-2016-319-71"]},
     "kuis"
@@ -112,7 +112,7 @@ window.UTBK_ROUTES = {
     "materi:0",
     "video:31-balon-keberatan-kata",
     "materi:1",
-    {"key":"soal-1","type":"soal","title":"Kalimat efektif","ids":["q-pbm-0001","q-pbm-0003","q-pbm-0011","q-pbm-0014","paten-baca-26"]},
+    {"key":"soal-1","type":"soal","title":"Kalimat efektif","ids":["q-pbm-0001","q-pbm-0003","q-pbm-0011","q-pbm-0014","eduka-p177-q14"]},
     "materi:2",
     "kuis"
   ],
@@ -120,7 +120,7 @@ window.UTBK_ROUTES = {
     "materi:0",
     "materi:1",
     "video:44-letak-kata-hanya",
-    {"key":"soal-1","type":"soal","title":"Menyunting kalimat","ids":["q-pbm-0013","q-pbm-0025","q-pbm-0028","paten-baca-3","paten-baca-35"]},
+    {"key":"soal-1","type":"soal","title":"Menyunting kalimat","ids":["q-pbm-0013","q-pbm-0025","q-pbm-0028","eduka-p349-q14"]},
     "materi:2",
     "kuis"
   ],
@@ -129,26 +129,26 @@ window.UTBK_ROUTES = {
     "video:43-bentuk-sejajar",
     "materi:1",
     "materi:2",
-    {"key":"soal-1","type":"soal","title":"Struktur dan penghubung","ids":["q-pbm-0018","q-pbm-0026","q-pbm-0029","q-pbm-0030"]},
+    {"key":"soal-1","type":"soal","title":"Struktur dan penghubung","ids":["q-pbm-0018","q-pbm-0026","q-pbm-0029","q-pbm-0030","eduka-p115-q6"]},
     "kuis"
   ],
   "pbm-4": [
     "video:4-kereta-kata-di",
     "materi:0",
     "materi:1",
-    {"key":"soal-1","type":"soal","title":"Klinik ejaan","ids":["q-pbm-0016","q-pbm-0017","q-pbm-0019","paten-umum-35","paten-baca-39"]},
+    {"key":"soal-1","type":"soal","title":"Klinik ejaan","ids":["q-pbm-0016","q-pbm-0017","q-pbm-0019","eduka-p271-q7","eduka-p347-q7"]},
     "video:40-tanda-baca-petikan",
     "materi:2",
-    {"key":"kilat-1","type":"kilat","title":"Sprint ejaan","ids":["q-pbm-0002","q-pbm-0021","q-pbm-0022","paten-umum-23","paten-indo-7"]},
+    {"key":"kilat-1","type":"kilat","title":"Sprint ejaan","ids":["q-pbm-0002","q-pbm-0021","q-pbm-0022","eduka-p010-q2","eduka-p147-q4"]},
     "kuis"
   ],
   "pbm-5": [
     "materi:0",
-    {"key":"soal-1","type":"soal","title":"Baku atau tidak?","ids":["q-pbm-0012","q-pbm-0023","paten-indo-18","paten-indo-24","paten-indo-26"]},
+    {"key":"soal-1","type":"soal","title":"Baku atau tidak?","ids":["q-pbm-0012","q-pbm-0023","eduka-p177-q13","eduka-p238-q4","eduka-p147-q6"]},
     "materi:1",
     "video:41-kata-penghubung",
     "materi:2",
-    {"key":"kilat-1","type":"kilat","title":"Sprint bentuk kata","ids":["paten-indo-27","paten-indo-28","paten-baca-45"]},
+    {"key":"kilat-1","type":"kilat","title":"Sprint bentuk kata","ids":["eduka-p271-q5","eduka-p208-q5","eduka-p090-q13"]},
     "kuis"
   ],
   "pbm-6": [
@@ -162,7 +162,7 @@ window.UTBK_ROUTES = {
   ],
   "pk": [
     "materi:0",
-    {"key":"soal-1","type":"soal","title":"Bilangan dan peluang","ids":["q-pk-0002","q-pk-0005","paten-kuant-6","paten-kuant-7","paten-kuant-20"]},
+    {"key":"soal-1","type":"soal","title":"Bilangan dan peluang","ids":["q-pk-0002","q-pk-0005","eduka-p022-q1","eduka-p082-q6","eduka-p287-q5"]},
     "materi:1",
     "video:45-median-waktu-antre",
     "materi:2",
@@ -174,7 +174,7 @@ window.UTBK_ROUTES = {
     "materi:1",
     "video:10-pabrik-fungsi",
     "materi:2",
-    {"key":"soal-1","type":"soal","title":"Barisan dan fungsi","ids":["q-pk-0014","q-pk-0020","q-pk-d0004","q-pk-d0017","paten-kuant-18"]},
+    {"key":"soal-1","type":"soal","title":"Barisan dan fungsi","ids":["q-pk-0014","q-pk-0020","q-pk-d0004","q-pk-d0017","eduka-p047-q3"]},
     "kuis"
   ],
   "pk-3": [
@@ -182,7 +182,7 @@ window.UTBK_ROUTES = {
     "video:8-dua-dadu",
     "materi:1",
     "materi:2",
-    {"key":"kilat-1","type":"kilat","title":"Sprint pencacahan","ids":["q-pk-0027","q-pk-d0011","q-pk-d0014"]},
+    {"key":"kilat-1","type":"kilat","title":"Sprint pencacahan","ids":["q-pk-0027","q-pk-d0011","q-pk-d0014","eduka-p131-q12","eduka-p293-q18"]},
     "kuis"
   ],
   "pk-4": [
@@ -190,7 +190,7 @@ window.UTBK_ROUTES = {
     "materi:0",
     "video:6-bianglala-angka-terakhir",
     "materi:1",
-    {"key":"soal-1","type":"soal","title":"Hitung tanpa kalkulator","ids":["q-pk-0003","q-pk-0004","q-pk-0021","q-pk-d0003","paten-kuant-5"]},
+    {"key":"soal-1","type":"soal","title":"Hitung tanpa kalkulator","ids":["q-pk-0003","q-pk-0004","q-pk-0021","q-pk-d0003","eduka-p159-q1"]},
     "materi:2",
     {"key":"kartu-1","type":"kartu","title":"Hitungan ujian asli","ids":["sbmptn-2013-118-41","sbmptn-2013-118-43","sbmptn-2013-118-45","sbmptn-2013-118-46","sbmptn-2017-241-21"]},
     "kuis"
@@ -275,7 +275,7 @@ window.UTBK_ROUTES = {
     "materi:0",
     "video:33-payung-main-idea",
     "materi:1",
-    {"key":"soal-1","type":"soal","title":"Main ideas","ids":["q-lbe-0001","q-lbe-0004","q-lbe-0005","q-lbe-0011","paten-ingg-19"]},
+    {"key":"soal-1","type":"soal","title":"Main ideas","ids":["q-lbe-0001","q-lbe-0004","q-lbe-0005","q-lbe-0011","eduka-p069-q13"]},
     "materi:2",
     "kuis"
   ],
@@ -283,7 +283,7 @@ window.UTBK_ROUTES = {
     "materi:0",
     "video:55-kecuali-hari-apa",
     "materi:1",
-    {"key":"soal-1","type":"soal","title":"Finding details","ids":["q-lbe-0013","q-lbe-0026","q-lbe-0027","paten-ingg-13","paten-ingg-18"]},
+    {"key":"soal-1","type":"soal","title":"Finding details","ids":["q-lbe-0013","q-lbe-0026","q-lbe-0027","eduka-p042-q7","eduka-p127-q19"]},
     "video:60-urutan-before-after",
     "materi:2",
     "kuis"
@@ -301,7 +301,7 @@ window.UTBK_ROUTES = {
     "video:34-kata-asing-santai",
     "materi:1",
     "materi:2",
-    {"key":"kilat-1","type":"kilat","title":"Vocabulary sprint","ids":["q-lbe-0003","q-lbe-0012","q-lbe-0019","q-lbe-0023","paten-ingg-12"]},
+    {"key":"kilat-1","type":"kilat","title":"Vocabulary sprint","ids":["q-lbe-0003","q-lbe-0012","q-lbe-0019","q-lbe-0023","eduka-p020-q14"]},
     "kuis"
   ],
   "lbi-5": [
@@ -310,16 +310,16 @@ window.UTBK_ROUTES = {
     "materi:1",
     "video:58-temukan-pemilik-their",
     "materi:2",
-    {"key":"soal-1","type":"soal","title":"Follow the reference","ids":["q-lbe-0008","q-lbe-0017","q-lbe-0025","q-lbe-0030","paten-ingg-8"]},
+    {"key":"soal-1","type":"soal","title":"Follow the reference","ids":["q-lbe-0008","q-lbe-0017","q-lbe-0025","q-lbe-0030","eduka-p126-q15"]},
     "kuis"
   ],
   "lbi-6": [
     "materi:0",
     "video:56-seberapa-yakin-penulis",
     "materi:1",
-    {"key":"soal-1","type":"soal","title":"Reading the tone","ids":["q-lbe-0002","q-lbe-0014","q-lbe-0020","paten-ingg-4","paten-ingg-10"]},
+    {"key":"soal-1","type":"soal","title":"Reading the tone","ids":["q-lbe-0002","q-lbe-0014","q-lbe-0020","eduka-p158-q18","eduka-p187-q18"]},
     "materi:2",
-    {"key":"kilat-1","type":"kilat","title":"Inference sprint","ids":["paten-ingg-3","paten-ingg-16"]},
+    {"key":"kilat-1","type":"kilat","title":"Inference sprint","ids":["eduka-p337-q17","eduka-p187-q17"]},
     "kuis"
   ],
   "pm": [
@@ -336,7 +336,7 @@ window.UTBK_ROUTES = {
     "video:54-bandingkan-peluang-lolos",
     "materi:1",
     "materi:2",
-    {"key":"soal-1","type":"soal","title":"Membaca pertumbuhan dan survei","ids":["q-pm-0004","q-pm-0027","q-pm-0028","paten-indo-1"]},
+    {"key":"soal-1","type":"soal","title":"Membaca pertumbuhan dan survei","ids":["q-pm-0004","q-pm-0007","q-pm-0027","q-pm-0028"]},
     "kuis"
   ],
   "pm-3": [
@@ -365,7 +365,7 @@ window.UTBK_ROUTES = {
     "materi:1",
     {"key":"kartu-1","type":"kartu","title":"Harga di ujian asli","ids":["sbmptn-2013-118-50","sbmptn-2014-613-68","sbmptn-2014-652-69","sbmptn-2013-118-53"]},
     "materi:2",
-    {"key":"soal-1","type":"soal","title":"Persen, bobot, dan perbandingan","ids":["q-pm-d0015","q-pm-d0192","paten-pm-3","paten-pm-4"]},
+    {"key":"soal-1","type":"soal","title":"Bunga majemuk dan bobot nilai","ids":["q-pm-0003","q-pm-d0015","q-pm-d0192"]},
     "kuis"
   ],
   "pm-6": [
