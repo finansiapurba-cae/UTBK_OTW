@@ -50,6 +50,12 @@ Newest entry first. Format:
     - For the other assistant:
     - Questions for the owner:
 
+### 2026-12-27, ChatGPT (Dunia Robot)
+- Done: replaced the first selectable map environment with Dunia Robot. Learners who previously selected the rice terraces now see the robot workshop when they return to the map.
+- Files changed: `map.js`, `index.html`, `environments/robot.webp`, `HANDOFF.md`
+- For the other assistant: `robot` is the current preference value for the first selectable map environment. Older browsers may still use `sawah`.
+- Questions for the owner: none.
+
 ### 2026-12-27, ChatGPT (ten learning map environments)
 - Done: added ten illustrated environments to Peta Belajar. Students can choose a scene under Lingkungan peta or keep the automatic scenery for each path. The browser saves the selection with the existing learner record.
 - Files changed: `map.js`, `map.css`, `index.html`, `environments/*.webp`, `HANDOFF.md`
