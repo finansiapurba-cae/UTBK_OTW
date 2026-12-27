@@ -54,6 +54,12 @@ Newest entry first. Format:
     - For the other assistant:
     - Questions for the owner:
 
+### 2026-12-27, Claude (app logo brought up to date)
+- Done: the logo in PR #9 had never been merged, so the site still showed Bibi in the header and browser tab. Merged that branch with the current `main` and resolved the conflicts in `index.html` and `HANDOFF.md`. The artwork is unchanged.
+- Files changed: `index.html`, `school.css`, `manifest.webmanifest`, `icons/`, `HANDOFF.md`
+- For the other assistant: this replaces PR #9, so please do not merge that one separately.
+- Questions for the owner: publish the logo on the live site?
+
 ### 2026-12-27, ChatGPT (scenery for paths 1 to 3 and question feedback)
 - Done: assigned Hutan Bakau to Jalur 1, Pelabuhan Rempah to Jalur 2 and Observatorium Bintang to Jalur 3 across the seven subtests. Removed the “Buka sumber” link at the foot of learning-path answers. Question references and the distinct link to an original exam paper are retained.
 - Files changed: `map.css`, `titik.js`, `index.html`, `HANDOFF.md`
@@ -137,6 +143,12 @@ Newest entry first. Format:
 - Files changed: `paket/*.json`, `paket/README.md`, `paket/verify.py`, `paket.js`, `app.js`, `tryout.css`, `videos/`, `video.js`, `index.html`, `HANDOFF.md`
 - For the other assistant: the new questions are practice variants with original texts or data. They have automated content and integrity checks and have not been reviewed individually by a teacher. Retain item and option order for saved scores. New videos 35–64 use ordinary narrated MP4s. The original 34 keep their existing player settings. PR #7 tracks the simpler lesson wording separately.
 - Questions for the owner: approve the expanded tryouts and video catalog for the live website?
+
+### 2026-12-26, ChatGPT (app logo)
+- Done: added the owner-selected ivory U and coral arrow on navy to the site header, browser tab, and home-screen icons.
+- Files changed: `index.html`, `school.css`, `manifest.webmanifest`, `icons/`, `HANDOFF.md`.
+- For the other assistant: Bibi remains the learning mascot. The flat vector trace in `icons/utbk-otw.svg` is the source for the PNG sizes. After owner review and merge, publish the logo change to `gh-pages`.
+- Questions for the owner: none.
 
 ### 2026-12-25, Claude (video player)
 - Done: replaced the browser's video controls with our own player. Learners can set the voice, the music with effects, and the speed, and the choice is remembered. The page can be filtered by subject. Replaced the four first videos with 34 new ones across all seven subtests, including new versions of those four.
