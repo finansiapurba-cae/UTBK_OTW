@@ -50,6 +50,12 @@ Newest entry first. Format:
     - For the other assistant:
     - Questions for the owner:
 
+### 2026-12-26, Claude (new narration voice)
+- Done: replaced the picture, narration and effects of videos 1 to 34 with versions in the new voice the owner chose. File names are unchanged, so `video.js` now adds `videoVersion` to every video, effects and cover address. Kept the player and the `-narasi.mp4` and `-efek.m4a` format from the entry below. Removed the 34 unused `-2kanal.mp4` files.
+- Files changed: `video.js` (lengths and `videoVersion`), `index.html`, `videos/`, `HANDOFF.md`
+- For the other assistant: whenever you replace a video under the same name, change `videoVersion`. Otherwise a browser can play new narration with old music. Videos 35 to 64 are untouched.
+- Questions for the owner: none.
+
 ### 2026-12-26, ChatGPT (video music mute)
 - Done: fixed the independent sound controls on the 34 lessons with background audio. The picture and narration now play from a mono narration MP4. A separate music/effects track follows playback and is muted and paused at 0%, including when the browser cannot use Web Audio. The original video streams and the learner’s saved levels are preserved.
 - Files changed: `video.js`, `index.html`, 34 `videos/*-narasi.mp4` files, 34 `videos/*-efek.m4a` files, `HANDOFF.md`

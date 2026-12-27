@@ -62,75 +62,78 @@ const studyVideos = [
    text:"Periksa arti angka sebelum membandingkan dua laporan."},
   {file:"64-catatan-atau-dugaan", subject:"lip", time:"0:45", title:"Mana yang terlihat, mana yang diduga?",
    text:"Pisahkan apa yang benar-benar tercatat dari penjelasan yang masih perlu diperiksa."},
-  {split:true, file:"1-detektif-kartu-biru", subject:"pu", time:"1:10", title:"Detektif Bibi: Siapa Finalis Sebenarnya?",
+  {split:true, file:"1-detektif-kartu-biru", subject:"pu", time:"1:25", title:"Detektif Bibi: Siapa Finalis Sebenarnya?",
    text:"Semua finalis punya kartu biru, tapi apakah yang punya kartu biru pasti finalis? Pelajari logika “jika A, maka B” lewat kasus Detektif Bibi."},
-  {split:true, file:"2-si-harga-diskon", subject:"pk", time:"1:08", title:"Si Harga: Naik 20%, Diskon 20%, Kok Beda?",
+  {split:true, file:"2-si-harga-diskon", subject:"pk", time:"1:32", title:"Si Harga: Naik 20%, Diskon 20%, Kok Beda?",
    text:"Harga naik 20% lalu didiskon 20% tidak kembali ke harga awal. Lihat alasannya, lalu cari harga awal dengan mesin pengali."},
-  {split:true, file:"3-misteri-jungkat-jungkit", subject:"pm", time:"1:00", title:"Misteri Jungkat-Jungkit: Rata-Rata Gabungan",
+  {split:true, file:"3-misteri-jungkat-jungkit", subject:"pm", time:"1:23", title:"Misteri Jungkat-Jungkit: Rata-Rata Gabungan",
    text:"Cari jumlah siswa dari rata-rata gabungan dengan membayangkan jungkat-jungkit, lalu cek lagi dengan cara biasa."},
-  {split:true, file:"4-kereta-kata-di", subject:"pbm", time:"1:03", title:"Kereta Kata: “di” Disambung atau Dipisah?",
+  {split:true, file:"4-kereta-kata-di", subject:"pbm", time:"1:21", title:"Kereta Kata: “di” Disambung atau Dipisah?",
    text:"Dua tes gampang supaya kamu tidak ketukar lagi antara “di” yang disambung dan yang dipisah."},
-  {split:true, file:"5-teratai-ajaib", subject:"pk", time:"0:51", title:"Teratai Ajaib: Kapan Kolamnya Setengah Penuh?",
+  {split:true, file:"5-teratai-ajaib", subject:"pk", time:"1:11", title:"Teratai Ajaib: Kapan Kolamnya Setengah Penuh?",
    text:"Kenalan dengan barisan geometri lewat kolam teratai yang tumbuh dua kali lipat tiap hari. Ada satu soal latihan yang dibahas bareng Bibi."},
-  {split:true, file:"6-bianglala-angka-terakhir", subject:"pk", time:"0:49", title:"Angka Terakhir 7 Pangkat 2.027? Naik Bianglala Aja!",
+  {split:true, file:"6-bianglala-angka-terakhir", subject:"pk", time:"1:02", title:"Angka Terakhir 7 Pangkat 2.027? Naik Bianglala Aja!",
    text:"Cari angka satuan bilangan berpangkat besar dengan pola yang berputar tiap empat. Ada satu soal latihan yang dibahas bareng Bibi."},
-  {split:true, file:"7-selisih-kuadrat-5-detik", subject:"pk", time:"0:51", title:"2.027² − 2.026² dalam 5 Detik!",
+  {split:true, file:"7-selisih-kuadrat-5-detik", subject:"pk", time:"1:04", title:"2.027² − 2.026² dalam 5 Detik!",
    text:"Lihat kenapa a² − b² = (a + b)(a − b) lewat potongan kertas, lalu pakai untuk hitung cepat. Ada satu soal latihan yang dibahas bareng Bibi."},
-  {split:true, file:"8-dua-dadu", subject:"pk", time:"0:43", title:"Dua Dadu: Jumlah Berapa yang Paling Sering Muncul?",
+  {split:true, file:"8-dua-dadu", subject:"pk", time:"0:53", title:"Dua Dadu: Jumlah Berapa yang Paling Sering Muncul?",
    text:"Belajar peluang dengan membuka semua 36 kemungkinan dua dadu. Ada satu soal latihan yang dibahas bareng Bibi."},
-  {split:true, file:"9-semut-dan-kotak", subject:"pk", time:"0:52", title:"Semut Cari Jalan Pintas di Kotak",
+  {split:true, file:"9-semut-dan-kotak", subject:"pk", time:"1:05", title:"Semut Cari Jalan Pintas di Kotak",
    text:"Buka kotaknya jadi datar, tarik garis lurus, lalu pakai Pythagoras. Ada satu soal latihan yang dibahas bareng Bibi."},
-  {split:true, file:"10-pabrik-fungsi", subject:"pk", time:"0:50", title:"Pabrik Fungsi: f bundaran g, Mana yang Duluan?",
+  {split:true, file:"10-pabrik-fungsi", subject:"pk", time:"1:05", title:"Pabrik Fungsi: f bundaran g, Mana yang Duluan?",
    text:"Fungsi komposisi jadi gampang kalau dibayangkan sebagai mesin pabrik. Ada satu soal latihan yang dibahas bareng Bibi."},
-  {split:true, file:"11-satu-pizza-atau-dua", subject:"pm", time:"0:43", title:"1 Pizza Besar atau 2 Pizza Kecil?",
+  {split:true, file:"11-satu-pizza-atau-dua", subject:"pm", time:"0:59", title:"1 Pizza Besar atau 2 Pizza Kecil?",
    text:"Kenapa luas tidak bertambah seperti diameter, dan kenapa itu sering jadi jebakan soal. Ada satu soal latihan yang dibahas bareng Bibi."},
-  {split:true, file:"12-ojek-hijau-kuning", subject:"pm", time:"0:51", title:"Ojek Hijau atau Kuning, Mana Lebih Hemat?",
+  {split:true, file:"12-ojek-hijau-kuning", subject:"pm", time:"1:05", title:"Ojek Hijau atau Kuning, Mana Lebih Hemat?",
    text:"Ubah soal cerita tarif jadi model matematika dan grafik, lalu cari titik ketemunya. Ada satu soal latihan yang dibahas bareng Bibi."},
-  {split:true, file:"13-jebakan-rata-rata-kecepatan", subject:"pm", time:"0:48", title:"60 dan 40, Rata-Ratanya Bukan 50!",
+  {split:true, file:"13-jebakan-rata-rata-kecepatan", subject:"pm", time:"1:02", title:"60 dan 40, Rata-Ratanya Bukan 50!",
    text:"Bongkar jebakan kecepatan rata-rata dengan total jarak dan total waktu. Ada satu soal latihan yang dibahas bareng Bibi."},
-  {split:true, file:"14-dua-keran", subject:"pm", time:"0:46", title:"Dua Keran Dibuka Bareng, Penuhnya Berapa Jam?",
+  {split:true, file:"14-dua-keran", subject:"pm", time:"1:09", title:"Dua Keran Dibuka Bareng, Penuhnya Berapa Jam?",
    text:"Cara gampang menjawab soal kerja bersama: hitung hasil per jam. Ada satu soal latihan yang dibahas bareng Bibi."},
-  {split:true, file:"15-jabat-tangan", subject:"pm", time:"0:40", title:"10 Orang Bersalaman, Ada Berapa Jabat Tangan?",
+  {split:true, file:"15-jabat-tangan", subject:"pm", time:"0:51", title:"10 Orang Bersalaman, Ada Berapa Jabat Tangan?",
    text:"Kombinasi lewat cerita pesta, plus soal jumlah pertandingan futsal. Ada satu soal latihan yang dibahas bareng Bibi."},
-  {split:true, file:"16-tukang-bangunan", subject:"pm", time:"0:45", title:"6 Tukang 10 Hari, Kalau 4 Tukang?",
+  {split:true, file:"16-tukang-bangunan", subject:"pm", time:"1:06", title:"6 Tukang 10 Hari, Kalau 4 Tukang?",
    text:"Perbandingan berbalik nilai, lengkap dengan jebakan kata tambah. Ada satu soal latihan yang dibahas bareng Bibi."},
-  {split:true, file:"17-detektif-tanaman", subject:"lip", time:"0:50", title:"Kenapa Tanaman Ini Kerdil? Variabel Bebas vs Terikat",
+  {split:true, file:"17-detektif-tanaman", subject:"lip", time:"1:05", title:"Kenapa Tanaman Ini Kerdil? Variabel Bebas vs Terikat",
    text:"Selidiki dua pot tanaman kayak ilmuwan dan kenali jenis variabel percobaan. Ada satu soal latihan yang dibahas bareng Bibi."},
-  {split:true, file:"18-gelembung-oksigen", subject:"lip", time:"0:47", title:"Gelembung Oksigen: Cara Baca Grafik Sains",
+  {split:true, file:"18-gelembung-oksigen", subject:"lip", time:"1:03", title:"Gelembung Oksigen: Cara Baca Grafik Sains",
    text:"Baca grafik fotosintesis dan temukan faktor pembatasnya. Ada satu soal latihan yang dibahas bareng Bibi."},
-  {split:true, file:"19-misteri-es-krim", subject:"lip", time:"0:47", title:"Es Krim Bikin Kulit Terbakar? Korelasi vs Sebab-Akibat",
+  {split:true, file:"19-misteri-es-krim", subject:"lip", time:"1:00", title:"Es Krim Bikin Kulit Terbakar? Korelasi vs Sebab-Akibat",
    text:"Bedakan korelasi dan sebab-akibat dengan mencari faktor ketiga. Ada satu soal latihan yang dibahas bareng Bibi."},
-  {split:true, file:"20-es-mencair", subject:"lip", time:"0:40", title:"Es Mencair, Gelasnya Tumpah Nggak?",
+  {split:true, file:"20-es-mencair", subject:"lip", time:"0:48", title:"Es Mencair, Gelasnya Tumpah Nggak?",
    text:"Es mengapung vs es di daratan: mana yang menaikkan permukaan laut? Ada satu soal latihan yang dibahas bareng Bibi."},
-  {split:true, file:"21-langit-biru", subject:"lip", time:"0:42", title:"Cahaya Matahari Putih, Kok Langitnya Biru?",
+  {split:true, file:"21-langit-biru", subject:"lip", time:"1:04", title:"Cahaya Matahari Putih, Kok Langitnya Biru?",
    text:"Ikuti rantai sebab-akibat hamburan cahaya, dari langit siang sampai sore. Ada satu soal latihan yang dibahas bareng Bibi."},
-  {split:true, file:"22-tangga-ph", subject:"lip", time:"0:45", title:"pH Turun 1 = 10 Kali Lebih Asam!",
+  {split:true, file:"22-tangga-ph", subject:"lip", time:"1:00", title:"pH Turun 1 = 10 Kali Lebih Asam!",
    text:"Pahami skala pH lewat tangga ajaib, lalu hitung dampak hujan asam. Ada satu soal latihan yang dibahas bareng Bibi."},
-  {split:true, file:"23-kekebalan-kelompok", subject:"lip", time:"0:45", title:"Berapa Orang yang Harus Kebal?",
+  {split:true, file:"23-kekebalan-kelompok", subject:"lip", time:"0:56", title:"Berapa Orang yang Harus Kebal?",
    text:"Hitung kekebalan kelompok dengan model sederhana yang gampang dibayangkan. Ada satu soal latihan yang dibahas bareng Bibi."},
-  {split:true, file:"24-iklan-vs-penelitian", subject:"lip", time:"0:45", title:"Iklan vs Penelitian: Percaya yang Mana?",
+  {split:true, file:"24-iklan-vs-penelitian", subject:"lip", time:"1:08", title:"Iklan vs Penelitian: Percaya yang Mana?",
    text:"Bandingkan dua sumber dan nilai mana bukti yang lebih kuat. Ada satu soal latihan yang dibahas bareng Bibi."},
-  {split:true, file:"25-kucing-suka-ikan", subject:"pu", time:"0:44", title:"Semua + Sebagian = ? Logika Kucing dan Ikan",
+  {split:true, file:"25-kucing-suka-ikan", subject:"pu", time:"0:57", title:"Semua + Sebagian = ? Logika Kucing dan Ikan",
    text:"Tarik simpulan dari kata semua dan sebagian pakai lingkaran. Ada satu soal latihan yang dibahas bareng Bibi."},
-  {split:true, file:"26-katak-pola-bilangan", subject:"pu", time:"0:41", title:"2, 6, 12, 20, 30, ... Lanjutannya?",
+  {split:true, file:"26-katak-pola-bilangan", subject:"pu", time:"0:54", title:"2, 6, 12, 20, 30, ... Lanjutannya?",
    text:"Ikut lompatan katak untuk menemukan pola bilangan. Ada satu soal latihan yang dibahas bareng Bibi."},
-  {split:true, file:"27-juara-lomba-lari", subject:"pu", time:"0:41", title:"Papan Skor Rusak! Siapa Juara Satunya?",
+  {split:true, file:"27-juara-lomba-lari", subject:"pu", time:"0:51", title:"Papan Skor Rusak! Siapa Juara Satunya?",
    text:"Pecahkan soal urutan langkah demi langkah dari petunjuk yang paling pasti. Ada satu soal latihan yang dibahas bareng Bibi."},
-  {split:true, file:"28-timbangan-buah", subject:"pu", time:"0:38", title:"1 Melon = Berapa Jeruk? Teka-Teki Timbangan",
+  {split:true, file:"28-timbangan-buah", subject:"pu", time:"0:50", title:"1 Melon = Berapa Jeruk? Teka-Teki Timbangan",
    text:"Penalaran kuantitatif lewat timbangan buah. Ada satu soal latihan yang dibahas bareng Bibi."},
-  {split:true, file:"29-memetik-apa", subject:"ppu", time:"0:41", title:"Memetik Bunga, Gitar, Pelajaran: Kok Beda Arti?",
+  {split:true, file:"29-memetik-apa", subject:"ppu", time:"0:56", title:"Memetik Bunga, Gitar, Pelajaran: Kok Beda Arti?",
    text:"Tebak arti kata dari konteks kalimatnya. Ada satu soal latihan yang dibahas bareng Bibi."},
-  {split:true, file:"30-benang-kata-rujukan", subject:"ppu", time:"0:41", title:"Tempat Tersebut Itu Apa? Trik Kata Rujukan",
+  {split:true, file:"30-benang-kata-rujukan", subject:"ppu", time:"0:53", title:"Tempat Tersebut Itu Apa? Trik Kata Rujukan",
    text:"Tarik benang kata rujukan sampai ketemu yang ditunjuk. Ada satu soal latihan yang dibahas bareng Bibi."},
-  {split:true, file:"31-balon-keberatan-kata", subject:"pbm", time:"0:37", title:"Balon Keberatan Kata: Trik Kalimat Efektif",
+  {split:true, file:"31-balon-keberatan-kata", subject:"pbm", time:"0:47", title:"Balon Keberatan Kata: Trik Kalimat Efektif",
    text:"Buang kata yang dobel supaya kalimatnya ringan dan jelas. Ada satu soal latihan yang dibahas bareng Bibi."},
-  {split:true, file:"32-penyusup-paragraf", subject:"pbm", time:"0:38", title:"Ada Penyusup di Paragraf Ini!",
+  {split:true, file:"32-penyusup-paragraf", subject:"pbm", time:"0:46", title:"Ada Penyusup di Paragraf Ini!",
    text:"Cari kalimat sumbang dan pahami paragraf yang padu. Ada satu soal latihan yang dibahas bareng Bibi."},
-  {split:true, file:"33-payung-main-idea", subject:"lbi", time:"0:40", title:"Cari Main Idea Pakai Payung",
+  {split:true, file:"33-payung-main-idea", subject:"lbi", time:"0:49", title:"Cari Main Idea Pakai Payung",
    text:"Baca teks bahasa Inggris pendek dan pilih main idea yang memayungi semua kalimat. Ada satu soal latihan yang dibahas bareng Bibi."},
-  {split:true, file:"34-kata-asing-santai", subject:"lbi", time:"0:42", title:"“Bear” Bukan Beruang? Tebak Arti dari Konteks",
+  {split:true, file:"34-kata-asing-santai", subject:"lbi", time:"0:50", title:"“Bear” Bukan Beruang? Tebak Arti dari Konteks",
    text:"Tebak arti kata bahasa Inggris dari petunjuk di sekitarnya. Ada satu soal latihan yang dibahas bareng Bibi."}
 ];
+// Naikkan versi ini saat isi berkas video diganti dengan nama yang sama. Tanpa itu,
+// browser bisa memutar narasi baru bersama musik lama yang masih tersimpan.
+const videoVersion = "?v=suara4";
 const videoSpeeds = [0.75,1,1.25,1.5];
 const videoIcons = {
   play:'<path d="M7 4.6v14.8a1 1 0 0 0 1.5.9l12-7.4a1 1 0 0 0 0-1.8l-12-7.4A1 1 0 0 0 7 4.6Z" fill="currentColor" stroke="none"/>',
@@ -157,7 +160,7 @@ function videoSlider(key,label) {
 function videoCard(v,i) {
   const s=byId(v.subject);
   return '<article class="video-card" data-video-subject="'+s.id+'"><div class="player" data-video="'+i+'">'+
-    '<div class="player-stage"><button type="button" class="player-start" data-video-start aria-label="Putar video: '+esc(v.title)+'"><img src="./videos/'+v.file+'.jpg" alt="" width="960" height="540" loading="lazy"><span>'+videoIcon("play")+'</span></button></div>'+
+    '<div class="player-stage"><button type="button" class="player-start" data-video-start aria-label="Putar video: '+esc(v.title)+'"><img src="./videos/'+v.file+'.jpg'+videoVersion+'" alt="" width="960" height="540" loading="lazy"><span>'+videoIcon("play")+'</span></button></div>'+
     '<div class="player-bar" hidden><button type="button" data-video-toggle aria-label="Jeda">'+videoIcon("pause")+'</button><input type="range" class="player-seek" min="0" max="1000" value="0" data-video-seek aria-label="Posisi video"><span class="player-time">0:00</span>'+
     '<button type="button" data-video-mute aria-label="Matikan suara">'+videoIcon("sound")+'</button><button type="button" data-video-full aria-label="Layar penuh">'+videoIcon("full")+'</button></div>'+
     '<button type="button" class="player-tune" data-video-tune aria-expanded="false">'+videoIcon("tune")+'Atur suara</button>'+
@@ -302,8 +305,8 @@ window.addEventListener("pagehide",stopCurrentVideo);
 function startVideo(player) {
   const v=studyVideos[Number(player.dataset.video)], video=document.createElement("video");
   video.playsInline=true;video.preload="auto";
-  video.poster="./videos/"+v.file+".jpg";
-  video.src="./videos/"+v.file+(v.split?"-narasi":"")+".mp4";
+  video.poster="./videos/"+v.file+".jpg"+videoVersion;
+  video.src="./videos/"+v.file+(v.split?"-narasi":"")+".mp4"+videoVersion;
   video.setAttribute("aria-label",v.title);
   player.querySelector(".player-start").replaceWith(video);
   player.querySelector(".player-bar").hidden=false;
@@ -320,7 +323,7 @@ function startVideo(player) {
   video.addEventListener("playing",()=>player.querySelector(".player-error")?.remove());
   video.addEventListener("click",()=>video.paused?playVideo(video):video.pause());
   connectLevel(video);
-  if (v.split) addEffectsTrack(video,"./videos/"+v.file+"-efek.m4a");
+  if (v.split) addEffectsTrack(video,"./videos/"+v.file+"-efek.m4a"+videoVersion);
   applyVideoSound();playVideo(video);toggle.focus({preventScroll:true});
 }
 function toggleFullscreen(player) {
