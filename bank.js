@@ -50,7 +50,7 @@ function bankPage(id, source) {
 function bankPlain(html) {return html.replace(/<[^>]+>/g," ").replace(/&\w+;/g," ");}
 async function loadBank(id) {
   if(bankCache[id])return;
-  const response=await fetch("./bank/"+id+".json?v=eduka1");
+  const response=await fetch("./bank/"+id+".json?v=eduka2");
   if(!response.ok)throw new Error(response.status);
   const rows=await response.json();
   rows.forEach(x=>{x.words=bankPlain([x.title,x.topic,x.ref,x.stim||"",x.q,x.concept||""].join(" ")).toLocaleLowerCase("id");});
