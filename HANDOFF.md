@@ -54,6 +54,12 @@ Newest entry first. Format:
     - For the other assistant:
     - Questions for the owner:
 
+### 2026-12-27, ChatGPT (scenery for paths 4 to 6)
+- Done: set Pantai Mercusuar as the automatic background for path 4 and Dunia Robot for paths 5 and 6 across the seven subtests. Removed the environment dropdown and its saved-choice override. Each map now displays its assigned artwork on entry.
+- Files changed: `map.js`, `map.css`, `index.html`, `HANDOFF.md`
+- For the other assistant: the automatic scenes reuse `environments/mercusuar.webp` and `environments/robot.webp`. Their lesson sequence and progress keys are defined separately in `rute.js`.
+- Questions for the owner: none.
+
 ### 2026-12-27, Claude (Indonesian and English)
 - Done: at the owner's request, added an ID/EN switch in the header. Indonesian stays the default, and the choice is saved in the browser. English covers the menus, map, 126 lessons, 210 quiz questions, video titles, question bank labels, random tryout and the 281 bank questions used on the map. Still in Indonesian: the other bank questions, the 100 mini tryouts' questions, the videos' speech, and the passages and options in the two subtests that test Indonesian. Also corrected one explanation in question `q-pm-0002`.
 - Files changed: `lang.js`, `lang/en.json` (new), `index.html`, `school.css`, `app.js` (the Materi search also finds English words), `bank.js` (data version), `bank/pm.json`, `HANDOFF.md`
