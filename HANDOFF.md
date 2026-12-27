@@ -54,6 +54,12 @@ Newest entry first. Format:
     - For the other assistant:
     - Questions for the owner:
 
+### 2026-12-27, ChatGPT (Kebun Teh on path 5)
+- Done: assigned the sunset tea plantation from the owner's reference to Jalur 5 for all seven subtests. The phone crop includes the tea house.
+- Files changed: `map.css`, `index.html`, `HANDOFF.md`
+- For the other assistant: the artwork is `environments/teh.webp`. Paths 4 and 6 use the lighthouse beach and robot workshop, respectively.
+- Questions for the owner: none.
+
 ### 2026-12-27, ChatGPT (scenery for paths 4 to 6)
 - Done: set Pantai Mercusuar as the automatic background for path 4 and Dunia Robot for paths 5 and 6 across the seven subtests. Removed the environment dropdown and its saved-choice override. Each map now displays its assigned artwork on entry.
 - Files changed: `map.js`, `map.css`, `index.html`, `HANDOFF.md`
