@@ -4,12 +4,13 @@ const BANK_PAGE = 20;
 const bankKinds = {
   baru:["Latihan baru","Soal latihan yang ditulis Claude (AI) untuk UTBK OTW. Bukan soal ujian asli."],
   past:["Soal ujian asli","Dari naskah SBMPTN 2013 sampai 2017, ujian pendahulu UTBK. Ditulis ulang secara ringkas."],
+  buku:["Soal dari buku","Dipilih dari e-Book Paten Drilling Soal SNBT 2026 dan ditulis ulang. Solusinya disusun untuk UTBK OTW. Bukan soal ujian asli."],
   pisa:["Soal PISA","Soal literasi sains rilisan OECD untuk siswa 15 tahun. Bukan soal UTBK."],
   curated:["Latihan orisinal","Soal latihan buatan komunitas Ruang Belajar UTBK. Bukan soal UTBK."],
   drill:["Drill hitungan","Soal berpola dengan angka yang berganti. Bukan soal UTBK."]
 };
 // Jumlah soal per berkas di folder bank, supaya daftar subtes tidak perlu memuat semuanya.
-const bankSizes = {pu:326,ppu:58,pbm:76,pk:363,lip:107,lbi:91,pm:326,indo:39};
+const bankSizes = {pu:341,ppu:62,pbm:89,pk:403,lip:107,lbi:100,pm:334,indo:39};
 const bankTotal = Object.values(bankSizes).reduce((a,b)=>a+b,0);
 const bankCache = {};
 let bank = {subject:"",kind:"",year:"",find:"",rows:[],shown:0};
@@ -18,7 +19,7 @@ let bankTimer;
 function bankName(id) {return id==="indo" ? "Literasi Bahasa Indonesia" : byId(id).name;}
 function bankLabel(id) {return id==="indo" ? "Bacaan" : byId(id).label;}
 function bankPromo() {
-  return '<section class="mixed bank-promo"><div><p class="kicker">'+bankTotal.toLocaleString("id-ID")+' soal dengan solusi</p><h2>Bank soal</h2><p>Soal SBMPTN, PISA, dan latihan, lengkap dengan tahun dan rujukannya.</p></div>'+btn("Buka bank soal","bank/pu",true,"stack")+'</section>';
+  return '<section class="mixed bank-promo"><div><p class="kicker">'+bankTotal.toLocaleString("id-ID")+' soal dengan solusi</p><h2>Bank soal</h2><p>Soal SBMPTN, buku, PISA, dan latihan, lengkap dengan tahun dan rujukannya.</p></div>'+btn("Buka bank soal","bank/pu",true,"stack")+'</section>';
 }
 function bankPage(id) {
   const tabs=Object.keys(bankSizes).map(s=>'<a href="#bank/'+s+'"'+(s===id?' aria-current="page"':'')+'><b>'+esc(bankLabel(s))+'</b> <small>'+esc(bankName(s))+' · '+bankSizes[s]+' soal</small></a>').join("");
@@ -30,6 +31,7 @@ function bankPage(id) {
     '<details class="bank-about"><summary>Sumber dan izin pakai</summary><ul>'+
     '<li><b>Soal ujian asli</b> ditulis ulang dari pindaian naskah SBMPTN. Untuk soal bacaan, buka naskahnya agar teks lengkapnya terbaca. Naskah melarang penggandaan dan penjualan tanpa izin Kementerian, jadi jangan mengunggah ulang pindaiannya.</li>'+
     '<li>Kunci resmi SBMPTN tidak ditemukan. Solusinya memakai penalaran sendiri, dan sebagian soal 2014 dan 2016 juga dibandingkan dengan kunci tidak resmi.</li>'+
+    '<li><b>Soal dari buku</b> dipilih dari e-Book Paten Drilling Soal SNBT 2026. Hak ciptanya milik penulis dan penerbit buku. Soal dan bacaannya ditulis ulang, dan solusinya disusun Claude (AI). Jika kunci buku keliru, perbedaannya dijelaskan di bawah solusi.</li>'+
     '<li><b>Latihan orisinal</b> dan <b>drill hitungan</b> berasal dari <a href="https://github.com/wwerrss/ruang-belajar-utbk" target="_blank" rel="noopener noreferrer">Ruang Belajar UTBK</a> (2026), berlisensi <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.id" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Soal dipilih dan tampilannya disesuaikan. Jika kamu memakainya, cantumkan sumber dan gunakan lisensi yang sama.</li>'+
     '<li><b>Latihan baru</b> ditulis Claude (AI) untuk UTBK OTW pada 2026. Data percobaan dalam bacaannya dibuat untuk latihan.</li>'+
     '<li><b>Soal PISA</b> ditulis ulang dalam bahasa Indonesia dari soal rilisan OECD 2006. Hak cipta naskah aslinya milik OECD.</li></ul></details></div>';
@@ -78,7 +80,7 @@ function moreBank() {
 function bankCard(x) {
   const options=x.opts?.length?'<div class="options">'+x.opts.map(([k,text])=>'<button type="button" class="option" data-bank-pick="'+k+'" aria-pressed="false"><span class="letter">'+k+'</span><span>'+text+'</span></button>').join("")+'</div>':'';
   const statements=x.st?.length?'<ol class="bank-statements">'+x.st.map(s=>'<li>'+s[1]+'</li>').join("")+'</ol>':'';
-  return '<article class="sheet bank-card" data-bank-id="'+x.id+'"'+(bank.subject==="lbi"&&x.kind==="curated"?' lang="en"':'')+'><div class="bank-label" lang="id"><span class="chip bank-'+x.kind+'">'+bankKinds[x.kind][0]+'</span><span>'+x.year+' · '+x.topic+'</span></div><h3 lang="id" tabindex="-1">'+x.title+'</h3>'+(x.stim?'<div class="passage">'+x.stim+'</div>':'')+'<div class="bank-question">'+x.q+'</div>'+statements+options+
+  return '<article class="sheet bank-card" data-bank-id="'+x.id+'"'+(bank.subject==="lbi"&&["curated","buku"].includes(x.kind)?' lang="en"':'')+'><div class="bank-label" lang="id"><span class="chip bank-'+x.kind+'">'+bankKinds[x.kind][0]+'</span><span>'+x.year+' · '+x.topic+'</span></div><h3 lang="id" tabindex="-1">'+x.title+'</h3>'+(x.stim?'<div class="passage">'+x.stim+'</div>':'')+'<div class="bank-question">'+x.q+'</div>'+statements+'<p class="bank-reference" lang="id"><b>Rujukan:</b> '+x.ref+'</p>'+options+
     '<div class="actions" lang="id"><button type="button" class="btn primary" data-bank-solve aria-expanded="false">Lihat solusi</button>'+(x.url?'<a class="btn" href="'+x.url+'" target="_blank" rel="noopener noreferrer">'+icon("external")+(x.kind==="past"?"Buka naskah":"Buka sumber")+'</a>':'')+'</div><div class="bank-solution" hidden></div></article>';
 }
 function bankAnswer(x) {
@@ -94,7 +96,7 @@ function bankSolution(x,picked) {
     '<p class="bank-key"><span lang="id">Jawaban:</span> '+bankAnswer(x)+'</p>'+(x.concept?'<p><b lang="id">Konsep:</b> '+x.concept+'</p>':'')+
     (x.steps.length>1?'<ol>'+x.steps.map(s=>'<li>'+s+'</li>').join("")+'</ol>':'<p>'+(x.steps[0]||"")+'</p>')+
     (wrong.length?'<p lang="id"><b>Mengapa pilihan lain salah</b></p><ul>'+wrong.map(([k,text])=>'<li>'+k+': '+text+'</li>').join("")+'</ul>':'')+
-    '<p class="bank-reference" lang="id">Rujukan: '+x.ref+'.'+(x.note?' '+x.note:'')+'</p>';
+    (x.note?'<p class="bank-note" lang="id"><b>Catatan:</b> '+x.note+'</p>':'');
 }
 function updateBankCard(card,x) {
   const open=!card.querySelector(".bank-solution").hidden;

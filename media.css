@@ -70,7 +70,12 @@
 .bank-solution p+p,.bank-solution :is(ol,ul)+p,.bank-solution ol,.bank-solution ul{margin:10px 0 0}
 .bank-solution ol,.bank-solution ul{padding-left:22px}
 .bank-key{font-weight:700;color:#1f6b45}
-.bank-reference{font-size:.86rem;color:var(--muted)}
+.bank-reference,.bank-note{font-size:.86rem;color:var(--muted)}
+.bank-card>.bank-reference{margin:10px 0 14px;line-height:1.45;overflow-wrap:anywhere}
+.bank-question ol{padding-left:22px;margin:8px 0 0;font-weight:500}
+.bank-card .passage ul{padding-left:22px;margin:8px 0 0}
+.bank-card .matriks{border:solid currentColor;border-width:0 1.5px;border-radius:9px;padding:1px 3px;margin:0 2px}
+.bank-buku{background:#ece6fb;border-color:#d6caf3;color:#553a9c}
 .bank-more{margin:20px auto 0;display:flex}
 .bank-about{margin-top:28px;border-top:1px solid #e6d2d9;padding-top:14px;line-height:1.55}
 .bank-about summary{cursor:pointer;font-weight:700}

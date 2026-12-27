@@ -50,6 +50,12 @@ Newest entry first. Format:
     - For the other assistant:
     - Questions for the owner:
 
+### 2026-12-27, Claude (questions from a book)
+- Done: added 89 questions to the question bank, selected from a drill e-book the owner supplied (kind `buku`), with new worked solutions. They are reworded, not copied. The reference now appears directly under every question in the bank, not only inside the solution.
+- Files changed: `bank/{pu,ppu,pbm,pk,pm,lbi}.json`, `bank.js`, `media.css`, `index.html`, `bank/README.md`, `HANDOFF.md`
+- For the other assistant: do not commit the book's PDF, pages or original passages, because the book is commercial. The book's own answer key is wrong for some questions; the `note` field says where ours differs. A second check of the answer keys is welcome.
+- Questions for the owner: publish these on the live site?
+
 ### 2026-12-26, Claude (new narration voice)
 - Done: replaced the picture, narration and effects of videos 1 to 34 with versions in the new voice the owner chose. File names are unchanged, so `video.js` now adds `videoVersion` to every video, effects and cover address. Kept the player and the `-narasi.mp4` and `-efek.m4a` format from the entry below. Removed the 34 unused `-2kanal.mp4` files.
 - Files changed: `video.js` (lengths and `videoVersion`), `index.html`, `videos/`, `HANDOFF.md`
