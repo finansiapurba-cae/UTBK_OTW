@@ -115,8 +115,8 @@ body:has(.learning-map){background:#fff0f1;background-image:linear-gradient(115d
 .journey-5{--accent:#94551a;--pale:#fcebd3}
 .journey-6{--accent:#4553a3;--pale:#e2e6fb}
 .map-world-4{--campus-art:url("./pantai.svg");--berry:#1c6a8f;--berry-deep:#14506d}
-.map-world-5{--campus-art:url("./gunung.svg");--berry:#94551a;--berry-deep:#733f0f}
-.map-world-6{--campus-art:url("./malam.svg");--berry:#4553a3;--berry-deep:#34407f}
+.map-world-5{--campus-art:url("./environments/robot.webp");--berry:#94551a;--berry-deep:#733f0f}
+.map-world-6{--campus-art:url("./environments/robot.webp");--berry:#4553a3;--berry-deep:#34407f}
 .extra-practice{margin-top:30px}
 .extra-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
 .extra-grid a{display:flex;align-items:center;gap:13px;padding:14px 16px;background:#fff;border:1px solid #ebdbe1;border-radius:14px;box-shadow:0 3px 0 #e5d7dd}

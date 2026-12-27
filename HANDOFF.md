@@ -52,6 +52,12 @@ Newest entry first. Format:
     - For the other assistant:
     - Questions for the owner:
 
+### 2026-12-27, ChatGPT (Dunia Robot on paths 5 and 6)
+- Done: set Dunia Robot as the automatic map background for paths 5 and 6 across the seven subtests. The environment picker still lets learners choose a different scene.
+- Files changed: `map.css`, `index.html`, `HANDOFF.md`
+- For the other assistant: both automatic maps reuse `environments/robot.webp`. Their lesson sequence and progress keys are defined separately in `rute.js`.
+- Questions for the owner: none.
+
 ### 2026-12-27, Claude (Belajar and Latihan combined)
 - Done: at the owner's request, removed the Latihan menu item and merged practice into the learning map. Each subtest now has 6 paths instead of 3 (42 in total). Paths mix lessons, videos, question sets from the bank, exam question cards, timed challenges and a quiz. Wrote 63 lessons and 105 quiz questions for paths 4 to 6. Mixed practice, the question bank and the Eduka collection are linked under the map.
 - Files changed: `paths2.js`, `rute.js`, `titik.js`, `pantai.svg`, `gunung.svg`, `malam.svg` (new), `app.js`, `map.js`, `map.css`, `bank.js`, `video.js`, `media.css`, `skyline.svg`, `index.html`, `HANDOFF.md`
