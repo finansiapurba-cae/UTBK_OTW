@@ -54,6 +54,12 @@ Newest entry first. Format:
     - For the other assistant:
     - Questions for the owner:
 
+### 2026-12-27, ChatGPT (scenery for paths 1 to 3 and question feedback)
+- Done: assigned Hutan Bakau to Jalur 1, Pelabuhan Rempah to Jalur 2 and Observatorium Bintang to Jalur 3 across the seven subtests. Removed the “Buka sumber” link at the foot of learning-path answers. Question references and the distinct link to an original exam paper are retained.
+- Files changed: `map.css`, `titik.js`, `index.html`, `HANDOFF.md`
+- For the other assistant: all six path backgrounds use existing artwork under `environments/`. The ID/EN versions share the path solution renderer.
+- Questions for the owner: none.
+
 ### 2026-12-27, Claude (new questions on the SIMAK UI topics)
 - Done: the owner sent the book *Primagama Smart Solution SIMAK UI* (Grasindo, 2017). Its copyright page forbids quoting or copying without written permission, so nothing was taken from it. Added 44 new questions, written by Claude, on topics the book covers: 20 for Literasi Ilmu Pengetahuan (16 of them social studies, which had none), 8 pk, 4 pm, 5 pbm, 2 ppu and 5 lbi. Each has a solution and an English version where the subtest is not a language test. The reference sits directly below the question, as the owner asked.
 - Files changed: `bank/lip.json`, `bank/pk.json`, `bank/pm.json`, `bank/pbm.json`, `bank/ppu.json`, `bank/lbi.json`, `bank/README.md`, `bank.js`, `lang/en.json`, `lang.js`, `index.html`, `HANDOFF.md`
