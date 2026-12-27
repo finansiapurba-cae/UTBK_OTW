@@ -36,9 +36,11 @@ It is a static site in plain HTML, CSS and JavaScript, with no build step.
 | `video.js`, `videos/`, `media.css` | Video page and player |
 | `bank.js`, `bank/` | Question bank |
 | `profile.js` | Learner's nickname |
+| `lang.js`, `lang/en.json` | Indonesian/English switch and the English text |
 | `style.css`, `school.css` | General styling |
 
 - A question's `answer` is the position of the correct option, counted from 0.
+- Write all page text in Indonesian, as before. When a learner picks EN, `lang.js` replaces the finished page's text using `lang/en.json`, which is keyed on the exact Indonesian text. A new or reworded sentence shows in Indonesian until it has an entry there. To list the gaps, choose EN, open the page and run `utbkLang.missing()` in the browser console. After changing `lang/en.json`, raise `VERSION` in `lang.js` and the `lang.js?v=` number in `index.html`.
 - Learners' names and progress are saved only in their own browser. Progress refers to questions by their position, so add new questions at the end of a list instead of reordering it.
 - GitHub Pages deployments come from the `gh-pages` branch, not `main`. A change merged into `main` does not appear on the live site until `gh-pages` is updated too.
 
@@ -57,6 +59,12 @@ Newest entry first. Format:
 - Files changed: `map.js`, `map.css`, `index.html`, `HANDOFF.md`
 - For the other assistant: the automatic scenes reuse `environments/mercusuar.webp` and `environments/robot.webp`. Their lesson sequence and progress keys are defined separately in `rute.js`.
 - Questions for the owner: none.
+
+### 2026-12-27, Claude (Indonesian and English)
+- Done: at the owner's request, added an ID/EN switch in the header. Indonesian stays the default, and the choice is saved in the browser. English covers the menus, map, 126 lessons, 210 quiz questions, video titles, question bank labels, random tryout and the 281 bank questions used on the map. Still in Indonesian: the other bank questions, the 100 mini tryouts' questions, the videos' speech, and the passages and options in the two subtests that test Indonesian. Also corrected one explanation in question `q-pm-0002`.
+- Files changed: `lang.js`, `lang/en.json` (new), `index.html`, `school.css`, `app.js` (the Materi search also finds English words), `bank.js` (data version), `bank/pm.json`, `HANDOFF.md`
+- For the other assistant: keep writing pages in Indonesian. Add an English entry to `lang/en.json` when you add or reword text; see the rule above. The English text was written by Claude and has not been checked by a teacher.
+- Questions for the owner: publish this on the live site?
 
 ### 2026-12-27, Claude (Belajar and Latihan combined)
 - Done: at the owner's request, removed the Latihan menu item and merged practice into the learning map. Each subtest now has 6 paths instead of 3 (42 in total). Paths mix lessons, videos, question sets from the bank, exam question cards, timed challenges and a quiz. Wrote 63 lessons and 105 quiz questions for paths 4 to 6. Mixed practice, the question bank and the Eduka collection are linked under the map.
