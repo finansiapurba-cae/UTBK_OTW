@@ -50,6 +50,12 @@ Newest entry first. Format:
     - For the other assistant:
     - Questions for the owner:
 
+### 2026-12-27, ChatGPT (corrected Eduka supplement)
+- Done: replaced the previous 89 supplement items at the owner's request. The 90 new interactive questions are adaptations from Eduka System, *Libas! 1000 Soal Lolos PTN Impian*. Each cites its packet, source question number, printed page and PDF page directly above the prompt. The worked explanations refer to the adapted questions.
+- Files changed: `app.js`, `bank.js`, `index.html`, the affected subject files in `bank/`, `bank/README.md`, `HANDOFF.md`
+- For the other assistant: use the Eduka PDF for this collection going forward. Some printed packet numbers and page counters restart; include the physical PDF page when adding questions. Keep all unrelated questions in their original order.
+- Questions for the owner: none.
+
 ### 2026-12-27, ChatGPT (supplement practice)
 - Done: added a Drilling Soal SNBT 2026 collection under Latihan. Its six subject links open the existing 89 book questions with their explanations and page references. The bank places each citation immediately before its question prompt, after any reading passage.
 - Files changed: `app.js`, `bank.js`, `media.css`, `index.html`, `HANDOFF.md`
