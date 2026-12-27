@@ -103,8 +103,9 @@ function stopQuestion(p,x) {
   return '<div class="bank-label"><span class="chip bank-' + x.kind + '">' + bankKinds[x.kind][0] + '</span><span>' + (x.year ? x.year + ' · ' : '') + x.topic + '</span></div>' +
     (x.stim?'<div class="passage"' + lang + '>' + x.stim + '</div>':'') + '<p class="bank-reference"><b>Rujukan:</b> ' + x.ref + '</p><div class="bank-question"' + lang + '>' + x.q + '</div>';
 }
-function stopSource(x) {
-  return x.url ? '<p class="bank-reference"><a class="text-link" href="' + x.url + '" target="_blank" rel="noopener noreferrer">' + (x.kind==="past"?"Buka naskah":"Buka sumber") + '</a></p>' : '';
+function stopExamPaperLink(x) {
+  if (x.kind !== "past" || !x.url) return "";
+  return '<p class="bank-reference"><a class="text-link" href="' + x.url + '" target="_blank" rel="noopener noreferrer">Buka naskah</a></p>';
 }
 function stopCorrect(stop,x,choice) {return stop.type==="kartu" ? choice===true : choice===x.key;}
 // Naskah menulis huruf pilihan, padahal kartu tidak menampilkan pilihannya.
@@ -129,12 +130,12 @@ function stopSession(p,stop,rows) {
   const run = stopRun(p,stop), x = rows[run.pos], choice = run.choices[run.pos], last = run.pos===rows.length-1;
   let body, actions;
   if (stop.type === "kartu") {
-    body = run.checked ? '<div class="bank-solution" role="status"><p class="bank-key">Jawaban: ' + cardAnswer(x) + '</p>' + x.steps.map(s => '<p>' + s + '</p>').join("") + (x.note?'<p class="bank-note"><b>Catatan:</b> ' + x.note + '</p>':'') + stopSource(x) + '</div><p class="card-check">Jawabanmu tadi bagaimana?</p>' : '<p class="subtext">Pikirkan jawabannya dulu, lalu balik kartunya.</p>';
+    body = run.checked ? '<div class="bank-solution" role="status"><p class="bank-key">Jawaban: ' + cardAnswer(x) + '</p>' + x.steps.map(s => '<p>' + s + '</p>').join("") + (x.note?'<p class="bank-note"><b>Catatan:</b> ' + x.note + '</p>':'') + stopExamPaperLink(x) + '</div><p class="card-check">Jawabanmu tadi bagaimana?</p>' : '<p class="subtext">Pikirkan jawabannya dulu, lalu balik kartunya.</p>';
     actions = run.checked ? stopButton(icon("check")+"Aku benar","right",true) + stopButton("Belum tepat","wrong") : stopButton("Balik kartu","flip",true);
   } else {
     const show = run.checked;
     body = '<div class="options"' + stopLang(p,x) + '>' + x.opts.map(([k,text]) => '<button type="button" class="option' + (show?(k===x.key?" correct":k===choice?" wrong":""):"") + '" data-stop="pick" data-key="' + k + '" aria-pressed="' + (choice===k) + '"' + (show?" disabled":"") + '><span class="letter">' + k + '</span><span>' + text + '</span></button>').join("") + '</div>' +
-      (show?'<div class="bank-solution" role="status"' + stopLang(p,x) + '>' + bankSolution(x,[choice]) + stopSource(x) + '</div>':'');
+      (show?'<div class="bank-solution" role="status"' + stopLang(p,x) + '>' + bankSolution(x,[choice]) + stopExamPaperLink(x) + '</div>':'');
     const next = stopButton(last?"Lihat hasil":"Soal berikutnya","next",true, choice?"":" disabled");
     actions = stop.type==="kilat" ? next + stopButton("Lewati","skip") : show ? next : stopButton("Periksa jawaban","check",true,choice?"":" disabled");
   }
