@@ -115,7 +115,7 @@ function filters() {
 function updateGrid() {
   const grid = document.querySelector("#subjects");
   if(!grid)return;
-  const result = subjects.filter(s=>(filter==="Semua"||filter===s.group)&&[s.label,s.name,s.group,s.id,...pathsFor(s).flatMap(p=>[p.pathTitle,...stopsFor(p).map(stop=>stop.title)])].join(" ").toLocaleLowerCase("id").includes(term.trim().toLocaleLowerCase("id")));
+  const result = subjects.filter(s=>(filter==="Semua"||filter===s.group)&&[s.label,s.name,s.group,s.id,...pathsFor(s).flatMap(p=>[p.pathTitle,...stopsFor(p).map(stop=>stop.title)])].flatMap(text=>[text,utbkLang.text(text)]).join(" ").toLocaleLowerCase("id").includes(term.trim().toLocaleLowerCase("id")));
   grid.innerHTML = result.map(s=>card(s)).join("");
   const message=document.querySelector("#no-results");
   message.hidden = result.length!==0;
