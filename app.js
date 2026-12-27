@@ -138,7 +138,7 @@ function readPage(s,i) {
   return '<div class="page-narrow">'+back("Peta · "+s.pathTitle,pathMapLink(s))+'<article class="sheet"><p class="kicker">Materi '+(i+1)+' dari '+s.lessons.length+'</p><h1 class="page-title">'+esc(l.title)+'</h1><p class="reader">'+esc(l.body)+'</p><div class="example"><strong>Contoh</strong>'+esc(l.example)+'</div><div class="actions reader-actions"><button class="btn primary" data-complete="'+s.id+'/'+i+'">'+icon('check')+(complete?(i<s.lessons.length-1?"Materi berikutnya":"Lanjut ke latihan"):(i<s.lessons.length-1?"Tandai selesai & lanjut":"Selesaikan materi"))+'</button>'+btn("Daftar materi","subtes/"+s.id)+'</div></article></div>';
 }
 function practicePage() {
-  return '<div class="page"><h1 class="page-title">Latihan soal</h1><p class="subtext">Uji pemahamanmu dan pelajari alasan di balik setiap jawaban.</p><section class="mixed"><div><p class="kicker">7 soal · 7 subtes</p><h2>Latihan campuran</h2><p>Kerjakan satu soal dari setiap subtes dalam satu sesi.</p></div>'+btn("Buka latihan campuran","mulai/campuran",true,"play")+'</section>'+bankPromo()+'<h2 class="section-heading section-space">Latihan per subtes</h2><div class="card-grid">'+subjects.map(s=>card(s,true)).join("")+'</div></div>';
+  return '<div class="page"><h1 class="page-title">Latihan soal</h1><p class="subtext">Uji pemahamanmu dan pelajari alasan di balik setiap jawaban.</p><section class="mixed"><div><p class="kicker">7 soal · 7 subtes</p><h2>Latihan campuran</h2><p>Kerjakan satu soal dari setiap subtes dalam satu sesi.</p></div>'+btn("Buka latihan campuran","mulai/campuran",true,"play")+'</section>'+bankPromo()+supplementPromo()+'<h2 class="section-heading section-space">Latihan per subtes</h2><div class="card-grid">'+subjects.map(s=>card(s,true)).join("")+'</div></div>';
 }
 const modeTitle = mode => {const p=byId(mode);return p ? p.name+" · "+p.pathTitle : "Latihan campuran";};
 function startPage(mode) {
@@ -190,7 +190,8 @@ function render(focusMain=false) {
   else if(page==="baca"&&s&&/^\d+$/.test(idx)&&s.lessons[Number(idx)]){html=readPage(s,Number(idx));current="materi";title=s.lessons[Number(idx)].title;}
   else if(page==="tryout"){html=tryoutPage();current="tryout";title="Tryout";}
   else if(page==="video"){html=videoPage();current="video";title="Video belajar";}
-  else if(page==="bank"&&Object.hasOwn(bankSizes,bankId)){html=bankPage(bankId);current="latihan";title="Bank soal "+bankName(bankId);}
+  else if(page==="suplemen"){html=supplementPage();current="latihan";title="Suplemen Drilling Soal SNBT 2026";}
+  else if(page==="bank"&&Object.hasOwn(bankSizes,bankId)){html=bankPage(bankId,idx);current="latihan";title="Bank soal "+bankName(bankId);}
   else if(page==="pilih-latihan"&&s){html=practicePaths(s);current="latihan";title=s.name;}
   else if(page==="latihan"){html=practicePage();current="latihan";title="Latihan soal";}
   else if(page==="mulai"&&(s||arg==="campuran")){html=startPage(arg);current="latihan";title=modeTitle(arg);}
@@ -198,7 +199,7 @@ function render(focusMain=false) {
   else if(page==="progres"){html=progressPage();current="progres";title="Progres saya";}
   else if(page==="hasil"&&db.history.some(r=>String(r.id)===arg)){html=resultsPage(db.history.find(r=>String(r.id)===arg));current="latihan";title="Hasil latihan";}
   else {html='<section class="page"><h1 class="page-title">Halaman tidak ditemukan</h1><div class="actions">'+btn("Kembali ke beranda","beranda",true)+'</div></section>';current="";title="Halaman tidak ditemukan";}
-  main.innerHTML=html;updateGrid();if(page==="bank"&&Object.hasOwn(bankSizes,bankId))openBank(bankId);activeNav(current==="materi"?"beranda":current);document.title=title+" · UTBK OTW";
+  main.innerHTML=html;updateGrid();if(page==="bank"&&Object.hasOwn(bankSizes,bankId))openBank(bankId,idx);activeNav(current==="materi"?"beranda":current);document.title=title+" · UTBK OTW";
   if(focusMain){main.focus({preventScroll:true});window.scrollTo(0,0);}
 }
 document.querySelectorAll("[data-icon]").forEach(el=>el.innerHTML=icon(el.dataset.icon));
