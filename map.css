@@ -114,7 +114,7 @@ body:has(.learning-map){background:#fff0f1;background-image:linear-gradient(115d
 .journey-4{--accent:#1c6a8f;--pale:#dcf0f9}
 .journey-5{--accent:#94551a;--pale:#fcebd3}
 .journey-6{--accent:#4553a3;--pale:#e2e6fb}
-.map-world-4{--campus-art:url("./pantai.svg");--berry:#1c6a8f;--berry-deep:#14506d}
+.map-world-4{--campus-art:url("./environments/mercusuar.webp");--berry:#1c6a8f;--berry-deep:#14506d}
 .map-world-5{--campus-art:url("./environments/robot.webp");--berry:#94551a;--berry-deep:#733f0f}
 .map-world-6{--campus-art:url("./environments/robot.webp");--berry:#4553a3;--berry-deep:#34407f}
 .extra-practice{margin-top:30px}
@@ -128,7 +128,8 @@ body:has(.learning-map){background:#fff0f1;background-image:linear-gradient(115d
 @media(max-width:520px){.map-scene{aspect-ratio:auto;height:clamp(330px,98vw,400px)}.map-node{--node-size:clamp(42px,12.4vw,52px)}.map-notice{width:94%}}
 @media(max-width:740px){
   .map-generated[data-environment="observatorium"],.map-generated[data-environment="danau"]{background-position-x:left}
-  .map-generated[data-environment="mercusuar"],.map-generated[data-environment="pelabuhan"],.map-generated[data-environment="teh"]{background-position-x:96%}
+  .map-generated[data-environment="pelabuhan"],.map-generated[data-environment="teh"]{background-position-x:96%}
   /* Keep the lighthouse lantern clear of Bibi in the top-right corner. */
-  .map-generated[data-environment="mercusuar"]{transform:scaleX(-1)}
+  .map-generated[data-environment="mercusuar"],
+  .map-world-4 .map-generated:is(:not([data-environment]), [data-environment=""]){background-position-x:96%;transform:scaleX(-1)}
 }
