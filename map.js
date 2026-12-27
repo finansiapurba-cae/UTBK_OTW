@@ -27,7 +27,7 @@ function mapRoad(scene,steps) {
   return {spots,trail:"M"+points.map(([x,y])=>(x*10).toFixed()+" "+(y*10).toFixed()).join("L")};
 }
 const mapEnvironments = {
-  sawah: "Sawah Terasering",
+  robot: "Dunia Robot",
   bakau: "Hutan Bakau",
   observatorium: "Observatorium Bintang",
   pelabuhan: "Pelabuhan Rempah",
@@ -123,6 +123,10 @@ function mapPage() {
   const next=complete?steps-1:stops.findIndex(stop=>!stopDone(s,stop));
   const stop=stops[next];
   const lesson=s.lessons.find((_,i)=>!db.done[idFor(s,i)])||s.lessons.at(-1);
+  if (db.mapEnvironment === "sawah") {
+    db.mapEnvironment = "robot";
+    save();
+  }
   const environment = validMapEnvironment(db.mapEnvironment);
   const background = environment ? ' data-environment="' + environment + '" style="background-image:' + mapEnvironmentImage(environment) + '"' : '';
   const totalLessons=aggregate(allPaths,countDone);
