@@ -5,7 +5,7 @@
 // Teks yang belum ada di kamus tetap tampil dalam bahasa Indonesia. Untuk melihat daftarnya, pilih English,
 // buka halamannya, lalu jalankan utbkLang.missing() di konsol browser.
 window.utbkLang = (() => {
-  const VERSION = "1";
+  const VERSION = "2";
   const KEY = "utbk-otw-bahasa";
   const root = document.documentElement;
   const ATTRS = ["aria-label", "title", "placeholder"];
