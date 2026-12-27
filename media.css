@@ -94,3 +94,27 @@
 .supplement-promo h2,.supplement-promo .kicker{color:#543982}
 .supplement-subjects{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:760px){.supplement-subjects{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.stop-list{list-style:none;margin:15px 0 0;padding:0;display:grid;gap:9px}
+.stop-list .lesson-link{padding:13px 16px}
+.stop-copy{display:grid;gap:3px;min-width:0}
+.stop-copy small{color:var(--muted);font-size:.82rem;font-weight:650}
+.stop-video .num{background:#fde3ea;color:#a92f54}
+.stop-soal .num{background:#e2edfc;color:#35588f}
+.stop-kartu .num{background:#ece6fb;color:#553a9c}
+.stop-kilat .num{background:#fff0cf;color:#85560c}
+.stop-kuis .num{background:#e1f2e7;color:#2f6446}
+.stop-list .trail{flex:none}
+.stop-title{font-size:1.3rem;letter-spacing:-.03em;margin-top:6px}
+.stop-title small{font-size:.9rem;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:5px}
+.quiz-head .kicker{margin:0}
+.quiz-head+.page-title{margin-top:8px}
+.bank-card .bank-label+.passage{margin-top:14px}
+.bank-card .bank-reference{margin:12px 0 4px;line-height:1.45;overflow-wrap:anywhere}
+.bank-card .bank-question{font-size:1.1rem}
+.card-check{margin-top:16px;font-weight:650}
+.review details.bank-card{padding:14px 16px}
+.review .bank-label{margin:12px 0}
+.stats-4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:760px){.stats-4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.stop-list .trail small{display:inline}}

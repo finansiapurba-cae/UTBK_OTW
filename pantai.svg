@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#7fd3f2"/><stop offset="1" stop-color="#e8f8f0"/></linearGradient>
+  <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#3fa9cf"/><stop offset="1" stop-color="#8fe0dc"/></linearGradient>
+  <linearGradient id="sand" x2="0" y2="1"><stop stop-color="#ffeec0"/><stop offset="1" stop-color="#f3cf8c"/></linearGradient>
+  <g id="palm"><path d="M0 0Q10 -50 -4 -104" fill="none" stroke="#9a6a3c" stroke-width="10" stroke-linecap="round"/><g fill="#3f9a66"><path d="M-4 -104Q-50 -134 -80 -88Q-42 -108 -4 -100Z"/><path d="M-4 -104Q44 -138 76 -90Q38 -110 -4 -100Z"/><path d="M-4 -104Q-44 -100 -56 -56Q-30 -88 -2 -100Z"/><path d="M-4 -104Q38 -100 50 -56Q24 -88 -4 -100Z"/><path d="M-4 -106Q-14 -150 22 -160Q6 -136 0 -104Z" fill="#57b57d"/></g><g fill="#7a4d28"><circle cx="-9" cy="-96" r="6"/><circle cx="4" cy="-95" r="6"/></g></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H820V420H0Z"/>
+<circle cx="180" cy="62" r="54" fill="#fff6bd" opacity=".5"/><circle cx="180" cy="62" r="36" fill="#fff3a0"/>
+<g fill="#fff" opacity=".85"><path d="M318 70q-22 -22 12 -28q16 -34 48 -10q34 -8 38 22q24 4 14 16Z"/><path d="M584 46q-16 -16 9 -20q12 -25 35 -7q25 -6 28 16q18 3 10 11Z"/></g>
+<path d="M0 132Q80 92 170 128Q250 104 330 134H0Z" fill="#7dbf9d"/>
+<path d="M0 130H820V300H0Z" fill="url(#sea)"/>
+<g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5"><path d="M60 162h52m110 18h70m120 -26h46m122 22h66m60 -20h40M150 212h64m160 10h52m170 -14h70"/></g>
+<path d="M548 150h86l-15 21h-55Z" fill="#c9553f"/><path d="M588 78v70h-34Z" fill="#fff"/><path d="M594 88v60h30Z" fill="#ffe08a"/>
+<path d="M0 262Q130 218 290 254Q470 292 620 242Q730 214 820 240V420H0Z" fill="#fff" opacity=".7"/>
+<path d="M0 276Q130 232 290 268Q470 306 620 256Q730 228 820 254V420H0Z" fill="url(#sand)"/>
+<use href="#palm" transform="translate(40 322) scale(1.05)"/><use href="#palm" transform="translate(784 312) scale(-1.15 1.15)"/>
+<g transform="translate(430 356)"><path d="M0 0V-62" stroke="#8a5a34" stroke-width="5"/><path d="M-52 -54Q0 -108 52 -54Z" fill="#ef6b70"/><path d="M-18 -56Q0 -106 18 -56Z" fill="#fff"/></g>
+<g fill="#e08a62"><path d="m214 372 5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/></g><path d="M640 384a14 12 0 0 1 28 0z" fill="#f4a7b0"/>
+</svg>

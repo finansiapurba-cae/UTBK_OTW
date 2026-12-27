@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ffcf8f"/><stop offset=".6" stop-color="#ffe9c9"/><stop offset="1" stop-color="#fff6e6"/></linearGradient>
+  <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#a9c27a"/><stop offset="1" stop-color="#7da35e"/></linearGradient>
+  <g id="pine"><path d="M-4 0h8v14h-8z" fill="#80573a"/><path d="M0 -58 20 -26H10L25 0H-25L-10 -26H-20Z" fill="#4c8159"/></g>
+  <g id="tea" fill="none" stroke="#5d8748" stroke-width="5" stroke-linecap="round"><path d="M0 0Q90 -26 180 0M10 17Q95 -7 178 17M20 34Q98 12 172 34"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H820V420H0Z"/>
+<circle cx="560" cy="106" r="66" fill="#fff" opacity=".4"/><circle cx="560" cy="106" r="44" fill="#fff4cc"/>
+<path d="M-20 270 150 92 262 206 392 50 540 226 664 124 850 280V420H-20Z" fill="#c69a7d"/>
+<path d="M392 50 336 118 366 108 386 132 410 110 446 116ZM150 92 114 130 142 124 160 140 186 128Z" fill="#fff8ee"/>
+<path d="M392 50 540 226 470 262 410 110ZM150 92 262 206 210 260 160 140Z" fill="#ab7f66" opacity=".55"/>
+<g fill="#fff" opacity=".7"><path d="M40 196q90 -26 190 0q90 20 190 -4q120 -22 210 6v14q-300 24 -590 0Z"/></g>
+<path d="M0 258Q160 190 330 252Q520 312 820 212V420H0Z" fill="#bccf8d"/>
+<path d="M0 316Q210 250 430 312Q620 356 820 286V420H0Z" fill="url(#hill)"/>
+<use href="#tea" transform="translate(90 330)"/><use href="#tea" transform="translate(540 344) scale(1.1)"/><use href="#tea" transform="translate(300 366)"/>
+<g><use href="#pine" transform="translate(46 268)"/><use href="#pine" transform="translate(88 254) scale(.8)"/><use href="#pine" transform="translate(736 252)"/><use href="#pine" transform="translate(776 246) scale(1.2)"/><use href="#pine" transform="translate(690 262) scale(.8)"/></g>
+<g transform="translate(296 244)"><path d="M0 0h44v26H0z" fill="#f6dcb4"/><path d="M-8 2 22 -22 52 2Z" fill="#c2573f"/><path d="M17 9h11v17H17z" fill="#865233"/></g>
+<path d="M250 78q9 -9 18 0q9 -9 18 0m-60 20q7 -7 14 0q7 -7 14 0" fill="none" stroke="#8f6a55" stroke-width="4" stroke-linecap="round"/>
+</svg>

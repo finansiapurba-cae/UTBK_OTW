@@ -18,22 +18,14 @@ let bankTimer;
 
 function bankName(id) {return id==="indo" ? "Literasi Bahasa Indonesia" : byId(id).name;}
 function bankLabel(id) {return id==="indo" ? "Bacaan" : byId(id).label;}
-function bankPromo() {
-  return '<section class="mixed bank-promo"><div><p class="kicker">'+bankTotal.toLocaleString("id-ID")+' soal dengan solusi</p><h2>Bank soal</h2><p>Soal SBMPTN, buku, PISA, dan latihan, lengkap dengan tahun dan rujukannya.</p></div>'+btn("Buka bank soal","bank/pu",true,"stack")+'</section>';
-}
 const supplementSizes = {pu:15, ppu:4, pbm:13, pk:40, lbi:9, pm:8};
 const supplementTotal = Object.values(supplementSizes).reduce((sum, count) => sum + count, 0);
-
-function supplementPromo() {
-  return '<section class="mixed supplement-promo"><div><p class="kicker">Materi suplemen</p><h2>Drilling Soal SNBT 2026</h2><p>'+supplementTotal+' soal pilihan dari buku, lengkap dengan pembahasan dan rujukan halaman.</p></div>'+
-    btn("Pilih subtes","suplemen",false,"book")+'</section>';
-}
 
 function supplementPage() {
   const subjects = Object.entries(supplementSizes).map(([id, count]) =>
     '<a href="#bank/'+id+'/buku"><b>'+esc(bankName(id))+'</b><small>'+count+' soal</small></a>'
   ).join("");
-  return '<div class="page bank">'+back("Semua latihan","latihan")+'<p class="kicker">Materi suplemen</p>'+
+  return '<div class="page bank">'+back("Peta belajar","beranda")+'<p class="kicker">Materi suplemen</p>'+
     '<h1 class="page-title">Drilling Soal SNBT 2026</h1>'+
     '<p class="subtext">Pilih subtes untuk mulai mengerjakan soal. Setelah menjawab, buka pembahasannya atau cocokkan dengan halaman buku yang tercantum.</p>'+
     '<nav class="bank-tabs supplement-subjects" aria-label="Pilih subtes dari buku">'+subjects+'</nav></div>';
@@ -42,7 +34,7 @@ function supplementPage() {
 function bankPage(id, source) {
   const tabs=Object.keys(bankSizes).map(s=>'<a href="#bank/'+s+'"'+(s===id?' aria-current="page"':'')+'><b>'+esc(bankLabel(s))+'</b> <small>'+esc(bankName(s))+' · '+bankSizes[s]+' soal</small></a>').join("");
   const fromBook = source === "buku" && Object.hasOwn(supplementSizes, id);
-  return '<div class="page bank">'+(fromBook ? back("Kembali ke suplemen","suplemen") : back("Semua latihan","latihan"))+'<h1 class="page-title">Bank soal</h1><p class="subtext">Kerjakan soalnya, pilih jawabanmu, lalu buka solusinya. Setiap soal punya judul, tahun, dan rujukan.</p>'+
+  return '<div class="page bank">'+(fromBook ? back("Kembali ke suplemen","suplemen") : back("Peta belajar","beranda"))+'<h1 class="page-title">Bank soal</h1><p class="subtext">Kerjakan soalnya, pilih jawabanmu, lalu buka solusinya. Setiap soal punya judul, tahun, dan rujukan.</p>'+
     '<nav class="bank-tabs" aria-label="Subtes bank soal">'+tabs+'</nav>'+
     '<h2 class="section-heading">'+esc(bankLabel(id)+" · "+bankName(id))+'</h2>'+(id==="indo"?'<p class="subtext">Mulai UTBK 2027, subtes ini diganti Literasi Ilmu Pengetahuan. Soalnya tetap berguna untuk melatih pemahaman bacaan.</p>':'')+
     '<div class="bank-tools"><div class="bank-kinds" id="bank-kinds" role="group" aria-label="Jenis soal"></div><label class="search">'+icon("search")+'<input type="search" id="bank-find" aria-label="Cari soal" placeholder="Cari topik atau kata…"></label><select id="bank-year" aria-label="Tahun soal"></select></div>'+
@@ -56,17 +48,19 @@ function bankPage(id, source) {
     '<li><b>Soal PISA</b> ditulis ulang dalam bahasa Indonesia dari soal rilisan OECD 2006. Hak cipta naskah aslinya milik OECD.</li></ul></details></div>';
 }
 function bankPlain(html) {return html.replace(/<[^>]+>/g," ").replace(/&\w+;/g," ");}
+async function loadBank(id) {
+  if(bankCache[id])return;
+  const response=await fetch("./bank/"+id+".json?v=drilling2026");
+  if(!response.ok)throw new Error(response.status);
+  const rows=await response.json();
+  rows.forEach(x=>{x.words=bankPlain([x.title,x.topic,x.stim||"",x.q,x.concept||""].join(" ")).toLocaleLowerCase("id");});
+  bankCache[id]=rows;
+}
 async function openBank(id, source) {
   const kind = source === "buku" && Object.hasOwn(supplementSizes, id) ? "buku" : "";
   bank={subject:id,kind,year:"",find:"",rows:[],shown:0};
   try {
-    if(!bankCache[id]) {
-      const response=await fetch("./bank/"+id+".json?v=drilling2026");
-      if(!response.ok)throw new Error(response.status);
-      const rows=await response.json();
-      rows.forEach(x=>{x.words=bankPlain([x.title,x.topic,x.stim||"",x.q,x.concept||""].join(" ")).toLocaleLowerCase("id");});
-      bankCache[id]=rows;
-    }
+    await loadBank(id);
   } catch {
     if(bank.subject===id&&route()[0]==="bank")document.getElementById("bank-count").textContent="Soal gagal dimuat. Periksa koneksimu, lalu muat ulang halaman ini.";
     return;

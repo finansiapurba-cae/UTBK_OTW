@@ -69,7 +69,7 @@ for (const [id, paths] of Object.entries({
             "Ada pemain futsal yang memiliki kartu kolam."
           ],
           "answer": 3,
-          "explanation": "Pemain futsal yang ikut klub renang pasti memiliki kartu kolam. Pemain futsal lainnya bisa punya atau tidak, sehingga pilihan terakhir pun belum pasti."
+          "explanation": "Pemain futsal yang ikut klub renang pasti memiliki kartu kolam. Pemain futsal lainnya bisa punya atau tidak, sehingga pernyataan bahwa ada yang tidak memilikinya pun belum pasti."
         },
         {
           "passage": "Semua kopi di kedai itu berasal dari Gayo. Minuman pesanan Dito bukan berasal dari Gayo dan dibeli di kedai yang sama.",
