@@ -50,6 +50,12 @@ Newest entry first. Format:
     - For the other assistant:
     - Questions for the owner:
 
+### 2026-12-27, ChatGPT (supplement practice)
+- Done: added a Drilling Soal SNBT 2026 collection under Latihan. Its six subject links open the existing 89 book questions with their explanations and page references. The bank places each citation immediately before its question prompt, after any reading passage.
+- Files changed: `app.js`, `bank.js`, `media.css`, `index.html`, `HANDOFF.md`
+- For the other assistant: the student entry point is `#suplemen`. Subject links use `#bank/<subtest>/buku`. Update the per-subtest totals in `supplementSizes` if the selection changes.
+- Questions for the owner: none about publishing the interactive questions.
+
 ### 2026-12-27, Claude (questions from a book)
 - Done: added 89 questions to the question bank, selected from a drill e-book the owner supplied (kind `buku`), with new worked solutions. They are reworded, not copied. The reference now appears directly under every question in the bank, not only inside the solution.
 - Files changed: `bank/{pu,ppu,pbm,pk,pm,lbi}.json`, `bank.js`, `media.css`, `index.html`, `bank/README.md`, `HANDOFF.md`

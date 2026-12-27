@@ -71,7 +71,7 @@
 .bank-solution ol,.bank-solution ul{padding-left:22px}
 .bank-key{font-weight:700;color:#1f6b45}
 .bank-reference,.bank-note{font-size:.86rem;color:var(--muted)}
-.bank-card>.bank-reference{margin:10px 0 14px;line-height:1.45;overflow-wrap:anywhere}
+.bank-card>.bank-reference{margin:12px 0 4px;line-height:1.45;overflow-wrap:anywhere}
 .bank-question ol{padding-left:22px;margin:8px 0 0;font-weight:500}
 .bank-card .passage ul{padding-left:22px;margin:8px 0 0}
 .bank-card .matriks{border:solid currentColor;border-width:0 1.5px;border-radius:9px;padding:1px 3px;margin:0 2px}
@@ -89,3 +89,8 @@
 .bank-tabs a{display:grid;gap:3px;align-content:start}
 .card-official{display:block;margin-top:3px;font-size:.86rem;font-weight:650;color:var(--tone,var(--muted))}
 @media(max-width:760px){.bank-tabs{grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;padding:0;margin-inline:0;gap:7px}}
+
+.supplement-promo{background:#f3eefb;border-color:#d9cef0}
+.supplement-promo h2,.supplement-promo .kicker{color:#543982}
+.supplement-subjects{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.supplement-subjects{grid-template-columns:repeat(2,minmax(0,1fr))}}
