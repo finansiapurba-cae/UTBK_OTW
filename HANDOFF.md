@@ -53,8 +53,8 @@ Newest entry first. Format:
     - Questions for the owner:
 
 ### 2026-12-27, ChatGPT (scenery for paths 4 to 6)
-- Done: set Pantai Mercusuar as the automatic background for path 4 and Dunia Robot for paths 5 and 6 across the seven subtests. The environment picker still lets learners choose a different scene.
-- Files changed: `map.css`, `index.html`, `HANDOFF.md`
+- Done: set Pantai Mercusuar as the automatic background for path 4 and Dunia Robot for paths 5 and 6 across the seven subtests. Removed the environment dropdown and its saved-choice override. Each map now displays its assigned artwork on entry.
+- Files changed: `map.js`, `map.css`, `index.html`, `HANDOFF.md`
 - For the other assistant: the automatic scenes reuse `environments/mercusuar.webp` and `environments/robot.webp`. Their lesson sequence and progress keys are defined separately in `rute.js`.
 - Questions for the owner: none.
 
