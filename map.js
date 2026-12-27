@@ -26,6 +26,31 @@ function mapRoad(scene,steps) {
   const spots=Array.from({length:steps},(_,i)=>points[lengths.findIndex(l=>l>=lengths.at(-1)*i/(steps-1)-1e-6)]);
   return {spots,trail:"M"+points.map(([x,y])=>(x*10).toFixed()+" "+(y*10).toFixed()).join("L")};
 }
+const mapEnvironments = {
+  sawah: "Sawah Terasering",
+  bakau: "Hutan Bakau",
+  observatorium: "Observatorium Bintang",
+  pelabuhan: "Pelabuhan Rempah",
+  danau: "Danau Kaldera",
+  karst: "Lembah Karst",
+  teh: "Kebun Teh",
+  mercusuar: "Pantai Mercusuar",
+  bambu: "Rumpun Bambu",
+  kawah: "Dataran Kawah"
+};
+function validMapEnvironment(value) {
+  return typeof value === "string" && Object.hasOwn(mapEnvironments, value) ? value : "";
+}
+function mapEnvironmentImage(slug) {
+  return "url(./environments/" + slug + ".webp)";
+}
+function mapEnvironmentPicker(selected) {
+  const options = Object.entries(mapEnvironments).map(([slug, label]) =>
+    '<option value="' + slug + '"' + (selected === slug ? " selected" : "") + '>' + label + '</option>'
+  ).join("");
+  return '<div class="map-environment-picker"><label for="map-environment">Lingkungan peta</label>' +
+    '<select id="map-environment"><option value="">Otomatis sesuai jalur</option>' + options + '</select></div>';
+}
 const mapHints = {
   pu: "Cari dulu apakah soal meminta pola, simpulan yang pasti, atau hubungan antarbilangan. Jenis bukti yang kamu butuhkan berbeda untuk masing-masing pertanyaan.",
   ppu: "Uji jawaban dengan memasukkannya kembali ke kalimat asal. Cocokkan makna kata dan hubungan antarkalimat dengan isi paragraf.",
@@ -98,6 +123,8 @@ function mapPage() {
   const next=complete?steps-1:stops.findIndex(stop=>!stopDone(s,stop));
   const stop=stops[next];
   const lesson=s.lessons.find((_,i)=>!db.done[idFor(s,i)])||s.lessons.at(-1);
+  const environment = validMapEnvironment(db.mapEnvironment);
+  const background = environment ? ' data-environment="' + environment + '" style="background-image:' + mapEnvironmentImage(environment) + '"' : '';
   const totalLessons=aggregate(allPaths,countDone);
   const trophies=allPaths.filter(pathDone).length;
   const level=complete?"Jalur selesai":"Langkah "+(next+1)+" dari "+countStops(s)+" · "+stopTypes[stop.type].label;
@@ -109,7 +136,8 @@ function mapPage() {
     pathPicker(s)+'<article class="map-panel map-world-'+s.pathNumber+'"><header class="map-heading"><button type="button" class="map-switch" data-map-subject="'+(index-1)+'" aria-label="Subtes sebelumnya" '+(index===0?"disabled":"")+'>'+icon("back")+'</button>'+
     '<div><p>'+esc(s.label)+' <span>·</span> JALUR '+s.pathNumber+' DARI '+pathsFor(s).length+'</p><h1>'+esc(s.pathTitle)+'</h1></div>'+
     '<button type="button" class="map-switch" data-map-subject="'+(index+1)+'" aria-label="Subtes berikutnya" '+(index===subjects.length-1?"disabled":"")+'>'+icon("chevron")+'</button></header>'+
-    '<div class="map-scene"><div class="map-generated" aria-hidden="true"></div>'+
+    mapEnvironmentPicker(environment)+
+    '<div class="map-scene"><div class="map-generated" aria-hidden="true"'+background+'></div>'+
     '<svg class="map-trail" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path d="'+trail+'"/></svg>'+
     '<button type="button" class="map-guide" data-map-help aria-label="Buka bantuan Bibi"><img src="./bibi.webp" alt="" width="120" height="120"></button>'+
     stops.map((row,i)=>mapNode(s,row,i,spots[i])).join("")+'<div class="map-notice" id="map-notice" role="status" hidden></div></div>'+
@@ -155,3 +183,14 @@ function mapClick(event) {
 }
 window.mapClick=mapClick;
 document.addEventListener("click",mapClick);
+document.addEventListener("change", event => {
+  const select = event.target;
+  if (select.id !== "map-environment") return;
+  const environment = validMapEnvironment(select.value);
+  const backdrop = select.closest(".map-panel").querySelector(".map-generated");
+  backdrop.dataset.environment = environment;
+  backdrop.style.backgroundImage = environment ? mapEnvironmentImage(environment) : "";
+  if (environment) db.mapEnvironment = environment;
+  else delete db.mapEnvironment;
+  save();
+});

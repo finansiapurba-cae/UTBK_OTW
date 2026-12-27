@@ -58,6 +58,12 @@ Newest entry first. Format:
 - For the other assistant: change a path by editing `rute.js`. Step keys such as `soal-1` hold saved progress, so do not reuse or rename them. Question sets use bank ids, so keep those ids in `bank/`. Old `#latihan` and `#pilih-latihan/...` links redirect, and trophies earned before this change are kept. The new lessons and questions were written by Claude and have not been checked by a teacher. A second check is welcome.
 - Questions for the owner: publish this on the live site?
 
+### 2026-12-27, ChatGPT (ten learning map environments)
+- Done: added ten illustrated environments to Peta Belajar. Students can choose a scene under Lingkungan peta or keep the automatic scenery for each path. The browser saves the selection with the existing learner record.
+- Files changed: `map.js`, `map.css`, `index.html`, `environments/*.webp`, `HANDOFF.md`
+- For the other assistant: the selector loads the chosen WebP on demand. Keep the slugs stable for saved preferences.
+- Questions for the owner: none.
+
 ### 2026-12-27, ChatGPT (corrected Eduka supplement)
 - Done: replaced the previous 89 supplement items at the owner's request. The 90 new interactive questions are adaptations from Eduka System, *Libas! 1000 Soal Lolos PTN Impian*. Each cites its packet, source question number, printed page and PDF page directly above the prompt. The worked explanations refer to the adapted questions.
 - Files changed: `app.js`, `bank.js`, `index.html`, the affected subject files in `bank/`, `bank/README.md`, `HANDOFF.md`

@@ -24,6 +24,11 @@ body:has(.learning-map){background:#fff0f1;background-image:linear-gradient(115d
 .map-switch:hover:not(:disabled){background:#ffe3eb}
 .map-switch .ico{width:18px;height:18px;stroke-width:3}
 .map-switch:disabled{background:#f2f3f4;color:#81909a;opacity:.52}
+.map-environment-picker{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;padding:0 clamp(12px,3.3vw,44px) 12px}
+.map-environment-picker label{color:var(--map-muted);font-size:.88rem;font-weight:650}
+.map-environment-picker select{max-width:100%;min-width:0;min-height:40px;padding:5px 9px;border:1px solid #9aaab3;border-radius:9px;background:#fff;color:var(--map-ink);font-size:1rem;cursor:pointer}
+.map-environment-picker select:focus-visible{outline:3px solid var(--berry-deep);outline-offset:2px}
+@media(max-width:520px){.map-environment-picker{justify-content:flex-start;padding-inline:12px;gap:6px 8px}.map-environment-picker select{min-height:44px;flex:1 1 155px}}
 .map-scene{isolation:isolate;position:relative;overflow:hidden;aspect-ratio:2.7;min-height:265px;max-height:440px;background:linear-gradient(#95dbe8 0%,#fce6c8 65%,#80b48a 65%,#73a476)}
 .map-world,.map-generated,.map-trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .map-world{z-index:-3}
@@ -121,3 +126,9 @@ body:has(.learning-map){background:#fff0f1;background-image:linear-gradient(115d
 .extra-grid small{color:var(--map-muted);line-height:1.35}
 @media(max-width:650px){.journey-options{grid-template-columns:repeat(2,minmax(0,1fr))}.extra-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.map-scene{aspect-ratio:auto;height:clamp(330px,98vw,400px)}.map-node{--node-size:clamp(42px,12.4vw,52px)}.map-notice{width:94%}}
+@media(max-width:740px){
+  .map-generated[data-environment="observatorium"],.map-generated[data-environment="danau"]{background-position-x:left}
+  .map-generated[data-environment="mercusuar"],.map-generated[data-environment="pelabuhan"],.map-generated[data-environment="teh"]{background-position-x:96%}
+  /* Keep the lighthouse lantern clear of Bibi in the top-right corner. */
+  .map-generated[data-environment="mercusuar"]{transform:scaleX(-1)}
+}
