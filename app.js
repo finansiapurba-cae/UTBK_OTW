@@ -182,6 +182,10 @@ function progressPage() {
 }
 function render(focusMain=false) {
   const [page,arg,idx] = route(), s=byId(arg), bankId=arg||"pu";
+  if(page==="bank" && idx==="buku" && !Object.hasOwn(supplementSizes,bankId)){
+    location.replace("#suplemen");
+    return;
+  }
   let html, current, title;
   if(lastRoute!==page){term="";filter="Semua";}lastRoute=page;
   if(page==="beranda"){html=mapPage();current="beranda";title="Peta belajar";}
@@ -190,7 +194,7 @@ function render(focusMain=false) {
   else if(page==="baca"&&s&&/^\d+$/.test(idx)&&s.lessons[Number(idx)]){html=readPage(s,Number(idx));current="materi";title=s.lessons[Number(idx)].title;}
   else if(page==="tryout"){html=tryoutPage();current="tryout";title="Tryout";}
   else if(page==="video"){html=videoPage();current="video";title="Video belajar";}
-  else if(page==="suplemen"){html=supplementPage();current="latihan";title="Suplemen Drilling Soal SNBT 2026";}
+  else if(page==="suplemen"){html=supplementPage();current="latihan";title="Latihan TPS Eduka System";}
   else if(page==="bank"&&Object.hasOwn(bankSizes,bankId)){html=bankPage(bankId,idx);current="latihan";title="Bank soal "+bankName(bankId);}
   else if(page==="pilih-latihan"&&s){html=practicePaths(s);current="latihan";title=s.name;}
   else if(page==="latihan"){html=practicePage();current="latihan";title="Latihan soal";}
