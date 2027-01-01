@@ -1,5 +1,6 @@
 {
 "templates": {
+"Kartu {n1} dari {n2}": "Card {n1} of {n2}",
 "{n1} pelajaran selesai dan {n2} trofi jalur. Buka statistik.": "{n1} lessons finished and {n2} path trophies. Open your stats.",
 "{n1} jalur": "{n1} path(s)",
 "Jalur {n1}": "Path {n1}",
@@ -90,6 +91,7 @@
 "{t1} Ada satu soal latihan yang dibahas bareng Bibi.": "{t1} Includes one practice question with Bibi."
 },
 "exact": {
+"Pilih subtes dan jalur": "Choose a subtest and path",
 "Lewati navigasi": "Skip navigation",
 "UTBK OTW, peta belajar": "UTBK OTW, learning map",
 "Navigasi utama": "Main navigation",

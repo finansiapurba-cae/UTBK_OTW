@@ -100,38 +100,44 @@ function mapPage() {
   const lesson=s.lessons.find((_,i)=>!db.done[idFor(s,i)])||s.lessons.at(-1);
   const totalLessons=aggregate(allPaths,countDone);
   const trophies=allPaths.filter(pathDone).length;
-  const level=complete?"Jalur selesai":"Langkah "+(next+1)+" dari "+countStops(s)+" · "+stopTypes[stop.type].label;
+  const total=countStops(s), done=countStopsDone(s);
+  const resumeQuiz=stop.type==="kuis" && db.session?.mode===s.id;
+  const level=complete?"Jalur selesai":"Langkah "+(next+1)+" dari "+total+" · "+stopTypes[stop.type].label;
   return '<section class="learning-map" aria-label="Peta belajar UTBK">'+
-    '<div class="map-toolbar"><h2 class="map-toolbar-title">Pilih pelajaran</h2>'+
+    '<div class="map-toolbar"><div class="map-toolbar-row"><span class="map-toolbar-title">'+mapGlyph("map")+' Peta belajar</span>'+
+    '<a class="map-catalog" href="#materi">'+icon("book")+' Semua jalur</a>'+
     '<a class="map-totals" href="#progres" aria-label="'+totalLessons+' pelajaran selesai dan '+trophies+' trofi jalur. Buka statistik."><span title="Pelajaran selesai">'+mapGlyph("scroll")+'<b>'+totalLessons+'</b></span><span title="Trofi jalur">'+mapGlyph("trophy")+'<b>'+trophies+'</b></span></a></div>'+
-    subjectPicker(s)+
-    '<div class="map-tabs" aria-label="Pilihan belajar"><span aria-current="page">'+mapGlyph("map")+' Peta belajar</span><a href="#materi">'+icon("book")+' Semua jalur</a></div>'+
-    pathPicker(s)+'<article class="map-panel map-world-'+s.pathNumber+'"><header class="map-heading"><button type="button" class="map-switch" data-map-subject="'+(index-1)+'" aria-label="Subtes sebelumnya" '+(index===0?"disabled":"")+'>'+icon("back")+'</button>'+
-    '<div><p>'+esc(s.label)+' <span>·</span> JALUR '+s.pathNumber+' DARI '+pathsFor(s).length+'</p><h1>'+esc(s.pathTitle)+'</h1></div>'+
+    '<details class="map-chooser" data-subject="'+s.baseId+'"><summary>'+mapGlyph("compass")+' Pilih subtes dan jalur '+icon("chevron")+'</summary>'+
+    '<div class="map-chooser-body">'+subjectPicker(s)+pathPicker(s)+'</div></details></div>'+
+    '<article class="map-panel map-world-'+s.pathNumber+'"><header class="map-heading"><button type="button" class="map-switch" data-map-subject="'+(index-1)+'" aria-label="Subtes sebelumnya" '+(index===0?"disabled":"")+'>'+icon("back")+'</button>'+
+    '<div><p>'+esc(s.label)+' <span>·</span> JALUR '+s.pathNumber+' DARI '+pathsFor(s).length+'</p><h1 tabindex="-1">'+esc(s.pathTitle)+'</h1></div>'+
     '<button type="button" class="map-switch" data-map-subject="'+(index+1)+'" aria-label="Subtes berikutnya" '+(index===subjects.length-1?"disabled":"")+'>'+icon("chevron")+'</button></header>'+
+    '<div class="map-lesson"><div><p>'+level+'</p><h2>'+esc(stop.title)+'</h2><span class="map-step-count"><progress aria-hidden="true" value="'+done+'" max="'+total+'"></progress>'+done+'/'+total+' langkah selesai</span></div>'+
+    '<a class="map-cta" href="#'+(resumeQuiz?"sesi":stopRoute(s,stop))+'">'+mapGlyph("play")+' '+(resumeQuiz?"Lanjutkan sesi":stopTypes[stop.type].tap)+'</a></div>'+
     '<div class="map-scene"><div class="map-generated" aria-hidden="true"></div>'+
     '<svg class="map-trail" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path d="'+trail+'"/></svg>'+
-    '<button type="button" class="map-guide" data-map-help aria-label="Buka bantuan Bibi"><img src="./bibi.webp" alt="" width="120" height="120"></button>'+
+    '<button type="button" class="map-guide" data-map-help aria-expanded="false" aria-controls="map-coach" aria-label="Buka bantuan Bibi"><img src="./bibi.webp" alt="" width="120" height="120"></button>'+
     stops.map((row,i)=>mapNode(s,row,i,spots[i])).join("")+'<div class="map-notice" id="map-notice" role="status" hidden></div></div>'+
     '<div class="map-tools"><button type="button" data-map-help aria-expanded="false" aria-controls="map-coach">'+icon("chat")+' Tanya Bibi</button><a href="#subtes/'+s.id+'">'+mapGlyph("map")+' Isi jalur</a></div>'+
     '<section class="map-coach" id="map-coach" hidden><h2>Bibi bantu belajar</h2><p>'+esc(s.pathNumber===1?mapHints[s.baseId]:lesson.body)+'</p>'+
     '<details><summary>Lihat contoh materi</summary><p>'+esc(lesson.example)+'</p></details></section>'+
-    '<div class="map-lesson"><div><p>'+level+'</p><h2>'+esc(stop.title)+'</h2><span>'+icon("book")+' '+countStopsDone(s)+'/'+countStops(s)+' langkah selesai</span></div><a class="map-cta" href="#'+stopRoute(s,stop)+'">'+mapGlyph("play")+' '+stopTypes[stop.type].tap+'</a></div>'+((complete && s.pathNumber<pathsFor(s).length)?'<div class="journey-next"><a class="btn primary" href="#'+pathMapLink(pathsFor(s)[s.pathNumber])+'">Buka jalur berikutnya</a></div>':'')+'</article>'+extraPractice()+'</section>';
-}
-function switchMapSubject(s,focusSelector) {
-  if(!s)return;
-  const dest=pathsFor(s).find(p=>p.pathNumber===db.mapPaths?.[s.baseId]) || pathsFor(s)[0];
-  nav(pathMapLink(dest));
-  if(focusSelector)document.querySelector(focusSelector)?.focus({preventScroll:true});
+    ((complete && s.pathNumber<pathsFor(s).length)?'<div class="journey-next"><a class="btn primary" href="#'+pathMapLink(pathsFor(s)[s.pathNumber])+'">Buka jalur berikutnya</a></div>':'')+'</article>'+extraPractice()+'</section>';
 }
 function mapClick(event) {
+  const choice=event.target.closest(".journey-choice");
+  if(choice && choice.hash===location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey){
+    event.preventDefault();
+    choice.closest(".map-chooser").open=false;
+    document.querySelector(".map-heading h1").focus();
+    return true;
+  }
   const button=event.target.closest(".learning-map button");
   if(!button||button.disabled)return false;
   const s=selectedMapPath();
   if(button.hasAttribute("data-map-subject")){
-    const offset=Number(button.dataset.mapSubject)-subjects.findIndex(row=>row.id===s.baseId);
-    const dest=subjects[Number(button.dataset.mapSubject)];
-    switchMapSubject(dest,offset>0?".map-switch:last-child:not(:disabled)":".map-switch:first-child:not(:disabled)");return true;
+    const subject=subjects[Number(button.dataset.mapSubject)];
+    if(subject)nav(pathMapLink(pathsFor(subject).find(p=>p.pathNumber===db.mapPaths?.[subject.id]) || pathsFor(subject)[0]));
+    return true;
   }
   if(button.hasAttribute("data-map-help")){
     const panel=document.getElementById("map-coach");

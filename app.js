@@ -167,14 +167,47 @@ function resultsPage(r) {
     return '<details><summary>Soal '+(j+1)+' · '+(q.answer===item.choice?'Benar':'Belum tepat')+'</summary>'+(q.passage?'<div class="passage"'+lang+'>'+esc(q.passage)+'</div>':'')+'<p><strong'+lang+'>'+esc(q.prompt)+'</strong></p><p>Jawabanmu: <span'+lang+'>'+esc(q.options[item.choice])+'</span></p><p>Jawaban benar: <span'+lang+'>'+esc(q.options[q.answer])+'</span></p><p>'+esc(q.explanation)+'</p></details>';
   }).join("")+'</section></div>';
 }
+function ongoingPractice(practice) {
+  const rows = [];
+  if (db.session) {
+    const {mode,pos,items} = db.session;
+    rows.push({title:modeTitle(mode), detail:"Soal " + (pos+1) + " dari " + items.length, route:"sesi"});
+  }
+  for (const {p,stop,run} of practice) {
+    if (!run) continue;
+    const expired = run.until && Date.now() >= run.until;
+    const position = (stop.type==="kartu" ? "Kartu " : "Soal ") + (run.pos+1) + " dari " + stop.ids.length;
+    const detail = [p.label, "Jalur " + p.pathNumber];
+    if (stop.type==="kilat") detail.push(expired ? "Waktu habis" : stopTypes.kilat.label);
+    detail.push(position);
+    rows.push({title:stop.title, detail:detail.join(" · "), route:stopRoute(p,stop), expired});
+  }
+  if (!rows.length) return "";
+  return '<section><h2 class="section-heading section-space">Latihan yang sedang berjalan</h2><div class="history">' + rows.map(row =>
+    '<a class="history-entry" href="#' + esc(row.route) + '"><div><strong>' + esc(row.title) + '</strong><small>' + esc(row.detail) + '</small></div><span class="meta">' + (row.expired ? 'Lihat hasil' : 'Buka sesi') + ' ' + icon("chevron") + '</span></a>'
+  ).join("") + '</div></section>';
+}
+function practiceResultRow({p,stop,run,result}) {
+  const title = esc(p.label + " · " + stop.title);
+  const date = new Date(result.at).toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"});
+  const body = '<div><strong>' + title + '</strong><small>' + date + '</small></div><span class="meta">' + result.score + ' / ' + result.total + ' benar';
+  // Selama ulangan, tautan langkah membuka sesi aktif. Skor sebelumnya tetap tampil di riwayat.
+  if (run) return '<div class="history-entry">' + body + '</span></div>';
+  return '<a class="history-entry" href="#' + stopRoute(p,stop) + '">' + body + ' ' + icon("chevron") + '</span></a>';
+}
 function progressPage() {
   const exams=db.tryoutHistory||[];
   const lessons = aggregate(allPaths,countDone), answered=aggregate(allPaths,countAnswered);
-  const sets=allPaths.flatMap(p=>stopsFor(p).filter(stop=>stop.ids&&stopDone(p,stop)).map(stop=>({p,stop,result:db.stops[stopId(p,stop)]}))).sort((a,b)=>b.result.at-a.result.at);
+  const practice = allPaths.flatMap(p => stopsFor(p).filter(stop => stop.ids).map(stop => {
+    const id = stopId(p,stop), saved = db.runs?.[id];
+    const run = Number.isInteger(saved?.pos) && saved.pos >= 0 && saved.pos < stop.ids.length && Array.isArray(saved.choices) ? saved : null;
+    return {p, stop, run, result:db.stops?.[id]};
+  }));
+  const sets = practice.filter(entry => entry.result).sort((a,b) => b.result.at - a.result.at);
   const setAnswers=sets.reduce((sum,x)=>sum+x.result.choices.filter(c=>c!==null).length,0);
-  const setTotal=aggregate(allPaths,p=>stopsFor(p).reduce((sum,stop)=>sum+(stop.ids?.length||0),0));
-  const history = db.history.map(r=>'<a class="history-entry" href="#hasil/'+r.id+'"><div><strong>'+esc(modeTitle(r.mode))+'</strong><small>'+new Date(r.id).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})+'</small></div><span class="meta">'+score(r)+' / '+r.items.length+' benar '+icon('chevron')+'</span></a>').join("") + exams.map(r=>'<a class="history-entry" href="#tryout/hasil/'+r.id+'"><div><strong>Tryout acak</strong><small>'+new Date(r.id).toLocaleDateString("id-ID")+'</small></div><span class="meta">'+tryoutCorrect(r.items)+' / '+r.items.length+' benar '+icon("chevron")+'</span></a>').join("") + paketHistoryRows() + sets.map(({p,stop,result})=>'<a class="history-entry" href="#'+stopRoute(p,stop)+'"><div><strong>'+esc(p.label+" · "+stop.title)+'</strong><small>'+new Date(result.at).toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"})+'</small></div><span class="meta">'+result.score+' / '+result.total+' benar '+icon("chevron")+'</span></a>').join("");
-  return '<div class="page"><h1 class="page-title">Progres saya</h1><p class="subtext">'+(storageAvailable?"Progres belajarmu tersimpan di browser pada perangkat ini.":"Penyimpanan browser tidak tersedia. Progres hanya tersimpan selama halaman ini terbuka.")+'</p><div class="stats stats-4">'+[[aggregate(allPaths,countStopsDone)+"/"+aggregate(allPaths,countStops),"Langkah selesai"],[lessons+"/"+aggregate(allPaths,p=>p.lessons.length),"Materi selesai"],[(answered+setAnswers)+"/"+(aggregate(allPaths,p=>p.questions.length)+setTotal),"Soal di peta dijawab"],[db.history.length+exams.length+(db.paketHistory||[]).length+sets.length,"Sesi selesai"]].map(([v,l])=>'<div class="stat"><strong>'+v+'</strong><span>'+l+'</span></div>').join("")+'</div>'+(db.session?'<div class="mixed"><div><h2>Lanjutkan kuis</h2><p>'+esc(modeTitle(db.session.mode))+' · soal '+(db.session.pos+1)+' dari '+db.session.items.length+'</p></div>'+btn("Buka sesi","sesi",true,"play")+'</div>':'')+'<h2 class="section-heading section-space">Progres per subtes</h2><div class="progress-list">'+subjects.map(s=>{
+  const setTotal=practice.reduce((sum,{stop}) => sum + stop.ids.length,0);
+  const history = db.history.map(r=>'<a class="history-entry" href="#hasil/'+r.id+'"><div><strong>'+esc(modeTitle(r.mode))+'</strong><small>'+new Date(r.id).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})+'</small></div><span class="meta">'+score(r)+' / '+r.items.length+' benar '+icon('chevron')+'</span></a>').join("") + exams.map(r=>'<a class="history-entry" href="#tryout/hasil/'+r.id+'"><div><strong>Tryout acak</strong><small>'+new Date(r.id).toLocaleDateString("id-ID")+'</small></div><span class="meta">'+tryoutCorrect(r.items)+' / '+r.items.length+' benar '+icon("chevron")+'</span></a>').join("") + paketHistoryRows() + sets.map(practiceResultRow).join("");
+  return '<div class="page"><h1 class="page-title">Progres saya</h1><p class="subtext">'+(storageAvailable?"Progres belajarmu tersimpan di browser pada perangkat ini.":"Penyimpanan browser tidak tersedia. Progres hanya tersimpan selama halaman ini terbuka.")+'</p><div class="stats stats-4">'+[[aggregate(allPaths,countStopsDone)+"/"+aggregate(allPaths,countStops),"Langkah selesai"],[lessons+"/"+aggregate(allPaths,p=>p.lessons.length),"Materi selesai"],[(answered+setAnswers)+"/"+(aggregate(allPaths,p=>p.questions.length)+setTotal),"Soal di peta dijawab"],[db.history.length+exams.length+(db.paketHistory||[]).length+sets.length,"Sesi selesai"]].map(([v,l])=>'<div class="stat"><strong>'+v+'</strong><span>'+l+'</span></div>').join("")+'</div>'+ongoingPractice(practice)+'<h2 class="section-heading section-space">Progres per subtes</h2><div class="progress-list">'+subjects.map(s=>{
     const paths=pathsFor(s), done=aggregate(paths,countStopsDone), total=aggregate(paths,countStops);
     return '<a class="progress-item" href="#subtes/'+s.id+'">'+subjectIcon(s)+'<span><strong>'+esc(s.name)+'</strong><small>'+done+'/'+total+' langkah · '+paths.filter(pathDone).length+'/'+paths.length+' trofi</small></span>'+bar(done,total)+icon('chevron')+'</a>';
   }).join("")+'</div><h2 class="section-heading section-space">Riwayat latihan</h2>'+(history?'<div class="history">'+history+'</div>':'<div class="empty">Hasil dan pembahasan akan muncul setelah kamu menyelesaikan latihan pertama. <a class="text-link" href="#beranda">Buka peta belajar</a></div>')+'</div>';
@@ -235,7 +268,19 @@ main.addEventListener("click",e=>{
 window.addEventListener("hashchange",event=>{
   const previous = new URL(event.oldURL).hash.slice(1).split("/")[0] || "beranda";
   const onMap = previous==="beranda" && route()[0]==="beranda" && route().length>1;
-  render(!onMap);
-  if(onMap) document.querySelector('.journey-choice[aria-current="page"]')?.focus({preventScroll:true});
+  if(!onMap){render(true);return;}
+  const chooser=main.querySelector(".map-chooser");
+  const arrow=document.activeElement?.closest(".map-switch");
+  const keepChoosing=chooser?.open && !arrow && (chooser.dataset.subject!==route()[1] || document.activeElement?.matches(".subject-choice"));
+  const direction=arrow?.matches(":first-child") ? ":first-child" : ":last-child";
+  render();
+  if(keepChoosing){
+    const nextChooser=main.querySelector(".map-chooser");
+    nextChooser.open=true;
+    nextChooser.querySelector('.subject-choice[aria-current="true"]').focus();
+    return;
+  }
+  const target=arrow && main.querySelector(".map-switch"+direction+":not(:disabled)");
+  (target || main.querySelector(".map-heading h1")).focus();
 });
 render();
