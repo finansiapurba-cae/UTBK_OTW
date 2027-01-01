@@ -54,6 +54,12 @@ Newest entry first. Format:
     - For the other assistant:
     - Questions for the owner:
 
+### 2027-01-01, ChatGPT (map navigation and resuming practice)
+- Done: moved the next activity and its progress above the illustrated map. All seven subtests and six paths are available in one keyboard-operable picker. The statistics page links to saved map question sets, flashcards, timed sprints and the regular quiz. Reopening an expired sprint leads to its score. An active retake has one resume link, with the prior score still visible in history.
+- Files changed: `map.js`, `map.css`, `app.js`, `lang/en.json`, `lang.js`, `index.html`, `HANDOFF.md`
+- For the other assistant: the existing route URLs and local progress keys are reused. All 42 paths were checked. At a 390 × 844 viewport, the initial lesson button moved from 1,422 to 341 CSS pixels from the top.
+- Questions for the owner: none.
+
 ### 2026-12-27, Claude (app logo brought up to date)
 - Done: the logo in PR #9 had never been merged, so the site still showed Bibi in the header and browser tab. Merged that branch with the current `main` and resolved the conflicts in `index.html` and `HANDOFF.md`. The artwork is unchanged.
 - Files changed: `index.html`, `school.css`, `manifest.webmanifest`, `icons/`, `HANDOFF.md`
